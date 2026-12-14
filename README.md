@@ -10,8 +10,8 @@ En Cloudflare Pages conecta este repositorio, selecciona main, sin framework, co
 
 La dirección canónica actual es https://triplexsolutio.github.io/. Si Pages pasa a ser el sitio principal, sustituye ese origen en index.html, robots.txt y sitemap.xml y redirige el anterior si es posible. El subdominio de prueba puede seguir apuntando a la canónica original.
 
-Las métricas quedan fijas en index.html. Revisar al inicio de cada mes las cifras y fechas de las redes, el porcentaje de la barra en site.css y el último mes natural cerrado de AnimeVeritas. No se incluyen credenciales ni consultas a proveedores.
+## Mantenimiento
 
-Consulta DESIGN.md para la auditoría y las decisiones de diseño.
+Al inicio del mes actualiza los datos y periodos en index.html. Mantén el último mes completo en Resultados del mes hasta que hayan cerrado las tres fuentes. La media global de visualizaciones la facilita Carlos. El detalle de Instagram cubre su propio periodo móvil. Consulta DESIGN.md para las fuentes y decisiones de diseño.
 
-
+Para regenerar TriplexSolutio-Media-Kit.pdf abre la página en Chromium y usa Imprimir, Guardar como PDF, A4, sin márgenes, sin encabezados ni pies, con fondos y escala 100 %. La hoja de impresión incorpora el pack estándar. Comprueba que cabe en una página, actualiza el archivo en la raíz y vuelve a ejecutar `node build.mjs`. Si cambias la hoja de estilo, el script o el PDF, incrementa su parámetro v en index.html para renovar la caché.

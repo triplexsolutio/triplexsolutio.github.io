@@ -10,7 +10,7 @@ Revisión de la copia local de AnimeVeritas y de la portada pública el 14 de di
 | src/app/anime/[slug]/page.tsx y su equivalente en inglés devuelven una lista inicial vacía y revalidan tras 604800 segundos | La primera visita puede generar una ficha. Cada idioma tiene su propia ruta. Un rastreo amplio puede abrir muchas rutas frías | Un enlace lleva a la web existente |
 | src/components/anime/anime-detail-page.tsx obtiene catálogo y colecciones con ayudas de caché | Los fallos de caché pueden requerir trabajo de servidor. Dos llamadas en el código no demuestran dos consultas reales | Caso de estudio en texto |
 | src/lib/home/client/social-proof.ts consulta /api/social-proof. La ruta cachea datos 900 segundos y permite reutilización en CDN | Hay una petición del navegador aunque pueda resolverse desde caché | Total fijo y desglose de seis perfiles |
-| src/config/image-optimization.ts activa las categorías de optimización | Una variante nueva puede generar trabajo de transformación | Solo el logo en WebP |
+| src/config/image-optimization.ts activa las categorías de optimización | Una variante nueva puede generar trabajo de transformación | Símbolo SVG y globo WebP preparados de antemano |
 | src/app/layout.tsx integra cuentas, planes, anuncios y analítica | Estas funciones requieren recursos del cliente y algunas usan servicios remotos | Solo la calculadora local usa JavaScript. Sin píxeles, iframes ni fuentes remotas |
 | vercel.json programa social-stats a diario | Es trabajo independiente de las visitas | Sin cron ni conexión al panel |
 
@@ -20,12 +20,18 @@ El árbol local contiene 49 archivos page.tsx y 92 route.ts bajo src/app/api. Es
 
 ## Diseño y comprobaciones
 
-Tema oscuro de src/app/globals.css con fondo #050816, botones de 6 px, degradado #77f7d5 a #29b3ff, Manrope y Space Grotesk locales. La biografía combina src/lib/account/hub-content.ts y las precisiones de Carlos.
+El titular explica la actividad de Carlos. La biografía combina su formación y la información de AnimeVeritas en un solo párrafo. La audiencia ocupa la derecha de la portada y en móvil aparece debajo de la propuesta. El caso de estudio incorpora los resultados del último mes cerrado. La calculadora conserva la selección personalizada al alternar con el pack.
 
-El 14 de diciembre de 2026 el panel indicó 131.593 seguidores en seis cuentas. Se excluye X. Pinterest informó de 4,3 millones de visualizaciones mensuales. Instagram registró 790.531 vistas y 59.739 interacciones entre el 14 de noviembre y el 13 de diciembre en Windsor. El total estimado redondeado suma ambas referencias. Son periodos móviles y puede haber personas repetidas. La tasa divide interacciones por vistas.
+La referencia de color es src/app/globals.css de AnimeVeritas. Fondo #050816, titulares blancos y cian #22d3ee, botones de 6 px con degradado de #77f7d5 a #29b3ff, paneles con borde gris azulado, Manrope y Space Grotesk locales. La marca vectorial adapta el símbolo de TriplexSolutio. El globo es una ilustración de la red de perfiles. Los arcos son decorativos y no indican ubicaciones de visitantes. La proyección de continentes usa [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), datos de dominio público.
 
-Noviembre completo para animeveritas.com. Google Search Console suma los 30 días de búsqueda web, Vercel Analytics usa producción y Adsterra filtra por dominio en UTC. Solo publicar impresiones y clics de Adsterra. No se incluyen exportaciones privadas.
-Pruebas en Edge a 320, 390, 768, 1024 y 1440 px. Imágenes cargadas al llegar a cada sección, sin desbordamiento horizontal. El primer Tab enfoca Contacto.
+## Procedencia y periodos
 
-Las tarifas replican creator-collaboration-calculator.tsx de AnimeVeritas. Un reel o carrusel cuesta 300 €, una historia 60 €, cada día destacado 20 € y cada día de enlace 30 €. Se verificaron 336 € para el pack, 420 € para la misma selección a medida y 480 € con dos días de enlace. El navegador abre un borrador de correo. Sin JavaScript permanece la oferta del pack y el enlace a AnimeVeritas.
+- Carlos aportó la media mensual de más de seis millones de visualizaciones en el conjunto de sus redes. No se ha verificado esa media con una serie completa de datos de todas las plataformas.
+- El panel de AnimeVeritas mostró 131.593 seguidores el 14 de diciembre de 2026 en seis cuentas. Se excluye X. Son seguidores agregados y una misma persona puede seguir varios perfiles.
+- Windsor.ai para Instagram de @triplexsolutio del 14 de noviembre al 13 de diciembre de 2026. La tasa divide 59.739 interacciones por el total de visualizaciones de esa cuenta. La lista de tipos de interacción es parcial.
+- Los resultados de la web cubren noviembre de 2026. Vercel Web Analytics con producción, Google Search Console con búsqueda web y Adsterra con el dominio animeveritas.com en UTC. Se publican solo las impresiones y los clics de Adsterra. El enlace de afiliado se identifica como tal.
+- Tarifas de creator-collaboration-calculator.tsx de AnimeVeritas. Un reel o carrusel cuesta 300 €, una historia 60 €, cada día destacado 20 € y cada día de enlace 30 €. El pack fijo aplica el 20 % de descuento.
 
+## Validación local
+
+En Edge se probaron 23 anchos entre 320 y 2048 px. El control de detalle se expande y se contrae. Se verificaron 336 € para el pack, 420 € para la misma selección a medida y 480 € con dos días de enlace. El navegador prepara un correo sin enviarlo. Sin JavaScript permanecen la oferta, el detalle de las redes y las vías de contacto. La descarga del PDF es opcional, con enlaces a los perfiles y al correo.
