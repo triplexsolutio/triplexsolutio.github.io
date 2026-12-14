@@ -89,7 +89,8 @@ p {color:var(--text);text-wrap:pretty}
 .intro {display:grid;grid-template-columns:55% 45%;align-items:center;min-height:clamp(486px,39vw,580px);position:relative}
 .bio {padding:56px 0;position:relative;z-index:1}
 .availability,.eyebrow {color:var(--pale);font-size:13px;font-weight:700;line-height:1.5}
-.availability {display:flex;align-items:center;gap:10px}
+.availability {display:flex;align-items:center;gap:10px;width:fit-content;padding-block:6px;margin-block:-6px}
+.availability:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px}
 .availability i {width:7px;height:7px;background:#77f7d5;box-shadow:0 0 0 5px #77f7d512,0 0 15px #77f7d58f;border-radius:100%;margin-left:4px}
 h1 {font-size:clamp(40px,4.4vw,65px);font-weight:600;letter-spacing:-.053em;line-height:1.075;margin:21px 0 22px}
 h1 em {font-style:normal;color:var(--cyan);text-shadow:0 0 28px #22d3ee29}
@@ -97,12 +98,16 @@ h1 em {font-style:normal;color:var(--cyan);text-shadow:0 0 28px #22d3ee29}
 .lead a {color:#f5f7fb;font-weight:750;border-bottom:1px solid #22d3ee55}
 .lead a:hover {color:var(--cyan)}
 .actions {margin-top:30px;gap:14px}
+.skills-link {display:flex;align-items:center;width:fit-content;gap:8px;min-height:44px;margin-top:8px;color:var(--cyan);font-size:14px;font-weight:700}
+.skills-link svg {width:18px;height:18px}
+.skills-link:is(:hover,:focus-visible) {color:white;text-decoration:underline;text-underline-offset:4px}
 .world {position:relative;width:128%;margin-left:-14%;aspect-ratio:86/66;isolation:isolate}
 .world img {display:block;width:100%;height:auto;mix-blend-mode:screen;position:absolute;inset:0;mask-image:radial-gradient(ellipse 51% 50%,#000 55%,#000c 73%,transparent 100%)}
 .reach {position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse 24% 31%,#031022 28%,#031022e0 57%,transparent 98%);pointer-events:none}
 .reach span {font:700 clamp(10px,.8vw,12px) Manrope;letter-spacing:.14em;text-transform:uppercase;color:#b1eaff}
 .reach strong {font:700 clamp(72px,7.3vw,110px)/1 var(--display);letter-spacing:-.08em;margin:8px 0 5px;text-shadow:0 0 30px #29b3ff88}
 .reach p {font-size:clamp(14px,1.14vw,17px);line-height:1.38;color:#ecf8ff;font-weight:600}
+.reach small {font-size:clamp(10px,.87vw,13px);line-height:1.4;margin-top:5px;color:#b1eaff;font-weight:600}
 .satellite {
   display:grid;place-items:center;position:absolute;translate:-50% -50%;
   width:clamp(44px,4.1vw,64px);aspect-ratio:1;border-radius:50%;
@@ -116,6 +121,7 @@ h1 em {font-style:normal;color:var(--cyan);text-shadow:0 0 28px #22d3ee29}
 .pin {left:81%;top:72%}
 .tiktok {left:24%;top:76%;scale:.84}
 #audiencia {position:relative}
+.stats-date {position:relative;text-align:right;font-size:12px;line-height:1.5;color:var(--muted);margin:0 3px 7px}
 .highlights,.quote,.report {
   border-radius:12px;border:1px solid var(--faint);
   box-shadow:0 18px 48px #00000038,inset 0 1px 0 #ffffff0d;
@@ -249,10 +255,12 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
   .contact {font-size:0;gap:0;padding:0;width:40px;min-height:40px}
   .intro {grid-template-columns:100%;text-align:center}
   .bio {padding:38px 0 0}
-  .availability {justify-content:center;font-size:12px}
+  .availability {margin-inline:auto;font-size:12px}
+  .stats-date {font-size:11px}
   h1 {font-size:clamp(28px,8.05vw,49px);letter-spacing:-.05em;margin:16px 0}
   .lead {width:calc(100% + 4vw);max-width:590px;margin-inline:calc(-2vw);line-height:1.55;text-wrap:pretty;font-size:clamp(14px,3.8vw,16px)}
   .actions {justify-content:center;margin-top:21px}
+  .skills-link {margin:5px auto 0;font-size:13px}
   .actions .btn {min-height:45px;padding:0 11px;font-size:13px}
   .world {width:min(110%,510px);margin:0 0 -2%;justify-self:center}
   .reach strong {font-size:clamp(56px,15vw,80px);margin:3px 0}
@@ -300,7 +308,7 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
 }
 @media(max-width:380px){
   .actions .btn {gap:5px}
-  .actions .muted svg {display:none}
+  .actions .btn {padding-inline:7px}
   .links a {font-size:12px}
   .links a svg {display:none}
   .mast .brand {font-size:17px}
@@ -328,6 +336,7 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
 }
 
 @media print {
+  .skills-link {display:none}
   @page {size:A4;margin:0}
   html,body {print-color-adjust:exact;-webkit-print-color-adjust:exact}
   body {width:210mm;height:auto;font-size:11.5px;line-height:1.55;background-color:var(--bg)}
@@ -344,6 +353,8 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
   .reach span {font-size:8px}
   .reach strong {font-size:48px;margin:3px 0}
   .reach p {font-size:10px}
+  .reach small {font-size:8px;margin-top:2px}
+  .stats-date {display:none}
   .highlights {padding:12px 0}
   .highlights>div {gap:12px}
   .highlights i {width:34px;height:34px;border-radius:8px}

@@ -77,6 +77,7 @@ def render(source,state,now):
     first=short(a).rsplit(' ',1)[0] if a.year==b.year else short(a)
     m['period']=first+' al '+short(b)
     m['followersDate']=short(c)
+    m['updated']=short(max(b,c))
     m['caption']=f'Instagram · {first} – {short(b)} / Seguidores · {short(c)}'
     ends=[date.fromisoformat(state[k]['end']) for k in WEB]
     same=len(set(ends))==1
