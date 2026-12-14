@@ -1,6 +1,6 @@
 import { mkdirSync, copyFileSync, readFileSync, statSync } from 'node:fs';
 const files = ['index.html','aviso-legal.html','privacidad.html','politica-cookies.html','site.css','estimate.js','robots.txt','sitemap.xml',
-  ...['alas','logo','espada','estudio','zorro'].map(name => 'art/'+name+'.webp')];
+  'art/logo.webp','art/manrope.woff2','art/space.woff2','art/Manrope-OFL.txt','art/SpaceGrotesk-OFL.txt'];
 mkdirSync('dist/art',{recursive:true});
 for (const file of files) {
   if(file.endsWith('.html')){
