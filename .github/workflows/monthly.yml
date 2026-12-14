@@ -78,7 +78,7 @@ jobs:
           done
           pdfinfo "$RUNNER_TEMP/kit.pdf" | grep -E 'Pages:|Page size:'
           pdftotext -layout "$RUNNER_TEMP/kit.pdf" "$RUNNER_TEMP/kit.txt"
-          if grep -Fq 'Ingresos de Adsterra' "$RUNNER_TEMP/kit.txt"; then exit 1; fi
+          if grep -Fq '$' "$RUNNER_TEMP/kit.txt"; then exit 1; fi
           pdfinfo -url "$RUNNER_TEMP/kit.pdf" > "$RUNNER_TEMP/links.txt"
           cat "$RUNNER_TEMP/links.txt"
           test "$(pdfinfo "$RUNNER_TEMP/kit.pdf" | awk '/^Pages:/{print $2}')" = 1 || { echo "::error::PDF pagination"; exit 1; }

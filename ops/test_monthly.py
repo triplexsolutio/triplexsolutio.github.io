@@ -58,14 +58,14 @@ class MonthlyTests(unittest.TestCase):
         ads=self.sample['ads']
         state=merge(self.base,{'ads':dict(ads,adRevenueUsdCents=123405)},self.now)
         html=render(source,state,self.now)
-        self.assertIn('1.234,05 USD',html)
+        self.assertIn('+1.234,05 $',html)
         self.assertEqual(html,render(html,state,self.now))
         self.assertEqual(merge(state,{'ads':ads},self.now),state)
         correction=merge(state,{'ads':dict(ads,adRevenueUsdCents=0)},self.now)
-        self.assertIn('0,00 USD',render(html,correction,self.now))
+        self.assertIn('+0,00 $',render(html,correction,self.now))
         following=merge(state,{'ads':dict(ads,end='2027-01-31')},date(2027,2,1))
-        self.assertNotIn('Ingresos de Adsterra',render(html,following,date(2027,2,1)))
-        self.assertNotIn('1.234,05 USD',render(html,following,date(2027,2,1)))
+        self.assertNotIn('class="ad-revenue"',render(html,following,date(2027,2,1)))
+        self.assertNotIn('+1.234,05 $',render(html,following,date(2027,2,1)))
 
     def test_reject_invalid_or_partial_revenue(self):
         for value in (True, -1, 0.1, '120', None, 10**11+1):

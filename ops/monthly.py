@@ -121,8 +121,7 @@ def render(source,state,now):
     cents=state['ads'].get('adRevenueUsdCents')
     if cents is not None:
         dollars=format(cents//100,',').replace(',','.')
-        m['adRevenue']=(f'<div class="ad-revenue"><span>Ingresos de Adsterra</span>'
-                        f'<b>{dollars},{cents%100:02d} USD</b></div>')
+        m['adRevenue']=f'<span class="ad-revenue"><b>+{dollars},{cents%100:02d} $</b><span>Ingresos</span></span>'
     traffic=state['vercel']
     end=date.fromisoformat(traffic['end'])
     start=end-timedelta(days=29)
