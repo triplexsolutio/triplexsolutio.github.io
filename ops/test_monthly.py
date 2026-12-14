@@ -8,6 +8,12 @@ from stage import aggregate
 class MonthlyTests(unittest.TestCase):
     def setUp(self):
         self.base=json.loads(CURRENT.read_text(encoding="utf8"))
+        # Production data moves every week. Keep the calendar fixtures fixed.
+        self.base['followers']['end']='2026-12-14'
+        self.base['instagram'].update(start='2026-11-14',end='2026-12-13')
+        self.base['vercel']['end']='2026-12-13'
+        for key in ('google','ads'):
+            self.base[key]['end']='2026-11-30'
         self.sample=copy.deepcopy(self.base)
         self.now=date(2027,1,1)
         self.sample['instagram'].update(start="2026-12-01",end="2026-12-31")
@@ -22,10 +28,29 @@ class MonthlyTests(unittest.TestCase):
         self.assertEqual(result['vercel'],old['vercel'])
         html=render((ROOT/'index.html').read_text(encoding='utf8'),result,self.now)
         self.assertIn('1–28 dic 2026',html)
-        self.assertIn('Noviembre de 2026',html)
+        self.assertIn('datetime="2026-11-14">14 nov</time> – <time datetime="2026-12-13">13 dic 2026',html)
         self.assertIn('Diciembre de 2026',html)
         self.assertIn('Enero de 2027',html)
         self.assertEqual(render(html,result,self.now),html)
+
+    def test_weekly_is_independent(self):
+        traffic=copy.deepcopy(self.base['vercel'])
+        traffic.update(end='2027-01-03',refs={'google.com':1})
+        weekly=merge(self.base,{'vercel':traffic},date(2027,1,4))
+        self.assertEqual(weekly,{**self.base,'vercel':traffic})
+        html=render((ROOT/'index.html').read_text(encoding='utf8'),weekly,date(2027,1,4))
+        self.assertIn('5 dic 2026</time> – <time datetime="2027-01-03">3 ene 2027',html)
+        self.assertIn('Noviembre de 2026',html)
+        self.assertIn('google.com</span><b>1</b>',html)
+        self.assertNotIn('data-values=',html)
+        self.assertEqual(merge(weekly,self.sample,date(2027,1,4))['vercel'],traffic)
+
+    def test_traffic_rejects_mixed_periods_and_untrusted_fields(self):
+        row=self.base['vercel']
+        for changes in ({'daily':row['daily'][:-1]}, {'pageviews':row['pageviews']+1},
+                        {'refs':{'<script>':1}}, {'end':'2027-01-01'}, {'end':'2026-12-01'}):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(merge(self.base,{'vercel':{**row,**changes}},self.now),self.base)
 
     def test_private_or_invalid_values_never_reach_output(self):
         self.sample['ads']['revenue']=1

@@ -7,7 +7,11 @@ import json, os, re, sys
 ROOT = Path(__file__).resolve().parents[1]
 CURRENT = ROOT/'ops/current.json'
 MONTHS = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
-WEB = ('vercel','google','ads')
+REF_NAMES = {
+    'com.google.android.googlequicksearchbox': 'Google · app Android',
+    'com.pinterest': 'Pinterest · app', 'search.brave.com': 'Brave Search',
+    'l.instagram.com': 'Instagram', 'l.threads.com': 'Threads',
+}
 FIELDS = {
     'followers': 'ig tt av threads pin fb',
     'instagram': 'interactions engagementBps likes saves shares comments',
@@ -30,10 +34,28 @@ def period(d):
     if tomorrow.day==1: return full(d)
     return '1–'+short(d)
 
+def validate_traffic(row):
+    daily, refs = row['daily'], row['refs']
+    if not isinstance(daily,list) or len(daily)!=30:
+        raise ValueError('serie incompleta')
+    for pair in daily:
+        if (not isinstance(pair,list) or len(pair)!=2 or
+                any(type(n) is not int for n in pair) or not 0<=pair[0]<=pair[1]):
+            raise ValueError('día no válido')
+    if sum(p[1] for p in daily)!=row['pageviews'] or not 0<row['visitors']<=row['pageviews']:
+        raise ValueError('totales incoherentes')
+    if not isinstance(refs,dict) or not 1<=len(refs)<=6:
+        raise ValueError('fuentes no válidas')
+    for host,n in refs.items():
+        if (not re.fullmatch(r'[a-z0-9-]+(?:\.[a-z0-9-]+)+',host) or len(host)>80 or
+                type(n) is not int or not 0<n<=row['visitors']):
+            raise ValueError('origen no válido')
+
 def validate(key, row):
     required=set(FIELDS[key].split())
     dates={'end','start'} if key=='instagram' else {'end'}
-    if not isinstance(row,dict) or set(row)!=required|dates: raise ValueError('campos inesperados')
+    extra={'daily','refs'} if key=='vercel' else set()
+    if not isinstance(row,dict) or set(row)!=required|dates|extra: raise ValueError('campos inesperados')
     for field in required:
         if type(row[field]) is not int or not 0<=row[field]<=10**11: raise ValueError('valor no válido')
     for field in dates:
@@ -41,7 +63,7 @@ def validate(key, row):
     if key=='instagram' and (row['start']>row['end'] or row['engagementBps']>100000):
         raise ValueError('periodo o tasa no válidos')
     if key=='followers' and not all(row[f] for f in required): raise ValueError('perfil sin lectura')
-    if key=='vercel' and row['visitors']>row['pageviews']: raise ValueError('visitantes sin páginas')
+    if key=='vercel': validate_traffic(row)
     if key=='google' and row['searchClicks']>row['searchViews']: raise ValueError('clics sin impresiones')
     if not any(row[f] for f in required): raise ValueError('sin datos')
 
@@ -55,6 +77,9 @@ def merge(current,candidate,now):
             validate(k,row)
             end=date.fromisoformat(row['end'])
             if end < date.fromisoformat(current[k]['end']): continue
+            if k=='vercel':
+                if end<now: result[k]=row
+                continue
             if end>last and not (k=='followers' and end<=now): continue
             if k!='followers' and end.replace(day=1)!=last.replace(day=1): continue
             if k=='instagram' and row['start']!=last.replace(day=1).isoformat(): continue
@@ -79,11 +104,19 @@ def render(source,state,now):
     m['followersDate']=short(c)
     m['updated']=short(max(b,c))
     m['caption']=f'Instagram · {first} – {short(b)} / Seguidores · {short(c)}'
-    ends=[date.fromisoformat(state[k]['end']) for k in WEB]
-    same=len(set(ends))==1
-    m['webPeriod']=period(ends[0]) if same else 'Periodo por fuente'
-    for k,end in zip(WEB,ends):
-        m[k+'Date']='' if same else '<time datetime="'+end.isoformat()+'">'+period(end)+'</time>'
+    for k in ('google','ads'):
+        end=date.fromisoformat(state[k]['end'])
+        m[k+'Date']=f'<time datetime="{end}">{period(end)}</time>'
+    traffic=state['vercel']
+    end=date.fromisoformat(traffic['end'])
+    start=end-timedelta(days=29)
+    left=short(start).rsplit(' ',1)[0] if start.year==end.year else short(start)
+    m['vercelDate']=f'<time datetime="{start}">{left}</time> – <time datetime="{end}">{short(end)}</time>'
+    m['series']=json.dumps(traffic['daily'],separators=(',',':'))
+    refs=sorted(traffic['refs'].items(),key=lambda item:-item[1])
+    m['referrers']=''.join(
+        f'<li style="--share:{100*n/refs[0][1]:.2f}%"><span>{REF_NAMES.get(host,host)}</span>'
+        f'<b>{n:,}</b></li>'.replace(',', '.') for host,n in refs)
     m['kit']=full(now)
     pattern=r'<!--m:(\w+)-->.*?<!--/m-->'
     if set(re.findall(pattern,source))!=set(m): raise ValueError('Revisar marcadores de la plantilla')
@@ -94,12 +127,18 @@ if __name__=='__main__':
     base=json.loads(CURRENT.read_text(encoding='utf8'))
     pending=json.loads(os.getenv('TRIPLEX_NEXT') or '{}')
     if not isinstance(pending,dict): raise ValueError('Formato incorrecto')
+    weekly='--weekly' in sys.argv
+    if weekly:
+        if set(pending)!={'vercel'}: raise ValueError('Se esperaba el corte semanal de Vercel')
+        validate('vercel',pending['vercel'])
+    else:
+        pending.pop('vercel',None)
     state=merge(base,pending,now)
     changed=[k for k in FIELDS if base[k]!=state[k]]
     print('Actualizadas:',','.join(changed) or 'ninguna')
     for k in FIELDS: print(k, state[k]['end'])
     if not changed and '--preview' not in sys.argv:
-        if now.day==1 and max(v['end'] for v in state.values())<str(now.replace(day=1)-timedelta(days=4)):
+        if not weekly and now.day==1 and max(v['end'] for k,v in state.items() if k!='vercel')<str(now.replace(day=1)-timedelta(days=4)):
             sys.exit('Sin corte reciente. Se conserva la última edición.')
         sys.exit(0)
     page=ROOT/'index.html'
