@@ -1,4 +1,4 @@
-import copy
+import copy, contextlib, io
 from datetime import date
 import unittest
 import json
@@ -30,7 +30,8 @@ class MonthlyTests(unittest.TestCase):
     def test_private_or_invalid_values_never_reach_output(self):
         self.sample['ads']['revenue']=1
         self.sample['google']['searchClicks']=-1
-        result=merge(self.base,self.sample,self.now)
+        with contextlib.redirect_stdout(io.StringIO()):
+            result=merge(self.base,self.sample,self.now)
         self.assertEqual(result['ads'],self.base['ads'])
         self.assertEqual(result['google'],self.base['google'])
         self.assertEqual(result['instagram'],self.sample['instagram'])

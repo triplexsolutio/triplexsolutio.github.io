@@ -42,7 +42,16 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
-          google-chrome --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$RUNNER_TEMP/kit" --print-to-pdf="$RUNNER_TEMP/kit.pdf" "file://$PWD/index.html"
+          for scale in 1 .97 .94 .91 .88 .85 .82; do
+            sed "s@</head>@<style>body{zoom:$scale;margin-inline:auto}</style></head>@" index.html > kit-print.html
+            google-chrome --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$RUNNER_TEMP/kit" --print-to-pdf="$RUNNER_TEMP/kit-$scale.pdf" "file://$PWD/kit-print.html" 2>"$RUNNER_TEMP/chrome.log"
+            pages=$(pdfinfo "$RUNNER_TEMP/kit-$scale.pdf" | awk '/^Pages:/{print $2}')
+            echo "Scale $scale, pages $pages"
+            if [ "$pages" = 1 ]; then
+              mv "$RUNNER_TEMP/kit-$scale.pdf" "$RUNNER_TEMP/kit.pdf"
+              break
+            fi
+          done
           pdfinfo "$RUNNER_TEMP/kit.pdf" | grep -E 'Pages:|Page size:'
           pdftotext -layout "$RUNNER_TEMP/kit.pdf" "$RUNNER_TEMP/kit.txt"
           pdfinfo -url "$RUNNER_TEMP/kit.pdf" > "$RUNNER_TEMP/links.txt"
