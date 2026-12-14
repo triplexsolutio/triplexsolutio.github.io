@@ -73,6 +73,7 @@ jobs:
           cat "$RUNNER_TEMP/links.txt"
           test "$(pdfinfo "$RUNNER_TEMP/kit.pdf" | awk '/^Pages:/{print $2}')" = 1 || { echo "::error::PDF pagination"; exit 1; }
           grep -F 'https://animeveritas.com/' "$RUNNER_TEMP/links.txt" || { echo "::error::Project link missing"; exit 1; }
+          grep -F 'https://es.pinterest.com/animeveritas/' "$RUNNER_TEMP/links.txt" || { echo "::error::AnimeVeritas Pinterest link missing"; exit 1; }
           grep -F 'mailto:triplexsolutio@gmail.com' "$RUNNER_TEMP/links.txt" || { echo "::error::Email missing"; exit 1; }
           test "$(wc -c < "$RUNNER_TEMP/kit.txt")" -gt 900 || { echo "::error::Incomplete text"; exit 1; }
           mv "$RUNNER_TEMP/kit.pdf" TriplexSolutio-Media-Kit.pdf
