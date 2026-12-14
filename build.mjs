@@ -1,6 +1,6 @@
 import { mkdirSync, copyFileSync, readFileSync, statSync } from 'node:fs';
 const files = ['index.html','aviso-legal.html','privacidad.html','politica-cookies.html','site.css','estimate.js','robots.txt','sitemap.xml',
-  'art/mark.svg','art/network.webp','TriplexSolutio-Media-Kit.pdf','art/manrope.woff2','art/space.woff2','art/Manrope-OFL.txt','art/SpaceGrotesk-OFL.txt'];
+  'art/logo.webp','art/triplexsolutio.webp','art/network.webp','TriplexSolutio-Media-Kit.pdf','art/manrope.woff2','art/space.woff2','art/Manrope-OFL.txt','art/SpaceGrotesk-OFL.txt'];
 mkdirSync('dist/art',{recursive:true});
 for (const file of files) {
   if(file.endsWith('.html')){

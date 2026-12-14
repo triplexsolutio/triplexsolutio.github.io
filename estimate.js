@@ -39,7 +39,7 @@ function update() {
   mail.hidden = !valid;
   if (!valid) return;
   const lines = formats.map(([name], i) => counts[i] ? name + ' · ' + counts[i] : '').filter(Boolean).join('\n');
-  const choice = pack ? 'el pack recomendado con un 20 % de descuento' : 'una colaboración a medida';
+  const choice = pack ? 'el pack de redes sociales con un 20 % de descuento' : 'una campaña a medida en tus redes';
   mail.href = emailBase + '&body=' + encodeURIComponent('Hola, Carlos. Me interesa ' + choice + '.\n\n' +
     lines + '\nPresupuesto estimado · ' + price + ' €\n\nMarca o perfil\nObjetivo\nFechas');
 }

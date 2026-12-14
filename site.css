@@ -60,6 +60,13 @@ p {color:var(--text);text-wrap:pretty}
 .mast {height:84px;border-bottom:1px solid var(--faint);position:relative;z-index:2}
 .brand {gap:11px;font:700 24px/1 var(--display);letter-spacing:-.055em}
 .brand span span {color:var(--cyan)}
+.brand img {height:auto;border-radius:50%;flex:none}
+.partner {color:#61dafa;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#61dafa70}
+.partner svg,.data-row h4 .partner svg {display:inline;width:.82em;height:.82em;margin-left:.22em;vertical-align:baseline;color:inherit}
+.partner:hover {color:white;text-decoration-color:currentColor}
+#social-title {font-size:clamp(20px,2vw,26px)}
+.quote-intro {margin:8px 0 20px;font-size:14px;color:var(--muted)}
+.pdf-source {text-align:center;font-size:10px;color:var(--muted)}
 .top-actions {gap:28px}
 .kit,.btn,.links a,.direct a,.more,.breakdown,.affiliate a,.external {
   display:inline-flex;
@@ -161,7 +168,7 @@ h1 em {font-style:normal;color:var(--cyan);text-shadow:0 0 28px #22d3ee29}
 #copy {display:grid;place-items:center;width:40px;height:40px;border-radius:6px;border:1px solid var(--line);color:var(--pale)}
 #copy:hover {background:#22d3ee22}
 #feedback {font-size:13px;color:#77f7d5}
-.more {color:var(--muted);font-size:13px}
+.more {color:var(--muted);font-size:13px;margin-top:12px;min-height:32px}
 .tabs {display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);background:#020617a6;border-radius:9px}
 .tabs button {min-height:42px;padding:5px;color:var(--text);font-size:14px;font-weight:700;border-radius:6px}
 .tabs button[aria-pressed=true] {background:#22d3ee1f;color:#a5f3fc;box-shadow:inset 0 0 0 1px #22d3ee38}
@@ -311,7 +318,7 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
   .item {gap:5px}
   .step button {width:36px}
   .report,.quote {padding:14px}
-  .data-row h4 svg {display:none}
+  .data-row h4>svg {display:none}
   .data-row span {font-size:10px}
   .data-row {gap:6px}
   .direct a {font-size:13px}
@@ -331,7 +338,7 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
   .bio {padding:0}
   h1 {font-size:36px;margin:0 0 16px}
   .lead {font-size:13px;line-height:1.6}
-  .world {width:99%;margin-left:2%}
+  .world {width:96%;margin-left:3%}
   .reach span {font-size:8px}
   .reach strong {font-size:48px;margin:3px 0}
   .reach p {font-size:10px}
@@ -350,7 +357,7 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
   .profiles b {font-size:17px}
   .profiles svg {width:20px;height:20px}
   #proyecto {margin-top:17px}
-  .split {grid-template-columns:44% 51%;gap:0;padding:19px 0}
+  .split {grid-template-columns:44% 51%;gap:0;padding:16px 0}
   .eyebrow {font-size:10px}
   .split h2 {font-size:29px;margin:8px 0 13px}
   .split p+p {margin-top:9px}
@@ -369,7 +376,14 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
   .data-row b {font-size:16px}
   .direct {margin-top:10px}
   .direct a {font-size:13px;min-height:25px}
-  .quote::before {content:"Pack de colaboración";font:600 16px var(--display)}
+  #social-title {font-size:16px}
+  .quote-intro {display:none}
+  .quote {padding:15px 18px}
+  .quote .total {padding-top:9px}
+  #colaboraciones {padding:16px 0 12px}
+  .links {gap:8px}
+  .links a {font-size:9.5px}
+  .mast .brand img {width:36px}
   #pack {display:grid!important;gap:8px;margin:14px 0}
   #pack>div {font-size:12px;gap:7px}
   .total {padding-top:12px}

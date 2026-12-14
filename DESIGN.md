@@ -20,9 +20,9 @@ El árbol local contiene 49 archivos page.tsx y 92 route.ts bajo src/app/api. Es
 
 ## Diseño y comprobaciones
 
-El titular explica la actividad de Carlos. La biografía combina su formación y la información de AnimeVeritas en un solo párrafo. La audiencia ocupa la derecha de la portada y en móvil aparece debajo de la propuesta. El caso de estudio incorpora los resultados del último mes cerrado. La calculadora conserva la selección personalizada al alternar con el pack.
+El titular explica la actividad de Carlos. La biografía combina su formación y la información de AnimeVeritas en un solo párrafo. La audiencia ocupa la derecha de la portada y en móvil aparece debajo de la propuesta. El caso de estudio incorpora los resultados del último mes cerrado. La oferta de proyectos y consultoría dirige al correo de Carlos. Las tarifas se aplican exclusivamente a colaboraciones en redes. La calculadora conserva la selección personalizada al alternar con el pack.
 
-La referencia de color es src/app/globals.css de AnimeVeritas. Fondo #050816, titulares blancos y cian #22d3ee, botones de 6 px con degradado de #77f7d5 a #29b3ff, paneles con borde gris azulado, Manrope y Space Grotesk locales. La marca vectorial adapta el símbolo de TriplexSolutio. El globo es una ilustración de la red de perfiles. Los arcos son decorativos y no indican ubicaciones de visitantes. La proyección de continentes usa [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), datos de dominio público.
+La referencia de color es src/app/globals.css de AnimeVeritas. Fondo #050816, titulares blancos y cian #22d3ee, botones de 6 px con degradado de #77f7d5 a #29b3ff, paneles con borde gris azulado, Manrope y Space Grotesk locales. La cabecera y el pie usan una copia optimizada del logo original img/logo_.webp de la revisión 3ae1af3. El favicon conserva la versión img/logo.webp de esa web. El globo es una ilustración de la red de perfiles. Los arcos son decorativos y no indican ubicaciones de visitantes. La proyección de continentes usa [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), datos de dominio público.
 
 ## Procedencia y periodos
 
