@@ -59,6 +59,7 @@ p {color:var(--text);text-wrap:pretty}
 .mast,.report-title,.total,.subhead {justify-content:space-between}
 .mast {height:84px;border-bottom:1px solid var(--faint);position:relative;z-index:2}
 .brand {gap:11px;font:700 24px/1 var(--display);letter-spacing:-.055em}
+.mast .brand {font-weight:550;letter-spacing:-.04em}
 .brand span span {color:var(--cyan)}
 .brand img {height:auto;border-radius:50%;flex:none}
 .partner {color:#61dafa;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#61dafa70}
