@@ -330,7 +330,7 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
 @media print {
   @page {size:A4;margin:0}
   html,body {print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  body {width:210mm;height:296.8mm;font-size:11.5px;line-height:1.55;background-color:var(--bg)}
+  body {width:210mm;height:auto;font-size:11.5px;line-height:1.55;background-color:var(--bg)}
   .wrap {width:90%}
   .print-only {display:block!important;font-size:12px;color:var(--pale)}
   .mast {height:58px}
@@ -359,7 +359,7 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
   .profiles b {font-size:17px}
   .profiles svg {width:20px;height:20px}
   #proyecto {margin-top:17px}
-  .split {grid-template-columns:44% 51%;gap:0;padding:16px 0}
+  .split {grid-template-columns:44% 51%;gap:0;padding:12px 0}
   .eyebrow {font-size:10px}
   .split h2 {font-size:29px;margin:8px 0 13px}
   .split p+p {margin-top:9px}
@@ -371,7 +371,7 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
   .report-title h3 {font-size:15px}
   .report-title span {font-size:10px}
   .data-row time {font-size:9px}
-  .data-row {padding:7px 0;gap:5px}
+  .data-row {padding:5px 0;gap:4px}
   .data-row h4 {font-size:11px;gap:7px}
   .data-row h4 svg {width:14px;height:14px}
   .data-row span {font-size:10px}
@@ -382,7 +382,7 @@ footer .brand {margin-right:auto;letter-spacing:-.03em;font-size:17px;color:var(
   .quote-intro {display:none}
   .quote {padding:15px 18px}
   .quote .total {padding-top:9px}
-  #colaboraciones {padding:16px 0 12px}
+  #colaboraciones {padding:12px 0 0}
   .links {gap:8px}
   .links a {font-size:9.5px}
   .mast .brand img {width:36px}
