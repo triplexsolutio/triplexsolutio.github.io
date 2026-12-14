@@ -8,10 +8,10 @@ Con Node.js 20 o posterior, ejecuta `node build.mjs` en una copia limpia. Compru
 
 En Cloudflare Pages conecta este repositorio, selecciona main, sin framework, comando `node build.mjs` y directorio de salida `dist`. La integración de Git actualiza el sitio con cada push. No hacen falta secretos ni funciones. wrangler.jsonc especifica el directorio de salida de Cloudflare Pages.
 
-La dirección canónica actual es https://triplexsolutio.github.io/. Si Pages pasa a ser el sitio principal, sustituye ese origen en index.html, robots.txt y sitemap.xml y redirige el anterior si es posible. El subdominio de prueba puede seguir apuntando a la canónica original.
+La dirección canónica es https://triplexsolutio.pages.dev/. GitHub Pages conserva una copia con la misma URL canónica.
 
 ## Mantenimiento
 
-Al inicio del mes actualiza los datos y periodos en index.html. Mantén el último mes completo en Resultados del mes hasta que hayan cerrado las tres fuentes. La media global de visualizaciones la facilita Carlos. El detalle de Instagram cubre su propio periodo móvil. Consulta DESIGN.md para las fuentes y decisiones de diseño.
+Consulta [el procedimiento de cierre](ops/CIERRE.md) para la publicación automática del día 1 y las correcciones del día 4. El HTML y el media kit se actualizan en una sola confirmación. Las marcas de datos de index.html delimitan los valores públicos. Conserva los marcadores al modificar la plantilla. Para comprobar los cálculos ejecuta python ops/test_monthly.py.
 
-Para regenerar TriplexSolutio-Media-Kit.pdf abre la página en Chromium y usa Imprimir, Guardar como PDF, A4, sin márgenes, sin encabezados ni pies, con fondos y escala 100 %. La hoja de impresión incorpora el pack estándar. Comprueba que cabe en una página, actualiza el archivo en la raíz y vuelve a ejecutar `node build.mjs`. Si cambias la hoja de estilo, el script o el PDF, incrementa su parámetro v en index.html para renovar la caché.
+El sitio no consulta las plataformas al recibir visitas. Las estadísticas conservan sus propios periodos si alguna fuente va retrasada. Consulta DESIGN.md para las fuentes iniciales y decisiones de diseño.

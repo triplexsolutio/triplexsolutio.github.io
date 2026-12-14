@@ -1,0 +1,61 @@
+name: TriplexSolutio monthly edition
+on:
+  schedule:
+    - cron: '17 8,14,20 1,4 * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Publish available aggregates
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: monthly-triplex
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PREVIEW: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 ops/test_monthly.py
+      - name: Validate source periods
+        id: edition
+        env:
+          TRIPLEX_NEXT: ${{ vars.TRIPLEX_NEXT }}
+        run: |
+          if [ "$PREVIEW" = true ]; then
+            python3 ops/monthly.py --preview
+          else
+            python3 ops/monthly.py
+          fi
+      - name: Build and verify single page media kit
+        if: steps.edition.outputs.render == 'true'
+        run: |
+          set -eu
+          if ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          google-chrome --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$RUNNER_TEMP/kit" --print-to-pdf="$RUNNER_TEMP/kit.pdf" "file://$PWD/index.html"
+          test "$(pdfinfo "$RUNNER_TEMP/kit.pdf" | awk '/^Pages:/{print $2}')" = 1
+          pdftotext "$RUNNER_TEMP/kit.pdf" - | grep -q 'animeveritas.com'
+          mv "$RUNNER_TEMP/kit.pdf" TriplexSolutio-Media-Kit.pdf
+          node build.mjs
+      - name: Publish one atomic update to main
+        if: steps.edition.outputs.render == 'true' && env.PREVIEW == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- ops/current.json index.html TriplexSolutio-Media-Kit.pdf
+          git commit -m "Update verified portfolio totals and media kit"
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Check the GitHub Pages mirror"
