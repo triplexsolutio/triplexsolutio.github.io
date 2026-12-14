@@ -10,6 +10,7 @@ En Cloudflare Pages conecta este repositorio, selecciona main, sin framework, co
 
 La dirección canónica actual es https://triplexsolutio.github.io/. Si Pages pasa a ser el sitio principal, sustituye ese origen en index.html, robots.txt y sitemap.xml y redirige el anterior si es posible. El subdominio de prueba puede seguir apuntando a la canónica original.
 
-El dato de audiencia es un umbral agregado comunicado por Carlo en diciembre de 2026. No representa personas únicas. Actualizar a mano desde el panel de AnimeVeritas cuando cambie el hito.
+El dato de audiencia es un umbral agregado verificado en AnimeVeritas en diciembre de 2026. No representa personas únicas. Actualizar a mano desde el panel de AnimeVeritas cuando cambie el hito.
 
 Consulta DESIGN.md para la auditoría y las decisiones de diseño.
+
