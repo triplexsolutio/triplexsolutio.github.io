@@ -1,7 +1,10 @@
 name: TriplexSolutio monthly edition
 on:
   schedule:
-    - cron: '17 8,14,20 1,4 * *'
+    - cron: '17 10,16,22 1 * *'
+      timezone: Europe/Madrid
+    - cron: '17 12,20 4,6 * *'
+      timezone: Europe/Madrid
   workflow_dispatch:
     inputs:
       publish:
@@ -22,13 +25,25 @@ jobs:
     env:
       PREVIEW: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - run: python3 ops/test_monthly.py
+      - name: Read the counters as data without checking out the metrics branch
+        run: |
+          set -eu
+          if git ls-remote --exit-code origin refs/heads/metrics >/dev/null; then
+            git fetch --no-tags --depth=1 origin refs/heads/metrics
+            git show FETCH_HEAD:totals.json > "$RUNNER_TEMP/totals.json"
+            test "$(wc -c < "$RUNNER_TEMP/totals.json")" -lt 4096
+          elif [ "$PREVIEW" != true ]; then
+            echo "::error::Waiting for the monthly collection"
+            exit 1
+          fi
       - name: Validate source periods
         id: edition
-        env:
-          TRIPLEX_NEXT: ${{ vars.TRIPLEX_NEXT }}
         run: |
+          if [ -f "$RUNNER_TEMP/totals.json" ]; then
+            export TRIPLEX_NEXT="$(cat "$RUNNER_TEMP/totals.json")"
+          fi
           if [ "$PREVIEW" = true ]; then
             python3 ops/monthly.py --preview
           else
