@@ -14,6 +14,7 @@ class MonthlyTests(unittest.TestCase):
         self.base['vercel']['end']='2026-12-13'
         for key in ('google','ads'):
             self.base[key]['end']='2026-11-30'
+        self.base['ads'].pop('adRevenueUsdCents',None)
         self.sample=copy.deepcopy(self.base)
         self.now=date(2027,1,1)
         self.sample['instagram'].update(start="2026-12-01",end="2026-12-31")
@@ -51,6 +52,29 @@ class MonthlyTests(unittest.TestCase):
                         {'refs':{'<script>':1}}, {'end':'2027-01-01'}, {'end':'2026-12-01'}):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(merge(self.base,{'vercel':{**row,**changes}},self.now),self.base)
+
+    def test_monthly_web_revenue(self):
+        source=(ROOT/'index.html').read_text(encoding='utf8')
+        ads=self.sample['ads']
+        state=merge(self.base,{'ads':dict(ads,adRevenueUsdCents=123405)},self.now)
+        html=render(source,state,self.now)
+        self.assertIn('1.234,05 USD',html)
+        self.assertEqual(html,render(html,state,self.now))
+        self.assertEqual(merge(state,{'ads':ads},self.now),state)
+        correction=merge(state,{'ads':dict(ads,adRevenueUsdCents=0)},self.now)
+        self.assertIn('0,00 USD',render(html,correction,self.now))
+        following=merge(state,{'ads':dict(ads,end='2027-01-31')},date(2027,2,1))
+        self.assertNotIn('Ingresos de Adsterra',render(html,following,date(2027,2,1)))
+        self.assertNotIn('1.234,05 USD',render(html,following,date(2027,2,1)))
+
+    def test_reject_invalid_or_partial_revenue(self):
+        for value in (True, -1, 0.1, '120', None, 10**11+1):
+            row=dict(self.sample['ads'],adRevenueUsdCents=value)
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(merge(self.base,{'ads':row},self.now),self.base)
+        partial=dict(self.sample['ads'],end='2026-12-30',adRevenueUsdCents=125)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(merge(self.base,{'ads':partial},self.now),self.base)
 
     def test_private_or_invalid_values_never_reach_output(self):
         self.sample['ads']['revenue']=1

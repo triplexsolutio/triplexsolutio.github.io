@@ -1,0 +1,164 @@
+@supports (background-clip:text) {
+  h1 em {
+    color:transparent;
+    background:linear-gradient(100deg,#77f7d5,#35dcfa 53%,#53a7ff);
+    background-clip:text;
+    text-shadow:none;
+  }
+}
+.world {container-type:inline-size}
+.world img {transition:opacity .55s}
+.world canvas,.orbits,.orbits svg {position:absolute;inset:0;width:100%;height:100%}
+.world canvas {opacity:0;transition:opacity .55s;touch-action:pan-y pinch-zoom;cursor:grab}
+.world canvas:active {cursor:grabbing}
+.ready canvas {opacity:1}
+.ready img {opacity:0;pointer-events:none}
+.orbits {
+  pointer-events:none;
+  mask-image:radial-gradient(circle closest-side,transparent 46%,#0004 61%,black 79%);
+}
+.orbits svg {stroke-width:1.35}
+.orbits .tail,.orbits .spark {
+  stroke:#89fff7;
+  stroke-dasharray:3 47;
+  animation:orbit 16s linear infinite paused;
+  animation-delay:-7s;
+  filter:drop-shadow(0 0 4px #24dfff);
+}
+.orbits .spark {
+  stroke:white;
+  stroke-width:6;
+  stroke-dasharray:.01 49.99;
+  filter:drop-shadow(0 0 3px cyan) drop-shadow(0 0 7px #00bfff);
+}
+.orbits g:last-child :is(.tail,.spark) {animation-duration:21s;animation-delay:-2s}
+.playing .orbits path {animation-play-state:running}
+@keyframes orbit {to {stroke-dashoffset:-100}}
+.world:not(.ready) .orbits g>path:first-child {stroke:none}
+.world:not(.ready) .orbits .tail {stroke-dasharray:1.5 48.5}
+.ready .orbits g>path:first-child {filter:drop-shadow(0 0 3px #0eabff)}
+.reach {transition:opacity .16s}
+.reach strong {letter-spacing:-.065em}
+.detail {opacity:0}
+.detail strong {font-size:10cqw}
+.detail small {font-size:clamp(10px,2.1cqw,14px)}
+.inspecting .reach {opacity:0}
+.inspecting .detail {opacity:1}
+.satellite:is(:hover,:focus-visible) {
+  transform:scale(1.09);
+  box-shadow:0 0 0 6px #59efff20,0 0 28px #29b3ff96;
+  background:#0d344c;
+  border-color:#77f7d5;
+  color:#fff;
+}
+.motion {
+  position:absolute;bottom:6%;right:11%;
+  display:grid;place-items:center;
+  width:44px;height:44px;border-radius:50%;
+  color:#b3cae2;
+}
+.world[data-mode="globo"] .motion {
+  inset:34% 32%;width:auto;height:auto;touch-action:pan-y pinch-zoom;
+  border-radius:12px;cursor:grab;
+}
+.world[data-mode="globo"] .motion:active {cursor:grabbing}
+.world[data-mode="globo"] .motion:focus-visible::after {
+  content:attr(aria-label);position:absolute;top:calc(100% + 6px);
+  white-space:nowrap;background:#061022;padding:3px 8px;border-radius:5px;font-size:12px;
+}
+.motion svg {width:29px;height:29px;padding:7px;border-radius:50%;border:1px solid #8ccaff47;background:#07142799;stroke-width:3}
+.motion:hover svg {border-color:currentColor}
+@media(max-width:960px) {
+  .motion {right:1%;bottom:5%}
+  .reach {background:radial-gradient(ellipse 29% 36%,#031022 27%,#031022ed 60%,transparent 99%)}
+  .satellite {scale:1}
+}
+@media(max-width:380px) {
+  .reach p {font-size:11px}
+  .reach small {font-size:9px}
+  .reach strong {font-size:15cqw}
+  .detail strong {font-size:10cqw}
+}
+@media(prefers-reduced-motion:reduce) {
+  .motion,.orbits,.world canvas {display:none}
+  .ready img {opacity:1}
+}
+@media(forced-colors:active) {h1 em {color:CanvasText}}
+
+.trend {
+  display:grid;
+  grid-template-columns:max-content 1fr;
+  gap:6%;
+  width:100%;
+  margin:2px 0 18px;
+  align-items:center;
+  color:#54d9fb;
+}
+.trend span {text-align:left;color:var(--muted);font-size:clamp(10px,.9vw,12px)}
+.trend b {display:block;font:600 clamp(14px,1.3vw,18px)/1.4 var(--display);letter-spacing:-.02em}
+.trend svg,.trend i {grid-area:1/2}
+.trend svg {width:100%;height:46px;overflow:visible}
+.trend i {
+  position:relative;align-self:start;translate:-50% -50%;
+  width:7px;height:7px;border-radius:50%;
+  background:white;box-shadow:0 0 0 4px #77f7d52b,0 0 12px #42ffe7;
+}
+.trend:is(:hover,:focus-visible),.trend:is(:hover,:focus-visible) b {color:#77f7d5}
+.report:has(#trafico:not([hidden])) .trend {display:none}
+@media(max-width:500px) {.trend svg {height:35px}}
+
+.compact .highlights {padding:26px 0}
+.compact .highlights>div {position:relative;gap:16px}
+.compact .highlights i {width:clamp(54px,4.8vw,68px);height:auto;aspect-ratio:1;border-radius:15px}
+.compact .highlights i svg {width:60%;height:60%}
+.compact .highlights span {margin-top:3px;line-height:1.55}
+.compact .period {position:absolute;inset:-8px 0;border-radius:8px}
+.compact .highlights>div:has([aria-expanded=true]) i {color:#77f7d5}
+.compact .highlights small {
+  position:absolute;z-index:2;bottom:calc(100% + 10px);left:50%;translate:-50%;
+  white-space:nowrap;margin:0;padding:7px 12px;border:1px solid #377490;
+  border-radius:8px;box-shadow:0 6px 24px #02061788;
+  color:#e4faff;background:#0a2337;font:600 13px/1.45 Manrope;
+}
+.compact .highlights .below small {bottom:auto;top:calc(100% + 10px)}
+.compact .subhead {margin:28px 0 12px}
+.compact .profiles {grid-template-columns:repeat(6,auto);gap:18px 12px}
+.compact .profiles a {gap:12px}
+.compact .profiles svg {width:34px;height:34px}
+.compact .profiles b {font-size:clamp(24px,2vw,29px);line-height:1.18}
+.compact .profiles small {margin-top:3px}
+.compact .profiles a>span {position:relative}
+.compact .network {
+  position:absolute;bottom:100%;font-size:11px;line-height:1.3;
+  opacity:0;color:var(--cyan);transition:opacity .15s;
+}
+.compact .profiles a:is(:hover,:focus-visible) .network {opacity:1}
+.compact .profiles a:focus-visible :is(b,svg) {color:var(--cyan)}
+@media(max-width:1220px) {
+  .compact .profiles {grid-template-columns:repeat(3,1fr)}
+  .compact .profiles a {gap:15px}
+}
+@media(max-width:1000px) {
+  .compact .highlights>div {gap:9px}
+  .compact .highlights i {width:44px;border-radius:11px}
+  .compact .highlights span {font-size:12px}
+}
+@media(max-width:760px) {
+  .compact .highlights {padding:18px 0}
+  .compact .highlights i {width:32px;height:32px}
+  .compact .highlights i svg {width:100%;height:100%}
+  .compact .highlights span {font-size:clamp(10px,2.9vw,13px);line-height:1.4}
+  .compact .highlights small {font-size:12px}
+  .compact .highlights>div:first-child small {left:max(5px,50% - 48px);translate:none}
+  .compact .highlights>div:last-child small {left:auto;right:max(5px,50% - 67px);translate:none}
+  .compact .subhead {margin:18px 0 10px}
+  .compact .profiles {grid-template-columns:repeat(2,1fr);gap:14px 8px}
+  .compact .profiles a {gap:9px}
+  .compact .profiles svg {width:28px;height:28px}
+  .compact .profiles b {font-size:22px}
+}
+@media(max-width:380px) {
+  .compact .profiles a {gap:6px}
+  .compact .profiles svg {width:24px;height:24px}
+}
+

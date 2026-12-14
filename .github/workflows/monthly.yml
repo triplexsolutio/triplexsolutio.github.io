@@ -66,7 +66,8 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
           for scale in 1 .97 .94 .91 .88 .85 .82; do
-            sed "s@</head>@<style>body{zoom:$scale;margin-inline:auto}</style></head>@" index.html > kit-print.html
+            sed -e '/<!--m:adRevenue-->/d' -e "s@</head>@<style>body{zoom:$scale;margin-inline:auto}</style></head>@" index.html > kit-print.html
+            if grep -q 'class="ad-revenue"' kit-print.html; then exit 1; fi
             google-chrome --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$RUNNER_TEMP/kit" --print-to-pdf="$RUNNER_TEMP/kit-$scale.pdf" "file://$PWD/kit-print.html" 2>"$RUNNER_TEMP/chrome.log"
             pages=$(pdfinfo "$RUNNER_TEMP/kit-$scale.pdf" | awk '/^Pages:/{print $2}')
             echo "Scale $scale, pages $pages"
@@ -77,6 +78,7 @@ jobs:
           done
           pdfinfo "$RUNNER_TEMP/kit.pdf" | grep -E 'Pages:|Page size:'
           pdftotext -layout "$RUNNER_TEMP/kit.pdf" "$RUNNER_TEMP/kit.txt"
+          if grep -Fq 'Ingresos de Adsterra' "$RUNNER_TEMP/kit.txt"; then exit 1; fi
           pdfinfo -url "$RUNNER_TEMP/kit.pdf" > "$RUNNER_TEMP/links.txt"
           cat "$RUNNER_TEMP/links.txt"
           test "$(pdfinfo "$RUNNER_TEMP/kit.pdf" | awk '/^Pages:/{print $2}')" = 1 || { echo "::error::PDF pagination"; exit 1; }

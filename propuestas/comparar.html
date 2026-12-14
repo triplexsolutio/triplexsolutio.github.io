@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TriplexSolutio · Comparar portadas</title>
+<link rel="icon" href="art/logo.webp">
+<style>
+  @font-face {font-family:Manrope;src:url(art/manrope.woff2)}
+  * {box-sizing:border-box}
+  body {margin:0;height:100dvh;background:#02040d;color:#eef6ff;font:700 13px Manrope,sans-serif;display:flex;flex-direction:column}
+  header,nav {display:flex;align-items:center}
+  header {padding:10px 3%;justify-content:space-between;border-bottom:1px solid #ffffff20;background:#090e1b;gap:8px}
+  header span {color:#b4c6de;font-size:12px}
+  nav {padding:3px;border:1px solid #9deaff26;border-radius:10px;background:#020712}
+  a,button {border:none;background:none;text-decoration:none;color:#b9c9de;font:inherit;cursor:pointer;padding:10px 18px;border-radius:7px}
+  a:hover,button:hover {color:white}
+  :focus-visible {outline:2px solid #77f7d5}
+  [aria-current],[aria-pressed=true] {background:#143244;color:#79ebff}
+  div {display:flex;align-items:center}
+  div a {color:#73e8ff;padding-right:0}
+  iframe {flex:1;width:100%;margin:auto;border:0;min-height:0}
+  body.phone iframe {width:min(390px,100%);box-shadow:0 0 0 1px #ffffff25}
+  @media(max-width:850px) {header span {display:none}}
+  @media(max-width:590px) {button {display:none} a,button {padding:10px 8px} body {font-size:12px}}
+</style>
+<header>
+  <span>TriplexSolutio · Vista local</span>
+  <nav aria-label="Versión">
+    <a target="demo" href="actual.html">Actual</a>
+    <a target="demo" href="orbita.html">Órbitas</a>
+    <a target="demo" href="index.html" aria-current="page">Three.js</a>
+  </nav>
+  <div>
+    <button aria-pressed="false">Móvil · 390 px</button>
+    <a href="index.html" target="_blank" rel="noopener">Abrir ↗</a>
+  </div>
+</header>
+<iframe name="demo" title="Portada de TriplexSolutio" src="index.html"></iframe>
+<script>
+  const preview = document.querySelector('iframe');
+  const mobile = document.querySelector('button');
+  mobile.onclick = () => mobile.setAttribute('aria-pressed',String(document.body.classList.toggle('phone')));
+  const links = [...document.querySelectorAll('nav a')];
+  preview.onload = () => {
+    try {
+      const current = preview.contentWindow.location.href.split('#')[0];
+      document.querySelector('div a').href = current;
+      for (const link of links) {
+        if (link.href === current) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+    } catch { /* External profile navigation is independent of the comparison. */ }
+  };
+</script>
+</html>

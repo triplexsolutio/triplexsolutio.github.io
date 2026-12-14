@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "esbuild": "0.27.7",
+    "three": "0.186.1",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "name": "triplexsolutio-preview",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

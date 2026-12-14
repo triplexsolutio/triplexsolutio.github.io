@@ -15,8 +15,16 @@ La rama traffic contiene el corte semanal y la rama metrics el cierre mensual. C
 
 El recuento de seguidores usa el último día común a los seis perfiles, sin X. La tasa de interacción de Instagram es el total de interacciones dividido por las visualizaciones del mismo intervalo. La media global de visualizaciones comunicada por el creador es independiente de esta tasa.
 
-Los visitantes únicos de AnimeVeritas se consultan para todo el intervalo en una sola petición. Search Console aporta impresiones y clics consolidados de búsqueda web. De la publicidad solo se publican impresiones y clics.
+Los visitantes únicos de AnimeVeritas se consultan para todo el intervalo en una sola petición. Search Console aporta impresiones y clics consolidados de búsqueda web. La web añade los ingresos de Adsterra en USD a las impresiones y los clics solo cuando llega un mes completo. El media kit y la impresión del navegador excluyen el importe.
 
 ## Publicación
 
 El flujo monthly.yml admite una vista previa manual con publish=false. Selecciona weekly para el corte de Vercel. Para publicar se valida que el PDF ocupe una página, contenga texto y conserve los enlaces del proyecto y de contacto. El HTML, el PDF y ops/current.json se guardan juntos en main. Cloudflare Pages sirve el resultado de node build.mjs.
+
+## Ingresos de Adsterra
+
+El colector de AnimeVeritas en `.github/scripts/portfolio.py` suma las lecturas diarias de los dominios seleccionados en el mismo intervalo UTC que las impresiones y los clics. Redondea una vez a centavos de dólar y envía el entero opcional `ads.adRevenueUsdCents` por la rama metrics. El cierre del día 1 y las correcciones del 4 y el 6 usan la misma fila. No se envían a la web los importes diarios ni las credenciales.
+
+Un cero verificado se muestra como 0,00 USD. Si el siguiente periodo llega sin importe, se oculta la fila de ingresos. Una entrega antigua sin ingresos no sobrescribe un cierre completo del mismo mes. El importe mensual forma parte del HTML público y de los datos de publicación. La generación del PDF retira la fila antes de imprimir y la hoja de impresión también la oculta.
+
+Al desplegar, actualizar primero el receptor TriplexSolutio y después el colector AnimeVeritas. Las versiones anteriores del receptor rechazan campos desconocidos.

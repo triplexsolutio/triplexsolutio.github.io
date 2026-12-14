@@ -11,7 +11,7 @@ Revisión de la copia local de AnimeVeritas y de la portada pública el 14 de di
 | src/components/anime/anime-detail-page.tsx obtiene catálogo y colecciones con ayudas de caché | Los fallos de caché pueden requerir trabajo de servidor. Dos llamadas en el código no demuestran dos consultas reales | Caso de estudio en texto |
 | src/lib/home/client/social-proof.ts consulta /api/social-proof. La ruta cachea datos 900 segundos y permite reutilización en CDN | Hay una petición del navegador aunque pueda resolverse desde caché | Total fijo y desglose de seis perfiles |
 | src/config/image-optimization.ts activa las categorías de optimización | Una variante nueva puede generar trabajo de transformación | Símbolo SVG y globo WebP preparados de antemano |
-| src/app/layout.tsx integra cuentas, planes, anuncios y analítica | Estas funciones requieren recursos del cliente y algunas usan servicios remotos | Solo la calculadora local usa JavaScript. Sin píxeles, iframes ni fuentes remotas |
+| src/app/layout.tsx integra cuentas, planes, anuncios y analítica | Estas funciones requieren recursos del cliente y algunas usan servicios remotos | JavaScript local para el globo, las métricas, el gráfico y la calculadora. Sin píxeles, iframes ni fuentes remotas |
 | vercel.json programa social-stats a diario | Es trabajo independiente de las visitas | Sin cron ni conexión al panel |
 
 El árbol local contiene 49 archivos page.tsx y 92 route.ts bajo src/app/api. Es un inventario de código. Para priorizar ahorros en AnimeVeritas, cruzar los últimos 30 días ya disponibles de CPU por ruta, invocaciones, regeneraciones, transformaciones de imagen y transferencia con las páginas vistas y los ingresos del mismo periodo. Separar rastreadores y comprobar aciertos de caché antes de cambiar la aplicación.
@@ -29,9 +29,13 @@ La referencia de color es src/app/globals.css de AnimeVeritas. Fondo #050816, ti
 - Carlos aportó la media mensual de más de seis millones de visualizaciones en el conjunto de sus redes. No se ha verificado esa media con una serie completa de datos de todas las plataformas.
 - El panel de AnimeVeritas mostró 131.593 seguidores el 14 de diciembre de 2026 en seis cuentas. Se excluye X. Son seguidores agregados y una misma persona puede seguir varios perfiles.
 - Windsor.ai para Instagram de @triplexsolutio del 14 de noviembre al 13 de diciembre de 2026. La tasa divide 59.739 interacciones por el total de visualizaciones de esa cuenta. La lista de tipos de interacción es parcial.
-- Los resultados de la web cubren noviembre de 2026. Vercel Web Analytics con producción, Google Search Console con búsqueda web y Adsterra con el dominio animeveritas.com en UTC. Se publican solo las impresiones y los clics de Adsterra. El enlace de afiliado se identifica como tal.
+- Los resultados de la web cubren noviembre de 2026. Vercel Web Analytics con producción, Google Search Console con búsqueda web y Adsterra con el dominio animeveritas.com en UTC. La web muestra también los ingresos mensuales de Adsterra cuando llega un cierre completo. El PDF conserva solo las impresiones y los clics. El enlace de afiliado se identifica como tal.
 - Tarifas de creator-collaboration-calculator.tsx de AnimeVeritas. Un reel o carrusel cuesta 300 €, una historia 60 €, cada día destacado 20 € y cada día de enlace 30 €. El pack fijo aplica el 20 % de descuento.
 
 ## Validación local
 
 En Edge se probaron 23 anchos entre 320 y 2048 px. El control de detalle se expande y se contrae. Se verificaron 336 € para el pack, 420 € para la misma selección a medida y 480 € con dos días de enlace. El navegador prepara un correo sin enviarlo. Sin JavaScript permanecen la oferta, el detalle de las redes y las vías de contacto. La descarga del PDF es opcional, con enlaces a los perfiles y al correo.
+
+## Portada Three.js
+
+La portada integra la variante Three.js del [comparador](propuestas/DESIGN.md). Mantiene el texto y enlaces en HTML y carga el módulo al entrar en pantalla. El globo se gira arrastrando y se pausa pulsando su centro. Los periodos se consultan con ratón, teclado o toque. El PDF conserva la imagen y muestra los periodos en la cabecera de la comunidad. El gráfico de visitantes se calcula a partir de la serie incluida en la página.

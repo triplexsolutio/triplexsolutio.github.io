@@ -55,6 +55,11 @@ def validate(key, row):
     required=set(FIELDS[key].split())
     dates={'end','start'} if key=='instagram' else {'end'}
     extra={'daily','refs'} if key=='vercel' else set()
+    if key=='ads' and isinstance(row,dict) and 'adRevenueUsdCents' in row:
+        extra={'adRevenueUsdCents'}
+        cents=row['adRevenueUsdCents']
+        if type(cents) is not int or not 0<=cents<=10**11:
+            raise ValueError('importe no válido')
     if not isinstance(row,dict) or set(row)!=required|dates|extra: raise ValueError('campos inesperados')
     for field in required:
         if type(row[field]) is not int or not 0<=row[field]<=10**11: raise ValueError('valor no válido')
@@ -64,6 +69,8 @@ def validate(key, row):
         raise ValueError('periodo o tasa no válidos')
     if key=='followers' and not all(row[f] for f in required): raise ValueError('perfil sin lectura')
     if key=='vercel': validate_traffic(row)
+    if key=='ads' and extra and (date.fromisoformat(row['end'])+timedelta(days=1)).day!=1:
+        raise ValueError('ingresos sin cierre mensual')
     if key=='google' and row['searchClicks']>row['searchViews']: raise ValueError('clics sin impresiones')
     if not any(row[f] for f in required): raise ValueError('sin datos')
 
@@ -83,6 +90,9 @@ def merge(current,candidate,now):
             if end>last and not (k=='followers' and end<=now): continue
             if k!='followers' and end.replace(day=1)!=last.replace(day=1): continue
             if k=='instagram' and row['start']!=last.replace(day=1).isoformat(): continue
+            if k=='ads' and 'adRevenueUsdCents' in current[k] and end==last and row['end']==current[k]['end'] and 'adRevenueUsdCents' not in row:
+                # Do not let a legacy retry erase a verified close for the same month.
+                continue
             result[k]=row
         except (ValueError,TypeError,KeyError):
             print('::warning::Datos rechazados para '+k)
@@ -102,11 +112,17 @@ def render(source,state,now):
     first=short(a).rsplit(' ',1)[0] if a.year==b.year else short(a)
     m['period']=first+' al '+short(b)
     m['followersDate']=short(c)
-    m['updated']=short(max(b,c))
+    m['igRange']=f'{first} – {short(b)}'
     m['caption']=f'Instagram · {first} – {short(b)} / Seguidores · {short(c)}'
     for k in ('google','ads'):
         end=date.fromisoformat(state[k]['end'])
         m[k+'Date']=f'<time datetime="{end}">{period(end)}</time>'
+    m['adRevenue']=''
+    cents=state['ads'].get('adRevenueUsdCents')
+    if cents is not None:
+        dollars=format(cents//100,',').replace(',','.')
+        m['adRevenue']=(f'<div class="ad-revenue"><span>Ingresos de Adsterra</span>'
+                        f'<b>{dollars},{cents%100:02d} USD</b></div>')
     traffic=state['vercel']
     end=date.fromisoformat(traffic['end'])
     start=end-timedelta(days=29)
