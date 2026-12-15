@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automatización de redes sociales | TriplexSolutio</title>
+<meta name="description" content="Prueba mi panel de respuestas automáticas. Crea una regla por palabra clave y simula los comentarios y mensajes de tus clientes sin conectar tus redes.">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" type="image/webp" href="art/logo.webp">
+<link rel="stylesheet" href="site.css?v=25">
+<link rel="stylesheet" href="automatizacion-redes-sociales.css?v=5">
+<script defer src="automatizacion-redes-sociales.js?v=4"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icons"><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="chip" viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="6"/><path d="M17 4v6m7-6v6m7-6v6M17 38v6m7-6v6m7-6v6M4 17h6m-6 7h6m-6 7h6m28-14h6m-6 7h6m-6 7h6M16 30l4-12h2l4 12m-8-4h6m7-8v12"/></symbol>
+<symbol id="cake" viewBox="0 0 48 48"><path d="M9 26h30l-4 15a3 3 0 0 1-3 2H16a3 3 0 0 1-3-2zm9 5 1 7m5-7v7m6-7-1 7M10 26a6 6 0 0 1-1-11 7 7 0 0 1 8-7 8 8 0 0 1 14 0 7 7 0 0 1 8 7 6 6 0 0 1-1 11"/><path stroke-width="3.6" d="M15 17h.1m9-5h.1m7 6h.1m-9 2h.1"/></symbol>
+<symbol id="bag" viewBox="0 0 48 48"><path d="M9 15h30l4 24a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM16 19v-8a8 8 0 0 1 16 0v8M8 21q16 13 32 0"/><rect x="21" y="25" width="6" height="7" rx="1" fill="currentColor"/></symbol>
+<symbol id="layout" viewBox="0 0 48 48"><rect x="5" y="6" width="38" height="36" rx="5"/><path d="M5 16h38M21 16v26m-11-31h.1m5 0h.1M27 29h10m-5-5v10"/></symbol>
+<symbol id="spark" viewBox="0 0 48 48"><path d="M21 8Q20 25 4 26q16 2 17 18 2-16 18-18Q23 24 21 8Zm15-5v12m-6-6h12"/></symbol>
+<symbol id="code" viewBox="0 0 48 48"><path d="m13 14-10 10 10 10m22-20 10 10-10 10M29 6 19 42"/></symbol><symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="comment" viewBox="0 0 24 24"><path d="M4.2 16.7A9.3 9.3 0 1 1 8 20L3 21.3Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.3"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="M2.5 10 21 3l-7 18.5L10.5 13zM10.5 13 21 3"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13.5 2 4 14h7l-.5 8L20 10h-7z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="both" viewBox="0 0 24 24"><path d="M16 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10l4-3h2M9 10a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11l-4-3h-6a2 2 0 0 1-2-2Z"/></symbol></svg>
+<header><a class="demoBrand" href="index.html#automatizacion" aria-label="Volver a la portada de TriplexSolutio"><img width="34" height="34" src="art/triplexsolutio.webp" alt=""><span>Triplex<b>Solutio</b></span></a><div class="headerTools"><button type="button" id="themeToggle" aria-label="Cambiar a modo claro">
+<svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
+<span id="themeLabel">Modo claro</span></button><a class="headerLink" href="#oferta">Pedir propuesta <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></header>
+<main>
+<section class="top">
+<div class="introCopy"><p class="kicker"><i></i>Demo interactiva</p><h1>Automatización de<br><span>redes sociales</span></h1>
+<p>Elige un negocio y abre una palabra clave para probar la conversación que recibiría tu cliente.</p></div>
+<div class="illustration" aria-hidden="true">
+<svg class="ribbon" viewBox="0 0 640 300" preserveAspectRatio="none">
+<defs><linearGradient id="silk" x1="0%" x2="100%" y1="0%" y2="0%"><stop stop-color="#bbeaff" stop-opacity="0"/><stop offset=".27" stop-color="#8bdbff"/><stop offset=".53" stop-color="#63cfff"/><stop offset=".78" stop-color="#339cff"/><stop offset="1" stop-color="#1675dc" stop-opacity="0"/></linearGradient></defs>
+<g fill="none" stroke="url(#silk)" stroke-width=".92" opacity=".34" id="rays"></g>
+<path d="M142 183 C250 183 211 130 315 130 S418 90 512 90" fill="none" stroke="#e0fbff" stroke-width="1.6" stroke-dasharray="2 7" opacity=".78"/>
+</svg>
+<div class="tile first"><svg><use href="#comment"/></svg></div>
+<div class="tile middle"><svg><use href="#bolt"/></svg></div>
+<div class="tile last"><svg><use href="#send"/></svg></div>
+</div>
+</section>
+<div class="work" id="work">
+<div class="row workspace">
+<nav class="templates" aria-label="Negocio de ejemplo">
+<button data-example="2" aria-pressed="true"><svg aria-hidden="true"><use href="#chip"/></svg><span>TriplexSolutio</span></button>
+<button data-example="0" aria-pressed="false"><svg aria-hidden="true"><use href="#cake"/></svg><span>Magdalenas del Barrio</span></button>
+<button data-example="1" aria-pressed="false"><svg aria-hidden="true"><use href="#bag"/></svg><span>Bolsos de Marisol</span></button>
+</nav>
+<div class="controls" role="group" aria-label="Diseño del panel">
+<button data-style="base">Estándar</button><button data-style="preset" id="preset">Plantilla</button><button data-style="custom"><svg aria-hidden="true"><use href="#sliders"/></svg>A medida</button>
+</div></div>
+<section class="library" id="library" aria-labelledby="rulesHeading">
+<div class="row heading">
+<div class="ruleTitle"><div class="profile"><svg aria-hidden="true"><use href="#instagram"/></svg>Instagram<span>·</span><b id="board">TriplexSolutio</b></div>
+<h2 id="rulesHeading" tabindex="-1">Respuestas automáticas <span id="ruleCount"></span></h2></div>
+<div class="toolbar"><label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" aria-label="Buscar por palabra clave" id="filter" placeholder="Buscar palabra clave"></label>
+<button class="action" id="newRule"><svg aria-hidden="true"><use href="#plus"/></svg>Nueva regla</button></div>
+</div>
+<small role="status" id="notice"></small>
+<div class="listHead" aria-hidden="true"><div><span>Palabras clave</span><span>Canal</span><span>Recorrido</span><span>Botones</span></div><span>Estado</span><span>Acciones</span></div>
+<div id="items"></div>
+<div class="localNote"><svg aria-hidden="true"><use href="#shield"/></svg><small id="storageNote">Simulación local. Sin envíos reales.</small></div>
+</section>
+<div id="ruleEditor" hidden>
+<div class="row editbar"><div><small id="editingLabel"></small><b id="draftTitle"></b></div><div class="controls"><button id="cancel">Cancelar</button><button class="saveRule">Guardar regla</button></div></div>
+<details id="special" class="banner" hidden>
+<summary><svg aria-hidden="true"><use href="#layout"/></svg>Personalizar la distribución y los campos <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+<p>Elige qué aparece primero y qué campos necesita tu equipo.</p>
+<div class="tools"><label>Primer bloque<select id="first"><option value="messages">Mensajes</option><option value="links">Botones y enlaces</option><option value="detail">Datos del negocio</option></select></label>
+<label>Vista del cliente<select id="side"><option value="right">Derecha · debajo en móvil</option><option value="left">Izquierda · arriba en móvil</option></select></label>
+<div class="checks"><label><input id="showPublic" type="checkbox" checked>Respuesta pública</label><label><input id="showDetail" type="checkbox" checked>Campo adicional</label><label><input type="checkbox" id="bilingual">Elegir idioma</label></div></div>
+</details>
+<div class="lab" id="replyLab">
+<section class="editor" aria-label="Configuración de la regla" id="editor">
+<div class="row paneHead"><h2 class="paneTitle"><svg aria-hidden="true"><use href="#sliders"/></svg><span id="editorTitle">Configura la regla</span></h2><button class="mini" id="reset">Restaurar</button></div>
+<section class="fold" id="trigger">
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="triggerBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="triggerTitle">Activación</span><small id="triggerSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<div id="triggerBody" class="foldBody" hidden><div class="ruleSettings">
+<label>Se activa con<select id="channel"><option value="comment">Comentario</option><option value="dm">Mensaje directo</option><option value="both">Comentario o mensaje directo</option></select></label>
+<label>Estado<select id="enabled"><option value="yes">Activa</option><option value="no">Pausada</option></select></label>
+
+</div>
+<div class="keywordField">
+<label for="key">Palabras clave</label>
+<input id="key" placeholder="Ej. INFO, PRECIO, TARIFAS" aria-describedby="keywordHelp" autocomplete="off" spellcheck="false">
+<small id="keywordHelp">Separa con comas y pulsa una palabra para probarla.</small>
+<div class="keywordChoices" id="keywordChoices" role="group" aria-label="Palabra que activa la simulación" hidden></div>
+</div>
+</div>
+</section>
+<div id="blocks">
+<section class="fold" id="publicBox">
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="publicBoxBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="publicBoxTitle">Respuesta pública</span><small id="publicBoxSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<div id="publicBoxBody" class="foldBody" hidden><div class="row"><label for="pub">Una respuesta por línea</label><small id="variantCount"></small></div>
+<textarea id="pub" rows="5" aria-describedby="publicHelp" placeholder="Escribe una respuesta por línea"></textarea>
+<small id="publicHelp">Con una línea se responde siempre lo mismo. Con varias se elige una al azar por comentario. Las líneas vacías se ignoran.</small>
+</div>
+</section>
+<section class="fold" id="privateBox">
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="privateBoxBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="privateBoxTitle">Mensaje privado</span><small id="privateBoxSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<div id="privateBoxBody" class="foldBody" hidden><label>Recorrido del mensaje<select id="mode"><option value="pick">Confirmar la elección en el chat</option><option value="url">Abrir el enlace directamente</option><option value="lang">Preguntar el idioma primero</option></select></label>
+<label id="promptBox" hidden>Pregunta para elegir idioma<textarea id="prompt" rows="3" maxlength="300"></textarea></label>
+<label><span id="msgLabel">Mensaje privado</span><textarea id="msg" rows="3" maxlength="400"></textarea></label>
+<label id="engBox" hidden>Mensaje privado en inglés<textarea id="eng" rows="3" maxlength="400"></textarea></label>
+</div>
+</section>
+<section class="fold" id="detail">
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="detailBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="detailTitle">Datos del negocio</span><small id="detailSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<div id="detailBody" class="foldBody" hidden><label id="fieldNameBox">Nombre del campo<input id="fieldName" maxlength="40"></label>
+<div class="two"><label><span id="fieldLabel"></span><input id="extra" maxlength="60"></label><label><span id="choiceLabel"></span><select id="choice"></select></label></div>
+<label id="extraEnBox" hidden>Detalle en inglés<input id="extraEn" maxlength="130"></label><small>El detalle aparece al final del mensaje privado.</small>
+</div>
+</section>
+<section class="fold" id="links">
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="linksBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="linksTitle">Botones y enlaces</span><small id="linksSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<div id="linksBody" class="foldBody" hidden><div class="row"><strong id="count"></strong><button class="mini" id="add">＋ Añadir botón</button></div><div id="fields"></div></div>
+</section>
+</div>
+<a id="try" href="#chat" class="action">Ver conversación <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>
+<section class="screen" id="chat" aria-label="Conversación de ejemplo">
+<div class="row paneHead"><h2 class="paneTitle"><svg aria-hidden="true"><use href="#comment"/></svg>Vista del cliente</h2><span class="pill" id="simState">Simulación</span></div>
+<div class="previewBrand">
+<div class="art" aria-hidden="true"><svg><use id="art1"/></svg><svg><use id="art2"/></svg><svg><use id="art3"/></svg></div>
+<div><strong id="name"></strong><small id="post"></small></div></div>
+<div id="feed">
+<div id="commentZone" class="previewZone">
+<div class="zoneLabel"><span data-for="trigger"></span>Comentario</div>
+<div class="comment"><strong>Laura</strong><mark id="word"></mark></div>
+</div>
+<div id="replyZone" class="previewZone">
+<div class="zoneLabel"><span data-for="publicBox"></span>Respuesta pública</div>
+<div class="reply" id="replyLine"><strong id="sender"></strong> <span id="reply" aria-live="polite"></span></div>
+<div class="row" id="commentTest"><small id="sampleNumber" role="status"></small><button type="button" class="mini" id="anotherComment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M5 8a8 8 0 0 1 15 3M4 13a8 8 0 0 0 15 3"/></svg>Otro comentario</button></div>
+</div>
+</div>
+<div id="incoming" class="previewZone" hidden><div class="zoneLabel"><span data-for="trigger"></span>Mensaje recibido</div><div class="chosen" id="dmWord"></div></div>
+<div id="privateZone" class="previewZone">
+<div class="zoneLabel"><span data-for="privateBox"></span><span id="chatLabel">Mensaje privado</span></div>
+<div id="intro"></div>
+<div id="next" aria-live="polite" hidden></div>
+</div>
+<div id="destination" aria-live="polite" hidden><small id="destTitle"></small><b id="destName"></b><span id="destUrl"></span></div>
+<details id="testStats"><summary>Actividad de la simulación <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+<div id="tracking" aria-live="polite" class="result"><div><small>Elección en el chat</small><b id="decision">—</b></div><div><small>Clic en el enlace</small><b id="click">—</b></div></div>
+<small>La demo no abre enlaces ni envía mensajes reales.</small></details>
+<a href="#editor" class="mini returnEdit">Volver a la regla ↑</a>
+</section>
+</div>
+<div class="row editfoot"><button id="backList" class="mini">Cancelar</button><button class="action saveRule">Guardar regla</button></div>
+</div>
+</div>
+<dialog id="deleteDialog" aria-labelledby="deleteHeading"><h2 id="deleteHeading">¿Eliminar esta regla?</h2><p id="removeName"></p><div class="row"><button id="cancelDelete" class="control" autofocus>Cancelar</button><button class="action" id="removeRule">Eliminar</button></div></dialog>
+<div class="plans" aria-label="Modalidades de servicio">
+<button data-style="base" aria-pressed="true"><small>Menor inversión</small><strong>Panel estándar</strong><span>Partimos de la interfaz de la demo. Tú editas las palabras clave, los mensajes, los idiomas y los botones.</span><small>Ver panel estándar ↑</small></button>
+<button data-style="custom" aria-pressed="false"><small>Presupuesto personalizado</small><strong>Panel a medida</strong><span>Diseño cada pantalla con tu marca. Tú decides qué campos necesita tu equipo, dónde aparecen y qué recorrido sigue el cliente.</span><small>Probar la personalización ↑</small></button>
+</div>
+<p class="future">¿También quieres programar publicaciones? Estudiamos esa posibilidad para tu negocio según las redes y los formatos que utilices.</p>
+<section class="offer" id="oferta">
+<div><h2>¿Qué tarea repites cada día en tus redes?</h2><p>Cuéntame qué te gustaría automatizar y en qué redes. Te propongo una primera versión con alcance, plazo y precio. Si necesitas pantallas propias, te las presupuesto por separado.</p></div>
+<div><button id="ask" class="action">Pedir una propuesta <svg aria-hidden="true"><use href="#arrow"/></svg></button><small>Incluye tu ejemplo en el correo</small></div>
+</section>
+</main>
+<footer id="pie" class="wrap">
+  <a href="index.html" class="brand"><img src="art/triplexsolutio.webp" width="32" height="32" alt="">TriplexSolutio</a>
+  <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="politica-cookies.html">Cookies</a>
+  <p>Soy desarrollador de software sénior en una importante consultora tecnológica de España. Todo esto lo hago como hobby porque me gusta enseñar lo que sé y echar una mano a quien lo necesite, a buen precio :)</p>
+</footer>
+<dialog id="contact" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading">Cuéntame tu caso</h2><button id="close" class="control" aria-label="Cerrar">×</button></div>
+<p>He preparado un borrador con tu ejemplo. Revísalo y añade tu cuenta antes de enviarlo.</p>
+<label>Tu consulta<textarea id="body" rows="10"></textarea></label>
+<a id="mail" class="action">Abrir mi aplicación de correo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<small>Solo se enviará si lo confirmas en tu correo. También puedes copiar el texto y escribir a triplexsolutio@gmail.com.</small></dialog>
+</body></html>
