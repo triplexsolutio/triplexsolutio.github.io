@@ -24,6 +24,14 @@ El titular explica la actividad de Carlos. La biografía combina su formación y
 
 La referencia de color es src/app/globals.css de AnimeVeritas. Fondo #050816, titulares blancos y cian #22d3ee, botones de 6 px con degradado de #77f7d5 a #29b3ff, paneles con borde gris azulado, Manrope y Space Grotesk locales. La cabecera y el pie usan una copia optimizada del logo original img/logo_.webp de la revisión 3ae1af3. El favicon conserva la versión img/logo.webp de esa web. El globo es una ilustración de la red de perfiles. Los arcos son decorativos y no indican ubicaciones de visitantes. La proyección de continentes usa [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), datos de dominio público.
 
+## Plataformas de IA
+
+La franja de colaboraciones entre el caso de AnimeVeritas y «Trabajemos juntos» identifica las ocho marcas con las que Carlos ha colaborado. Los símbolos de `art/plataformas.svg` comparten el gris claro del texto, con fondos transparentes y tamaños ajustados visualmente. Se distribuyen en una fila, en dos desde 960 px hacia abajo y en cuatro por debajo de 400 px. La franja se omite en impresión para conservar el formato del media kit.
+
+Los primeros cuatro enlaces proceden de `src/lib/affiliates/platforms.ts` de AnimeVeritas. Carlos facilitó el de DomoAI. Syntx admite HTTPS y su campaña de descuento está comentada en origen. Los cinco enlaces llevan flecha y rel="sponsored". Picsart, AIReel y TuttiFrutti son informativos.
+
+Los trazados proceden de las cabeceras de [Higgsfield](https://higgsfield.ai/), [Hailuo AI](https://hailuoai.video/) y [AIReel](https://www.aireel.net/), del [símbolo de ImagineArt](https://cdn-imagine.vyro.ai/imagine-static-pages/landing-pages-assets/shared/imagine-art-icon-logo.svg), del icono de [Syntx](https://syntx.ai/) y de [Picsart en Simple Icons](https://cdn.simpleicons.org/picsart). El robot de [DomoAI](https://www.domoai.app/) es una adaptación vectorial simplificada del [icono de la marca](https://www.domoai.app/apple-touch-icon.png). El símbolo de TuttiFrutti adapta el [icono de su cabecera](https://tuttifrutti.app/tuttifrutti-icon-192.png) a un solo color. La página sirve todos los símbolos desde el propio sitio.
+
 ## Procedencia y periodos
 
 - Carlos aportó la media mensual de más de seis millones de visualizaciones en el conjunto de sus redes. No se ha verificado esa media con una serie completa de datos de todas las plataformas.
