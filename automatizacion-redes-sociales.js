@@ -49,9 +49,9 @@ const examples=[
 {business:"TriplexSolutio",key:"SKILL",reward:"mis skills.",post:"Así preparo mis imágenes de anime con IA.",pub:"Te paso mis skills por DM 📩 / Check your DMs!\n¡Listo! Mira también en solicitudes 👀 / DM sent!\n¡Hecho! 🙌 / Check your inbox and message requests.",msg:"¡Hola! 👋 Aquí tienes mis skills de AnimeVeritas.",eng:"Hi! 👋 Browse my skills on AnimeVeritas.",mode:"lang",labels:["Ver skills"],en:["View skills"]}
 ];
 const cases=[
-{icons:["cake","cake","cake"],title:"Pedidos y recogida",short:"Pedidos",field:"Punto de recogida",value:"Tienda del barrio",select:"Horario de recogida",options:["Sábado · 10 a 12 h","Sábado · 12 a 14 h","Domingo · 10 a 12 h"],urls:["https://magdalenas.example/caja-6","https://magdalenas.example/caja-12"],first:"detail",side:"left",group:"Cajas disponibles"},
-{icons:["bag","bag","bag"],title:"Catálogo de bolsos",short:"Catálogo",field:"Colección",value:"Primavera",select:"Disponibilidad",options:["En tienda y online","Solo en tienda","Solo online"],urls:["https://marisol.example/bandoleras","https://marisol.example/bolsos-de-mano","https://marisol.example/mochilas"],first:"links",side:"right",group:"Categorías"},
-{icons:["code","chip","spark"],title:"IA y tecnología",short:"Skills",field:"Skill",value:"Guía de imágenes con IA",select:"Formato",options:["Guía PDF","Vídeo","Plantilla"],urls:["https://animeveritas.com/skills"],first:"messages",side:"right",group:"Botones"}
+{icons:["cake","cake","cake"],title:"Pedidos y recogida",short:"Pedidos",field:"Punto de recogida",value:"Tienda del barrio",select:"Horario de recogida",options:["Sábado · 10 a 12 h","Sábado · 12 a 14 h","Domingo · 10 a 12 h"],urls:["https://magdalenas.example/caja-6","https://magdalenas.example/caja-12"],first:"detail",side:"left"},
+{icons:["bag","bag","bag"],title:"Catálogo de bolsos",short:"Catálogo",field:"Colección",value:"Primavera",select:"Disponibilidad",options:["En tienda y online","Solo en tienda","Solo online"],urls:["https://marisol.example/bandoleras","https://marisol.example/bolsos-de-mano","https://marisol.example/mochilas"],first:"links",side:"right"},
+{icons:["code","chip","spark"],title:"IA y tecnología",short:"Skills",field:"Skill",value:"Guía de imágenes con IA",select:"Formato",options:["Guía PDF","Vídeo","Plantilla"],urls:["https://animeveritas.com/skills"],first:"messages",side:"right"}
 ];
 const extraEnglish=["Local pickup · Saturday, 10 am to noon","Spring · In store and online","AI image guide · PDF"];
 const defaultPrompt="¡Hola! 👋 Antes de enviarte la información, ¿en qué idioma prefieres recibirla?\nHi! Would you like the details in English or Spanish?";
@@ -143,7 +143,6 @@ function setWorkspace(){
   setText("chatLabel","Mensaje privado");
   setText("detailTitle",info.title);
   setText("choiceLabel",info.select);
-  setText("linksTitle",style==="base"?"Botones y enlaces":info.group+" y enlaces");
   $("first").querySelector('[value="detail"]').disabled=!$("showDetail").checked;
   if(!$("showDetail").checked&&$("first").value==="detail")$("first").value="messages";
   const first=standard?"messages":tailor?$("first").value:info.first;
