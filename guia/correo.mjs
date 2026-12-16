@@ -1,7 +1,6 @@
-import comunes from '../content/comunes.json' with {type:'json'};
-import guia from '../content/guia.json' with {type:'json'};
-import emails from '../content/emails.json' with {type:'json'};
+import datos from './datos.cjs';
 import {escapeHtml as esc} from '../ops/escape.mjs';
+const {comunes, guia, emails}=datos;
 
 // The online links are enabled only when the interactive guide is published.
 export function guideEmail({ base, pdf, online }) {
