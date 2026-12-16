@@ -16,6 +16,7 @@
   const status = form.querySelector('[role=status]');
   const api = form.action;
   const label = send.lastChild.textContent;
+  const verifying = 'Espera a que termine la verificación y pulsa «Recibir la guía».';
   let widget, token, ready;
   function message(text,error = false) {
     status.dataset.error = String(error);
@@ -35,7 +36,10 @@
     });
     widget = window.turnstile.render('#guia-check',{
       sitekey, action:'guia_ia',theme:'dark',size:'flexible',
-      callback:value=>{token=value;message('')},
+      callback:value=>{
+        token=value;
+        if (status.textContent===verifying) message('');
+      },
       'expired-callback':()=>{token=null},
       'error-callback':()=>{token=null;message('No se pudo completar la verificación. Recarga la página.',true)}
     });
@@ -56,7 +60,7 @@
     try {
       if (!await warmup()) throw Error();
       if (!token) {
-        message('Espera a que termine la verificación y pulsa «Recibir la guía».');
+        message(verifying);
         return;
       }
       tried=true;
