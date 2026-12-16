@@ -105,6 +105,9 @@ def render(source,state,now):
         for f in FIELDS[k].split():
             if f!='engagementBps': m[f]=format(row[f],',').replace(',','.')
     followers=state['followers']
+    if '<!--m:avRounded-->' in source:
+        thousands, remainder = divmod(followers['av'], 1000)
+        m['avRounded'] = ('más de ' if remainder else '') + str(thousands) + ' mil'
     m['followers']=format(sum(followers[x] for x in FIELDS['followers'].split()),',').replace(',','.')
     ig=state['instagram']
     m['engagement']=format(ig['engagementBps']/100,'.2f').replace('.',',')+' %'
@@ -137,6 +140,13 @@ def render(source,state,now):
     if set(re.findall(pattern,source))!=set(m): raise ValueError('Revisar marcadores de la plantilla')
     return re.sub(pattern,lambda r:'<!--m:'+r[1]+'-->'+m[r[1]]+'<!--/m-->',source)
 
+def sync_audience(collab,home):
+    section=r'<section id="audiencia"[^>]*>.*?</section>'
+    match=re.search(section,home,re.S)
+    if not match or len(re.findall(section,collab,re.S))!=1:
+        raise ValueError('Revisar el bloque de audiencia compartido')
+    return re.sub(section,lambda _:match[0],collab,flags=re.S)
+
 if __name__=='__main__':
     now=today()
     base=json.loads(CURRENT.read_text(encoding='utf8'))
@@ -160,7 +170,13 @@ if __name__=='__main__':
     html=render(page.read_text(encoding='utf8'),state,now)
     import hashlib
     version=hashlib.sha256(json.dumps(state,sort_keys=True).encode()).hexdigest()[:10]
-    html=re.sub(r'Media-Kit.pdf\?v=[a-z0-9]+','Media-Kit.pdf?v='+version,html)
+    collab=ROOT/'colaboraciones.html'
+    updated=sync_audience(collab.read_text(encoding='utf8'),html)
+    updated=re.sub(r'Media-Kit.pdf\?v=[a-z0-9]+','Media-Kit.pdf?v='+version,updated)
+    if 'GITHUB_OUTPUT' in os.environ:
+        kit=render((ROOT/'ops/media-kit.html').read_text(encoding='utf8'),state,now)
+        (ROOT/'kit-source.html').write_text(kit,encoding='utf8')
+    collab.write_text(updated,encoding='utf8')
     page.write_text(html,encoding='utf8')
     CURRENT.write_text(json.dumps(state,indent=2)+'\n',encoding='utf8')
     if 'GITHUB_OUTPUT' in os.environ:

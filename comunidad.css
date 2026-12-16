@@ -1,0 +1,101 @@
+/* One audience block shared by the portfolio and the collaboration page. */
+#audiencia{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  margin:12px auto 24px;
+}
+#audiencia .highlights{grid-area:1 / 1;padding-block:13px}
+#audiencia .highlights i{width:39px;height:39px;border-radius:10px}
+#audiencia .highlights b{font-size:clamp(24px,2vw,29px)}
+#audiencia .highlights span{font-size:13px;margin-top:1px}
+#audiencia .profiles{grid-area:2 / 1;grid-template-columns:repeat(6,auto);gap:6px;margin:22px 0 6px}
+#audiencia .profiles a{min-height:44px;gap:8px;padding:3px 0}
+#audiencia .profiles svg{width:23px;height:23px}
+#audiencia .profiles b{font-size:19px}
+#audiencia .profiles small{margin-top:1px;font-size:11px}
+#audiencia .breakdown{grid-area:3 / 1;justify-self:center;align-self:center;margin:2px 0 0}
+#audiencia #fuentes{margin:0 auto 12px;width:min(100%,780px)}
+@media(min-width:761px) and (max-width:1260px){
+  main.wrap:has(>#audiencia){width:91%}
+}
+@media(min-width:1181px) and (max-width:1260px){
+  .intro .world{width:119%;margin-left:-10%}
+}
+@media(max-width:1050px){
+  #audiencia .profiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+  #audiencia .profiles a{justify-content:center;flex-direction:column;gap:6px;text-align:center}
+  #audiencia .profiles :is(.network,small){display:none}
+  #audiencia .profiles b{font-size:clamp(13px,3.55vw,18px)}
+  #audiencia .profiles a:has(use[href="#ig"]){position:relative}
+  #audiencia .profiles a:has(use[href="#ig"])::after{
+    content:"TS";position:absolute;top:17px;left:50%;font:700 9px/1.3 Manrope;
+    background:#0e2741;color:#bae6fd;border-radius:3px;padding-inline:2px
+  }
+  #audiencia .profiles a[href*="animeveritas.official"]:has(use[href="#ig"])::after{content:"AV"}
+}
+@media(max-width:870px){
+  #audiencia .highlights i{width:34px;height:34px}
+  #audiencia .highlights b{font-size:clamp(20px,5.6vw,29px)}
+  #audiencia .highlights{padding:12px 0}
+}
+@media(max-width:760px){
+  #audiencia .highlights i{display:none}
+  #audiencia .highlights span{font-size:clamp(10px,2.9vw,12px);line-height:1.35}
+  #audiencia .profiles{margin:15px 0 0}
+  #audiencia .profiles svg{width:21px;height:21px}
+  #audiencia .profiles a{gap:7px}
+}
+@media(max-width:540px){
+  #audiencia{margin-bottom:8px}
+  #audiencia .breakdown{font-size:12px}
+  #audiencia #fuentes{margin:0 0 12px;padding:0 12px}
+}
+@media(max-width:390px){
+  #audiencia .highlights span{font-size:10px}
+  #audiencia .highlights b{font-size:clamp(18px,5.6vw,22px)}
+}
+
+/* B. Keep each brand's accounts together. */
+#audiencia[data-layout=B] .profiles{grid-template-columns:2fr 1fr;gap:clamp(6px,1vw,16px);margin:14px 0}
+#audiencia .account-group{
+  display:grid;grid-template-columns:repeat(var(--accounts),minmax(0,1fr));
+  padding:10px 0 12px;border:1px solid #bae6fd26;border-radius:12px;background:#0a1324
+}
+#audiencia .account-group strong{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;
+  color:#b5e6ff;font-size:clamp(12px,1.3vw,16px);margin-bottom:6px
+}
+#audiencia .account-group strong::before,#audiencia .account-group strong::after{
+  content:"";height:1px;background:#bae6fd24;width:12%
+}
+#audiencia .account-group a{justify-content:center}
+#audiencia .account-group a+a{border-left:1px solid #bae6fd1a}
+#audiencia .account-group a::after,#audiencia .account-group small{display:none}
+#audiencia[data-layout=B] .breakdown{border:1px solid #22d3ee52;border-radius:24px;padding:0 18px;margin:0 0 10px}
+#audiencia[data-layout=B] .breakdown:hover{background:#22d3ee10}
+@media(max-width:540px){
+  #audiencia .account-group strong::before,#audiencia .account-group strong::after{display:none}
+  #audiencia .account-group b{font-size:clamp(12px,3.55vw,16px)}
+}
+
+/* C. Give the profile links a visible tap target. */
+#audiencia[data-layout=C] .profiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,.8vw,12px);margin:12px 0}
+#audiencia[data-layout=C] .profiles a{
+  flex-direction:column;text-align:center;padding:12px 2px;gap:5px;
+  border:1px solid #bae6fd21;border-radius:10px;background:linear-gradient(155deg,#10213a,#090e1b)
+}
+#audiencia[data-layout=C] .profiles a:is(:hover,:focus-visible){border-color:var(--cyan)}
+#audiencia[data-layout=C] .network{display:block;position:static;opacity:1;color:var(--pale);font-size:12px;margin:0 0 3px}
+#audiencia[data-layout=C] .profiles b{font-size:clamp(17px,1.7vw,23px)}
+#audiencia[data-layout=C] .profiles a::after{display:none}
+#audiencia[data-layout=C] .breakdown{width:100%;margin:0 0 6px;gap:10px}
+#audiencia[data-layout=C] .breakdown::before,#audiencia[data-layout=C] .breakdown::after{content:"";height:1px;flex:1;background:var(--faint)}
+@media(max-width:1050px){
+  #audiencia[data-layout=C] a[href*="instagram.com"] .network::after{content:" · TS";color:var(--cyan)}
+  #audiencia[data-layout=C] a[href*="animeveritas.official"] .network::after{content:" · AV"}
+}
+@media(max-width:760px){
+  #audiencia[data-layout=C] .profiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #audiencia[data-layout=C] .profiles a{padding:9px 0;gap:4px}
+  #audiencia[data-layout=C] .network{font-size:clamp(10px,2.85vw,12px)}
+}

@@ -2,7 +2,7 @@ import copy, contextlib, io
 from datetime import date
 import unittest
 import json
-from monthly import CURRENT, ROOT, render, merge
+from monthly import CURRENT, ROOT, render, merge, sync_audience
 from stage import aggregate
 
 class MonthlyTests(unittest.TestCase):
@@ -20,6 +20,17 @@ class MonthlyTests(unittest.TestCase):
         self.sample['instagram'].update(start="2026-12-01",end="2026-12-31")
         self.sample['google'].update(end="2026-12-28")
         self.sample['ads'].update(end="2026-12-31")
+
+    def test_portfolio_and_kit(self):
+        state=copy.deepcopy(self.base)
+        state['followers']['av']=24678
+        home=render((ROOT/'index.html').read_text(encoding='utf8'),state,self.now)
+        collab=sync_audience((ROOT/'colaboraciones.html').read_text(encoding='utf8'),home)
+        kit=render((ROOT/'ops/media-kit.html').read_text(encoding='utf8'),state,self.now)
+        for document in (home,collab,kit):
+            self.assertIn('<!--m:av-->24.678',document)
+        self.assertIn('más de 24 mil',home)
+        self.assertNotIn('guia-gratuita-ia',kit)
 
     def test_calendar_boundary(self):
         old=merge(self.base,self.sample,date(2026,12,28))

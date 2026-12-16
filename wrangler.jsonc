@@ -1,1 +1,13 @@
-{"name":"triplexsolutio","compatibility_date":"2026-01-01","pages_build_output_dir":"./dist"}
+{
+  "name": "triplexsolutio",
+  "compatibility_date": "2026-01-01",
+  "pages_build_output_dir": "./dist",
+  "env": {
+    "production": {
+      "vars": {
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGykVFSKEd1OxPa9",
+        "GUIDE_PUBLIC_URL": "https://triplexsolutio.pages.dev/muestras/guia-ia.pdf"
+      }
+    }
+  }
+}

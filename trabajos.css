@@ -1,0 +1,132 @@
+.bar{background:rgba(2,6,23,.9)}
+body{background:radial-gradient(ellipse 75% 760px at 72% 5%,#0a1c35,transparent 77%),var(--bg)}
+.hello,.btn,.automation-sample>.btn{border-radius:6px}
+#trabajos{padding-top:clamp(50px,4.2vw,72px);padding-bottom:clamp(54px,4.5vw,76px)}
+.platforms a{flex-direction:row;gap:8px;padding:4px;margin:-4px;min-height:41px}
+#platforms-title{font-size:14px;color:#cbd5e1}
+.sig span{background:var(--cyan)}
+.scene .postcard{width:44%;box-shadow:0 16px 42px #000a,0 0 0 1px #98dcff50}
+.scene .postcard img{aspect-ratio:274/363;object-fit:cover;object-position:left}
+.scene .filmcard{width:52%;left:2%}
+.case{margin-top:42px}
+.case>*{min-width:0}
+.case h3:not(.report-title h3,#fuentes h3){letter-spacing:-.046em}
+.case a:focus-visible{outline-offset:4px}
+.case p,.social-copy p,.contactgrid p,.summary,.offer p,.steps p{color:var(--text)}
+.case .more{border:0;padding:0;gap:8px 26px;margin-top:18px}
+.more a,.more a+a,.domain,.social-copy p a,.address,.partnership a{color:var(--cyan)}
+.more a:hover,.domain:hover,.social-copy p a:hover{text-decoration:underline;text-underline-offset:5px;color:white}
+.case .more a+a{color:#e2e8f0}
+.case .more a{font-size:15px}
+#caso-web{grid-template-columns:52% 43.5%;gap:4.5%;align-items:center}
+#caso-web:has(#trafico:not([hidden])){align-items:start}
+.sitework h3,.social-copy h3,.synopsis h3{margin:0 0 14px;font-size:clamp(31px,2.7vw,42px);line-height:1.1}
+.sitework h3 a{color:var(--cyan)}
+.sitework p,.social-copy p,.synopsis p{font-size:clamp(15px,1.13vw,18px);line-height:1.64;text-wrap:pretty}
+.devices{display:block;position:relative;width:90%;margin:26px auto 0;aspect-ratio:1.74}
+.devices img{position:absolute;box-shadow:0 0 32px #7dd3fc18,0 9px 26px #0007,0 0 0 1px #bae6fd35;transition:translate .28s}
+.devices .screen{width:88%;left:0;top:0;border-radius:12px}
+.devices .phone{height:96%;right:0;bottom:-2%;border:3px solid #0b1120;border-radius:13% / 6%;aspect-ratio:364/814;object-fit:cover;object-position:left;box-shadow:0 6px 24px #020617aa,0 0 0 1px #a0b7d5ab,0 0 26px #7dd3fc23}
+.devices:is(:hover,:focus-visible) .phone{translate:0 -4px}
+#resultados{padding:clamp(20px,1.85vw,30px);box-shadow:0 10px 40px #0003}
+#resultados .report-title h3{font-size:clamp(19px,1.6vw,24px)}
+.results-column .more{justify-content:center}
+#caso-redes{display:block;margin-top:18px}
+.social-intro{display:grid;grid-template-columns:42% 52%;gap:6%;align-items:center}
+.globe-view{position:relative;display:grid;place-items:center;min-width:0}
+#caso-redes .world{width:112%;margin:0;max-width:none;grid-area:1/1}
+.social-copy{padding:15px 0}
+.social-copy p a{font-weight:700}
+.social-copy p+p{margin-top:10px}
+.igshot{display:block;margin:19px auto 0;width:75%;border-radius:9px;overflow:hidden}
+/* The first 825 pixels of the profile screenshot contain the three pinned posts. */
+.igshot img{display:block;width:100%;aspect-ratio:825/363;object-fit:cover;object-position:left}
+.social-copy .more{margin-top:8px;justify-content:center}
+#caso-video{grid-template-columns:57% 38%;gap:5%;align-items:center}
+.synopsis h3{margin-top:13px}
+.film>video{display:block;background:#020617;width:100%;aspect-ratio:16/9;border-radius:14px;box-shadow:0 0 0 1px #ffffff18,0 10px 42px #040914}
+.film{position:relative}
+.startfilm{position:absolute;inset:0;border-radius:14px;display:flex;align-items:flex-end;padding:4%;background:linear-gradient(transparent 62%,#02061765);color:white}
+.startfilm span{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;padding:10px 16px;border:1px solid #bae6fd66;border-radius:30px;background:#020617cf}
+.startfilm:hover span{color:white;border-color:var(--cyan)}
+.startfilm svg{color:var(--cyan)}
+.film .error{color:#ffcca7}
+.playlist{margin-top:20px;display:grid;gap:8px}
+.playlist button{display:flex;align-items:center;gap:15px;padding:8px 15px 8px 8px;border-radius:10px;border:1px solid #ffffff14;text-align:left;background:#ffffff03;line-height:1.3}
+.playlist img{width:24%;max-width:94px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.playlist b{display:block;font:600 17px/1.3 var(--display);letter-spacing:-.03em}
+.playlist small{display:block;font-size:13px;color:#afc2d7;margin-top:3px}
+.playlist svg{margin-left:auto;width:17px}
+.playlist button[aria-pressed=true]{background:rgba(34,211,238,.10);border-color:#22d3ee69}
+.playlist button[aria-pressed=true] :is(b,svg),.playlist button:hover b{color:var(--cyan)}
+.playlist button:hover{border-color:#bae6fd66}
+.film .comparison{width:100%;grid-template-columns:62% 30%;gap:8%}
+.comparison video{border-radius:10px;box-shadow:0 0 0 1px #bae6fd30}
+.comparison figcaption span{color:var(--cyan)}
+.film .playboth{margin:23px auto 0}
+.film-info .more{margin-top:8px}
+#caso-demo{grid-template-columns:44% 49%;gap:7%;min-height:337px}
+#caso-demo:has(details[open]){align-items:start}
+#caso-demo .automation-sample{padding:clamp(19px,2.2vw,32px)}
+#caso-demo .automation-sample>details[open]>summary svg{transform:rotate(180deg)}
+#caso-demo .description{padding-top:14px}
+#caso-demo .sample-dm p{color:#f4f9ff}
+#caso-demo .sample-link summary{padding-inline:10px}
+.indexlist button[aria-pressed=false] svg{visibility:hidden}
+.indexlist button:hover svg{visibility:visible}
+footer .brand{width:auto}
+@media(min-width:871px) and (max-width:1130px){
+ #caso-web{grid-template-columns:47% 50%;gap:3%}
+ #resultados .data-row{gap:7px;grid-template-columns:1.55fr .86fr .68fr}
+ #resultados .data-row b{font-size:18px}
+ #resultados .data-row h4{font-size:13px;gap:5px}
+ #resultados .data-row small{margin-left:0}
+ #resultados .data-row span{font-size:11px}
+ #caso-video{grid-template-columns:52% 44%;gap:4%}
+ .case .more{column-gap:18px}
+ .case .more a{font-size:14px}
+}
+@media(max-width:870px){
+ #caso-web,#caso-demo,#caso-video,.social-intro{grid-template-columns:100%;gap:28px}
+ .globe-view{width:min(97%,520px);justify-self:center}
+ .social-copy{padding:0}
+ #caso-redes .social-intro{gap:6px}
+ #caso-redes .world{width:106%}
+ #caso-demo .description{padding:0}
+ #caso-demo .description .more{margin-top:4px}
+ #caso-demo{gap:14px}
+ #caso-video .film-info{display:contents}
+ .film-info .micro{display:none}
+ .film-info .synopsis{order:-1}
+ .synopsis h3{margin:0 0 10px}
+ #caso-video{gap:15px}
+ .playlist,.film-info .more{margin:0}
+ .playlist button{padding:7px 12px 7px 7px;gap:12px}
+ .playlist b{font-size:16px}
+ .playlist small{font-size:12px}
+ .playlist img{width:23%}
+ .sitework p,.social-copy p,.synopsis p{font-size:15px}
+ .devices{margin-top:19px;width:96%}
+ .igshot{width:min(90%,420px)}
+}
+@media(max-width:760px){
+ #trabajos{padding-block:30px 42px}
+ .case{margin-top:25px}
+ .platforms a{flex-direction:column;gap:7px}
+ #platforms-title{font-size:13px;text-wrap:balance}
+ .devices .screen{border-radius:7px}
+ .devices .phone{border-width:2px}
+ .sitework h3,.social-copy h3,.synopsis h3{font-size:28px}
+ .case .more{gap:0 18px}
+ .case .more a{font-size:14px}
+ #resultados{padding:17px}
+ .devices{aspect-ratio:1.72}
+ #caso-demo .automation-sample{padding:17px}
+ #caso-demo .automation-sample>.btn{font-size:14px}
+ footer .brand{width:100%}
+}
+@media(max-width:390px){
+ #resultados{padding:15px 12px}
+ .case .more{column-gap:13px}
+ .case .more a{font-size:13px}
+}

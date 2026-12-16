@@ -1,6 +1,7 @@
 'use strict';
-{
-  const world = document.querySelector('.world');
+for (const world of document.querySelectorAll('.world')) {
+  const hero = world.closest('.stage');
+  const lightId = hero ? 'lightHero' : 'light';
   const reach = world.querySelector('.reach');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const printing = matchMedia('print');
@@ -17,52 +18,35 @@
   ];
   orbits.innerHTML = `<svg viewBox="0 0 860 660">
     <defs>
-      <linearGradient id="light"><stop stop-color="#6fffdc"/><stop offset=".5" stop-color="#1b88fc"/><stop offset="1" stop-color="#8d8aff"/></linearGradient>
+      <linearGradient id="${lightId}"><stop stop-color="#6fffdc"/><stop offset=".5" stop-color="#1b88fc"/><stop offset="1" stop-color="#8d8aff"/></linearGradient>
     </defs>
     ${paths.map((path,i) =>
     `<g transform="rotate(${globe ? (i ? -23 : 21) : 0} 430 330)">
-      <path d="${path}" stroke="url(#light)" opacity=".58"/>
+      <path d="${path}" stroke="url(#${lightId})" opacity=".58"/>
       <path class="tail" d="${path}" pathLength="100"/>
       <path class="spark" d="${path}" pathLength="100"/>
     </g>`).join('')}
   </svg>`;
   reach.before(orbits);
 
-  // Keep the original metric and profile links intact, including in the print layout.
-  const detail = document.createElement('div');
-  detail.className = 'reach detail';
-  detail.setAttribute('aria-hidden','true');
-  detail.innerHTML = '<span></span><strong></strong><p>Seguidores</p><small></small>';
-  reach.after(detail);
-  const profiles = [...document.querySelectorAll('.profiles a')];
-  for (const link of world.querySelectorAll('.satellite')) {
-    const profile = profiles.find(a => a.href === link.href);
-    if (!profile) continue;
-    const count = profile.querySelector('b').textContent;
-    link.setAttribute('aria-label', link.getAttribute('aria-label') + ', ' + count + ' seguidores');
-    function show() {
-      detail.querySelector('span').textContent = profile.querySelector('span').firstChild.textContent;
-      detail.querySelector('strong').textContent = count;
-      detail.querySelector('small').textContent = profile.querySelector('small').textContent;
-      world.classList.add('inspecting');
-    }
-    function hide() { world.classList.remove('inspecting'); }
-    link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(); });
-    link.addEventListener('pointerleave', hide);
-    link.addEventListener('focus', () => { if (link.matches(':focus-visible')) show(); });
-    link.addEventListener('blur', hide);
-    link.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-  }
-
-  const pause = document.createElement('button');
-  pause.className = 'motion';
-  world.append(pause);
-  let visible = false, paused = false, scene, loading = false;
+  const rotateCounts = Boolean(world.closest('#caso-redes'));
+  let visible = false, paused = false, scene, loading = false, hovering = false;
+  let current = 0, timer, hovered, focused;
   function syncMotion() {
-    const play = visible && !printing.matches && !document.hidden && !paused && !reduced.matches;
+    const play = visible && !printing.matches && !document.hidden && !paused && !reduced.matches
+      && !hovering && !focused;
+    clearInterval(timer);
+    if (play && rotateCounts && metrics.length) {
+      timer = setInterval(() => {
+        current = (current + 1) % (metrics.length + 1);
+        renderCount();
+      },3000);
+    }
     world.classList.toggle('playing', play);
     scene?.animate(play);
-    if (globe && play && !loading && !navigator.connection?.saveData) {
+    // Keep shader compilation out of the automatic preview.
+    const render3d = !hero || hero.dataset.rotating === 'false';
+    if (globe && play && render3d && !loading && !navigator.connection?.saveData) {
       loading = true;
       import('../art/globo.js?v=1').then(({ mount }) => {
         scene = mount(world);
@@ -70,6 +54,71 @@
       }).catch(() => { /* Keep the original WebP and SVG paths. */ });
     }
   }
+  // Keep the original metric and profile links intact, including in the print layout.
+  const detail = document.createElement('div');
+  detail.className = 'reach detail';
+  detail.setAttribute('aria-hidden','true');
+  detail.innerHTML = '<span></span><strong></strong><p>Seguidores</p><small></small>';
+  reach.after(detail);
+  const profiles = [...document.querySelectorAll('.profiles a')];
+  const metrics = [];
+  for (const selector of ['.insta','.thread','.pin','.tiktok']) {
+    const link = world.querySelector('.satellite' + selector);
+    if (!link) continue;
+    const profile = profiles.find(a => a.href === link.href);
+    if (!profile) continue;
+    const count = profile.querySelector('b').textContent;
+    link.setAttribute('aria-label', link.getAttribute('aria-label') + ', ' + count + ' seguidores');
+    const item = {link,profile};
+    metrics.push(item);
+    link.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') { hovered = item; renderCount(); }
+    });
+    link.addEventListener('pointerleave', () => { hovered = null; renderCount(); });
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) { focused = item; renderCount(); syncMotion(); }
+    });
+    link.addEventListener('blur', () => { focused = null; renderCount(); syncMotion(); });
+    link.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { hovered = focused = null; renderCount(); syncMotion(); }
+    });
+  }
+  function renderCount() {
+    const item = hovered || focused || metrics[current-1];
+    for (const entry of metrics) entry.link.classList.toggle('current', entry === item);
+    world.classList.toggle('inspecting',Boolean(item));
+    if (!item) return;
+    const profile = item.profile;
+    detail.querySelector('span').textContent = profile.querySelector('span').firstChild.textContent;
+    detail.querySelector('strong').textContent = profile.querySelector('b').textContent;
+    detail.querySelector('small').textContent = profile.querySelector('small').textContent;
+  }
+  if (rotateCounts || hero) {
+    world.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') { hovering = true; syncMotion(); }
+    });
+    world.addEventListener('pointerleave', () => { hovering = false; syncMotion(); });
+  }
+  if (hero) {
+    world.addEventListener('previewmotion', event => {
+      visible = event.detail;
+      syncMotion();
+    });
+    continue;
+  }
+
+  if (rotateCounts) {
+    // Prime the next figure before the portfolio opens, even while the globe is offscreen.
+    document.querySelector('.globe-center')?.addEventListener('click', () => {
+      current = metrics.findIndex(({link}) => link.classList.contains('insta')) + 1;
+      renderCount();
+      syncMotion();
+    });
+  }
+
+  const pause = document.createElement('button');
+  pause.className = 'motion';
+  world.append(pause);
   function toggle() {
     const label = paused ? 'Reanudar animación' : 'Pausar animación';
     pause.setAttribute('aria-label', label);
@@ -88,7 +137,13 @@
   printing.addEventListener('change', syncMotion);
   reduced.addEventListener('change', syncMotion);
   document.addEventListener('visibilitychange', syncMotion);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncMotion(); }).observe(world);
+  const threshold = rotateCounts ? .35 : 0;
+  new IntersectionObserver(([entry]) => {
+    const nextVisible = entry.isIntersecting && entry.intersectionRatio >= threshold;
+    if (visible && !nextVisible && rotateCounts) { current = 0; renderCount(); }
+    visible = nextVisible;
+    syncMotion();
+  },{threshold}).observe(world);
 }
 
 if (document.querySelector('.world[data-mode="globo"]')) {
@@ -147,8 +202,7 @@ if (document.querySelector('.world[data-mode="globo"]')) {
   });
 }
 
-// Use the original traffic chart's daily series, period and disclosure.
-{
+if (document.querySelector("#trafico")) {
   const toggle = document.querySelector('.traffic-toggle');
   const traffic = document.querySelector('#trafico');
   const values = JSON.parse(traffic.querySelector('template').content.textContent).map(pair => pair[0]);
@@ -168,7 +222,7 @@ if (document.querySelector('.world[data-mode="globo"]')) {
     preview.innerHTML = `<span>Máximo diario · ${day}<b>${count} visitantes</b></span>
       <svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="tint" x2="0" y2="1">
-          <stop stop-color="#54f3cf" stop-opacity=".36"/><stop offset="1" stop-color="#16c9fc" stop-opacity=".01"/>
+          <stop stop-color="#22d3ee" stop-opacity=".36"/><stop offset="1" stop-color="#16c9fc" stop-opacity=".01"/>
         </linearGradient></defs>
         <path d="${line} V52 H0 Z" fill="url(#tint)" stroke="none"/>
         <path d="${line}" vector-effect="non-scaling-stroke"/>

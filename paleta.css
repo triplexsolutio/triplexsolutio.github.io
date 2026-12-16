@@ -1,0 +1,13 @@
+:root{
+ --bg:#050816;--text:#cbd5e1;--muted:#94a3b8;--cyan:#22d3ee;--pale:#bae6fd;
+ --panel:linear-gradient(180deg,rgba(16,24,39,.88),rgba(7,10,18,.92));
+ --faint:rgba(255,255,255,.1);--cta:linear-gradient(135deg,#83e4ff,#29b3ff);
+}
+body{background:radial-gradient(ellipse 75% 700px at 65% 0,rgba(41,179,255,.1),transparent 77%),var(--bg)}
+h1 em,.compact .highlights>div:has([aria-expanded=true]) i,.trend:is(:hover,:focus-visible),.trend:is(:hover,:focus-visible) b{color:var(--cyan);background:none;text-shadow:none}
+::selection{background:#22d3ee33}
+footer p{font-size:13px;line-height:1.6;color:var(--muted)}
+.platforms a{min-height:44px}
+.platforms a:is(:hover,:focus-visible){color:var(--cyan);transform:translateY(-2px)}
+.platforms a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:5px}
+.trend,#trafico:has(button:nth-child(2)[aria-pressed=true]){--accent:#22d3ee;color:var(--cyan)}
