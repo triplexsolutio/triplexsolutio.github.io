@@ -1,8 +1,11 @@
 // Shared by the Pages Function and the offline mail preview.
+import {guideEmail} from './correo.mjs';
+
 export const route = '/api/guia-gratuita-ia';
 const guideUrl = 'https://animeveritas.com/guide-to-using-ai';
 const pdfPath = '/muestras/guia-ia.pdf';
-const publicPdf = 'https://triplexsolutio.pages.dev'+pdfPath;
+const publicSite = 'https://triplexsolutio.pages.dev';
+const publicPdf = publicSite+pdfPath;
 const endpoint = 'https://api.brevo.com/v3/';
 const json = (status, data={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 
@@ -15,26 +18,11 @@ function encodePdf(bytes) {
 }
 
 function mail(email,url,content) {
-  const title='Tu guía gratuita para crear con IA en 7 días';
-  const hello='¡Hola! Soy Carlos, de TriplexSolutio.';
-  const intro=url===publicPdf
-    ? 'Te adjunto la guía en PDF para que puedas consultarla sin conexión. También puedes abrirla en tu navegador desde el enlace de este correo.'
-    : 'Te adjunto la guía en PDF para que puedas consultarla sin conexión. En la versión interactiva encontrarás los ejemplos, los vídeos y los prompts que puedes copiar.';
-  const action=url===publicPdf?'Abrir la guía en PDF':'Abrir la guía en AnimeVeritas';
-  const first='Para empezar, abre el día 1 y elige las referencias de tu personaje.';
-  const why='Recibes este mensaje porque has solicitado la guía en TriplexSolutio.';
+  const online=url===publicPdf?'':url;
   return {
-    sender:{id:1}, to:[{email}], subject:title, tags:['ts-guia-ia'],
+    sender:{id:1}, to:[{email}], tags:['ts-guia-ia'],
     attachment:[{name:'Guia-IA-TriplexSolutio.pdf',content}],
-    textContent:[hello,intro,first,action+': '+url,why].join('\n\n'),
-    htmlContent:`<!doctype html><html lang="es"><body style="margin:0;background:#050816;font:16px/1.6 Arial,sans-serif;color:#dbeafe">
-      <div style="max-width:540px;margin:auto;padding:32px 22px">
-      <strong style="color:#ffffff">Triplex<span style="color:#22d3ee">Solutio</span></strong>
-      <h1 style="font-size:30px;line-height:1.15;color:white">${title}</h1>
-      <p>${hello}</p><p>${intro}</p><p>${first}</p>
-      <a style="display:inline-block;background:#7dd3fc;padding:13px 20px;color:#050816;border-radius:7px;text-decoration:none;font-weight:bold" href="${url}">${action}</a>
-      <p style="font-size:13px;color:#b1c8e5;margin-top:30px">${why}</p>
-      </div></body></html>`
+    ...guideEmail({base:publicSite,pdf:publicPdf,online})
   };
 }
 
