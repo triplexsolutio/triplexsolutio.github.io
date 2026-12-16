@@ -1,5 +1,6 @@
 'use strict';
 {
+  const ui = JSON.parse(document.querySelector('meta[name="ui-home"]').content);
   const stage = document.querySelector('.stage');
   const controls = stage.querySelector('.stage-controls');
   const toggle = stage.querySelector('.stage-toggle');
@@ -50,7 +51,7 @@
       bars[i].setAttribute('aria-pressed',String(i === index));
     });
     stage.dataset.rotating = String(auto);
-    toggle.title = auto ? 'Pausar carrusel' : 'Reanudar carrusel';
+    toggle.title = auto ? ui.pausarCarrusel : ui.reanudarCarrusel;
     toggle.setAttribute('aria-label',toggle.title);
     if (auto) {
       // The visible fill and the slide change share a single clock.

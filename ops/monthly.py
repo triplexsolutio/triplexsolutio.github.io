@@ -2,15 +2,17 @@
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 from pathlib import Path
-import json, os, re, sys
+import json, os, re, subprocess, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CURRENT = ROOT/'ops/current.json'
 MONTHS = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 REF_NAMES = {
-    'com.google.android.googlequicksearchbox': 'Google · app Android',
-    'com.pinterest': 'Pinterest · app', 'search.brave.com': 'Brave Search',
-    'l.instagram.com': 'Instagram', 'l.threads.com': 'Threads',
+    'com.google.android.googlequicksearchbox': '{{ site.data.comunes.trafico.googleAndroid | escape }}',
+    'com.pinterest': '{{ site.data.comunes.trafico.pinterestApp | escape }}',
+    'search.brave.com': '{{ site.data.comunes.trafico.brave | escape }}',
+    'l.instagram.com': '{{ site.data.comunes.audiencia.instagram | escape }}',
+    'l.threads.com': '{{ site.data.comunes.audiencia.threads | escape }}',
 }
 FIELDS = {
     'followers': 'ig tt av threads pin fb',
@@ -116,7 +118,8 @@ def render(source,state,now):
     m['period']=first+' al '+short(b)
     m['followersDate']=short(c)
     m['igRange']=f'{first} – {short(b)}'
-    m['caption']=f'Instagram · {first} – {short(b)} / Seguidores · {short(c)}'
+    m['caption']=('{{ site.data.comunes.audiencia.instagram | escape }} · '
+                  +m['igRange']+' / {{ site.data.comunes.interfaz.seguidores | escape }} · '+short(c))
     for k in ('google','ads'):
         end=date.fromisoformat(state[k]['end'])
         m[k+'Date']=f'<time datetime="{end}">{period(end)}</time>'
@@ -124,7 +127,8 @@ def render(source,state,now):
     cents=state['ads'].get('adRevenueUsdCents')
     if cents is not None:
         dollars=format(cents//100,',').replace(',','.')
-        m['adRevenue']=f'<span class="ad-revenue"><b>+{dollars},{cents%100:02d} $</b><span>Ingresos</span></span>'
+        m['adRevenue']=(f'<span class="ad-revenue"><b>+{dollars},{cents%100:02d} $</b>'
+                        '<span>{{ site.data.comunes.trafico.ingresos | escape }}</span></span>')
     traffic=state['vercel']
     end=date.fromisoformat(traffic['end'])
     start=end-timedelta(days=29)
@@ -175,7 +179,10 @@ if __name__=='__main__':
     updated=re.sub(r'Media-Kit.pdf\?v=[a-z0-9]+','Media-Kit.pdf?v='+version,updated)
     if 'GITHUB_OUTPUT' in os.environ:
         kit=render((ROOT/'ops/media-kit.html').read_text(encoding='utf8'),state,now)
-        (ROOT/'kit-source.html').write_text(kit,encoding='utf8')
+        # The print job runs directly in Chromium, outside Jekyll and Pages.
+        rendered=subprocess.run(['node',str(ROOT/'ops/render-kit.mjs')],input=kit,
+                                capture_output=True,encoding='utf8',check=True)
+        (ROOT/'kit-source.html').write_text(rendered.stdout,encoding='utf8')
     collab.write_text(updated,encoding='utf8')
     page.write_text(html,encoding='utf8')
     CURRENT.write_text(json.dumps(state,indent=2)+'\n',encoding='utf8')

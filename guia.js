@@ -1,5 +1,6 @@
 'use strict';
 {
+  const ui = JSON.parse(document.querySelector('meta[name="ui-guia"]').content);
   const section = document.querySelector('#guia-gratuita-ia');
   const tabs = section.querySelectorAll('.guide-tabs button');
   const images = section.querySelectorAll('figure img');
@@ -18,7 +19,8 @@
   const detail = send.querySelector('.guide-detail');
   const check = form.querySelector('#guia-check');
   const idle = label.textContent;
-  const inbox = 'Revisa tu bandeja de entrada o la carpeta de spam.';
+  const sample = ['localhost','127.0.0.1'].includes(location.hostname) && form.querySelector('.guide-eml');
+  const inbox = ui.bandeja;
   let ready;
 
   function display(state,title,help='') {
@@ -60,7 +62,7 @@
           callback:resolve,
           'before-interactive-callback':()=>{
             check.setAttribute('data-interactive','');
-            display('busy','Completa la verificación de abajo');
+            display('busy',ui.verificar);
           },
           'expired-callback':fail,'timeout-callback':fail,
           'error-callback':()=>{fail();return true}
@@ -73,13 +75,18 @@
     }
   }
 
-  email.addEventListener('focus',warmup);
+  if (!sample) email.addEventListener('focus',warmup);
   email.addEventListener('input',()=>{
+    if (sample?.href) {
+      URL.revokeObjectURL(sample.href);
+      sample.removeAttribute('href');
+      sample.hidden=true;
+    }
     if (!email.readOnly && send.dataset.state!=='idle') display('idle',idle);
   });
   email.addEventListener('invalid',event=>{
     event.preventDefault();
-    display('error',email.value?'Revisa tu dirección de correo':'Escribe tu correo para recibir la guía');
+    display('error',email.value?ui.correoInvalido:ui.correoVacio);
     email.focus();
   });
   form.addEventListener('submit',async event=>{
@@ -87,35 +94,44 @@
     if (send.getAttribute('aria-disabled')==='true') return;
     const address=email.value.trim();
     email.readOnly=true;
-    display('busy','Preparando tu guía…');
+    display('busy',ui.preparando);
     let sending=false;
     try {
-      const sitekey=await warmup();
-      if (!sitekey) throw Error();
-      const token=await verify(sitekey);
-      if (!token) throw Error();
+      let token;
+      if (!sample) {
+        const sitekey=await warmup();
+        if (!sitekey) throw Error();
+        token=await verify(sitekey);
+        if (!token) throw Error();
+      }
       sending=true;
-      display('busy','Enviando la guía…');
+      display('busy',ui.enviando);
       const response=await fetch(form.action,{
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({email:address,token}),signal:AbortSignal.timeout(26000)
       });
-      if (response.status===400) return display('error','Revisa tu dirección de correo');
-      if (response.status===403) return display('error','Verificación pendiente','Pulsa para volver a intentarlo.');
-      if (response.status===429) return display('error','Espera unos minutos','Vuelve a intentarlo más tarde.');
+      if (response.status===400) return display('error',ui.correoInvalido);
+      if (response.status===403) return display('error',ui.verificacionPendiente,ui.reintentar);
+      if (response.status===429) return display('error',ui.esperaUnosMinutos,ui.vuelveAIntentarloMas);
       if (!response.ok) throw Error();
+      if (sample && response.headers.get('Content-Type')?.startsWith('message/rfc822')) {
+        sample.href=URL.createObjectURL(await response.blob());
+        sample.hidden=false;
+        form.reset();
+        return display('done',form.dataset.preview);
+      }
       const data=await response.json();
       if (data.alreadySent) {
-        return display('done','Ya te enviamos la guía',inbox+' Un envío cada 24 h.');
+        return display('done',ui.yaEnviada,inbox+" " + ui.limite);
       }
       if (data.pending) {
-        return display('done','Solicitud recibida','Revisa tu correo y la carpeta de spam en unos minutos.');
+        return display('done',ui.solicitudRecibida,ui.espera);
       }
       if (!data.accepted) throw Error();
       form.reset();
-      display('done','¡Guía enviada!',inbox);
+      display('done',ui.enviada,inbox);
     } catch {
-      display('error',sending?'Envío sin confirmar':'No se pudo verificar la solicitud','Pulsa para volver a intentarlo.');
+      display('error',sending?ui.envioSinConfirmar:ui.errorVerificacion,ui.reintentar);
     } finally {
       email.readOnly=false;
     }

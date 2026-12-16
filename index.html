@@ -1,29 +1,36 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TriplexSolutio · Desarrollo web, SEO y contenido con IA</title>
-<meta name="description" content="Diseño y desarrollo web, SEO, gestión de redes sociales y creación de imágenes y vídeos con IA. Descubre mis proyectos y mi guía gratuita de siete días.">
+<title>{{ site.data.home.seo.titulo | escape }}</title>
+<meta name="description" content="{{ site.data.home.seo.descripcion | escape }}">
 <link rel="canonical" href="https://triplexsolutio.pages.dev/">
 <link rel="icon" type="image/webp" href="art/logo.webp">
 <meta name="theme-color" content="#050816">
 <meta property="og:type" content="website">
-<meta property="og:title" content="TriplexSolutio · Desarrollo web, SEO y contenido con IA">
-<meta property="og:description" content="Diseño y desarrollo web, SEO, gestión de redes sociales y creación de imágenes y vídeos con IA. Descubre mis proyectos y mi guía gratuita de siete días.">
+<meta property="og:title" content="{{ site.data.home.seo.titulo | escape }}">
+<meta property="og:description" content="{{ site.data.home.seo.descripcion | escape }}">
 <meta property="og:url" content="https://triplexsolutio.pages.dev/">
 <meta property="og:image" content="https://triplexsolutio.pages.dev/art/network.webp">
-<meta name="twitter:title" content="TriplexSolutio · Desarrollo web, SEO y contenido con IA">
+<meta name="twitter:title" content="{{ site.data.home.seo.titulo | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","url":"https://triplexsolutio.pages.dev/","mainEntity":{"@type":"Person","name":"Carlos","alternateName":"TriplexSolutio","jobTitle":"Ingeniero de software y desarrollador frontend sénior","knowsAbout":["Desarrollo de software","Marketing digital","Inteligencia artificial"],"sameAs":["https://www.instagram.com/triplexsolutio/","https://www.threads.com/@triplexsolutio","https://www.tiktok.com/@triplexsolutio","https://es.pinterest.com/animeveritas/","https://www.facebook.com/triplexsolutio","https://github.com/triplexsolutio"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://triplexsolutio.pages.dev/","mainEntity":{"@type":"Person","name":{{ site.data.comunes.marca.autor | jsonify | replace: '<', '\u003c' }},"alternateName":{{ site.data.comunes.interfaz.triplexsolutio | jsonify | replace: '<', '\u003c' }},"jobTitle":{{ site.data.comunes.marca.cargo | jsonify | replace: '<', '\u003c' }},"knowsAbout":[{{ site.data.comunes.marca.conocimientos | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.marketing | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.ia | jsonify | replace: '<', '\u003c' }}],"sameAs":["https://www.instagram.com/triplexsolutio/","https://www.threads.com/@triplexsolutio","https://www.tiktok.com/@triplexsolutio","https://es.pinterest.com/animeveritas/","https://www.facebook.com/triplexsolutio","https://github.com/triplexsolutio"]}}
 </script>
 <link rel="preload" href="art/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=31">
 <link rel="stylesheet" media="screen" href="propuestas/escena.css?v=1">
-<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="estudio.css?v=7"><link rel="stylesheet" href="trabajos.css?v=4"><script defer src="traffic.js"></script><script defer src="propuestas/escena.js?v=4"></script><script defer src="audiencia.js"></script><script defer src="estudio.js?v=4"></script><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js"></script>
-<link rel="stylesheet" href="portada.css?v=2"><script defer src="portada.js?v=2"></script>
-<link rel="stylesheet" href="guia.css?v=2"><script defer src="guia.js?v=3"></script></head>
+<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="estudio.css?v=7"><link rel="stylesheet" href="trabajos.css?v=4"><script defer src="traffic.js"></script><script defer src="propuestas/escena.js?v=101"></script><script defer src="audiencia.js?v=101"></script><script defer src="estudio.js?v=101"></script><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js?v=101"></script>
+<link rel="stylesheet" href="portada.css?v=2"><script defer src="portada.js?v=101"></script>
+<link rel="stylesheet" href="guia.css?v=2"><script defer src="guia.js?v=101"></script>
+<meta name="ui-comunes" content="{{ site.data.comunes.interfaz | jsonify | escape }}">
+<meta name="ui-guia" content="{{ site.data.guia.interfaz | jsonify | escape }}">
+<meta name="ui-home" content="{{ site.data.home.interfaz | jsonify | escape }}">
+</head>
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
   <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -48,102 +55,102 @@
   <symbol id="ads" viewBox="0 0 24 24"><path d="M3 9h5l12-5v15L8 14H3ZM8 9v5m-4 0 2 6h4l-2-6"/></symbol>
 <symbol id="reproducir" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol></svg>
 
-<header class="bar"><div class="wrap mast"><span class="print-only">Media kit · <!--m:kit-->Diciembre de 2026<!--/m--></span><a class="brand" href="#inicio"><img src="art/triplexsolutio.webp" width="44" height="44" alt=""><span>Triplex<span>Solutio</span></span></a>
+<header class="bar"><div class="wrap mast"><span class="print-only">{{ site.data.comunes.navegacion.mediaKit | escape }} · <!--m:kit-->Diciembre de 2026<!--/m--></span><a class="brand" href="#inicio"><img src="art/triplexsolutio.webp" width="44" height="44" alt=""><span>{{ site.data.comunes.marca.primeraParte | escape }}<span>{{ site.data.comunes.marca.segundaParte | escape }}</span></span></a>
 
-<nav id="menu" aria-label="Navegación principal"><a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#guia-gratuita-ia">Guía gratuita de IA</a><a href="#proceso">Cómo trabajo</a><a href="colaboraciones.html">Colaboraciones</a></nav>
-<a href="#contacto" class="btn primary hello">Hablemos <svg aria-hidden="true"><use href="#down"/></svg></a><button type="button" class="burger" aria-controls="menu" aria-expanded="false" aria-label="Menú"><span></span><span></span></button>
+<nav id="menu" aria-label="{{ site.data.comunes.navegacion.ariaNavegacionPrincipal | escape }}"><a href="#trabajos">{{ site.data.comunes.navegacion.trabajos | escape }}</a><a href="#servicios">{{ site.data.comunes.navegacion.servicios | escape }}</a><a href="#guia-gratuita-ia">{{ site.data.guia.portada.nombre | escape }}</a><a href="#proceso">{{ site.data.comunes.navegacion.proceso | escape }}</a><a href="colaboraciones.html">{{ site.data.comunes.navegacion.colaboraciones | escape }}</a></nav>
+<a href="#contacto" class="btn primary hello">{{ site.data.comunes.navegacion.hablemos | escape }} <svg aria-hidden="true"><use href="#down"/></svg></a><button type="button" class="burger" aria-controls="menu" aria-expanded="false" aria-label="{{ site.data.home.interfaz.menu | escape }}"><span></span><span></span></button>
 </div></header>
 <div class="menu-shade" aria-hidden="true"></div>
 <main>
 <section class="hero wrap">
 <div class="introcopy">
-<a class="sig" href="colaboraciones.html"><span aria-hidden="true"></span>Disponible para colaboraciones</a>
-<h1>Desarrollo webs.<br><em>Creo contenido con IA.</em></h1>
-<p class="summary">Soy <strong>Carlos</strong>, ingeniero de software y desarrollador front-end sénior con posgrado en marketing digital. En mis redes te enseño cómo uso la IA para crear contenido y automatizar procesos. Las colecciones de <a class="domain" href="#trabajos" data-case="web">AnimeVeritas</a> son un ejemplo.</p>
+<a class="sig" href="colaboraciones.html"><span aria-hidden="true"></span>{{ site.data.comunes.navegacion.disponible | escape }}</a>
+<h1>{{ site.data.home.portada.titulo | escape }}<br><em>{{ site.data.home.portada.destacado | escape }}</em></h1>
+<p class="summary">{{ site.data.home.portada.presentacion | escape }} <strong>{{ site.data.comunes.marca.autor | escape }}</strong>{{ site.data.home.portada.cargo | escape }} {{ site.data.comunes.marca.formacion | escape }} <a class="domain" href="#trabajos" data-case="web">{{ site.data.comunes.interfaz.animeveritas | escape }}</a> {{ site.data.home.portada.ejemplo | escape }}</p>
 <div class="actions">
-        <a class="btn primary" href="#contacto">Trabajemos juntos <svg aria-hidden="true"><use href="#next"/></svg></a>
-        <a class="btn muted" href="#resultados" data-case="web"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v17h18M8 15v-4m5 4V7m5 8V4"/></svg>Ver resultados</a>
+        <a class="btn primary" href="#contacto">{{ site.data.comunes.navegacion.juntos | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
+        <a class="btn muted" href="#resultados" data-case="web"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v17h18M8 15v-4m5 4V7m5 8V4"/></svg>{{ site.data.comunes.navegacion.resultados | escape }}</a>
       </div>
-      <a class="skills-link" href="https://animeveritas.com/skills">
+      <a class="skills-link" href="{{ site.data.comunes.enlaces.skills | escape }}">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4c1.2 6.1 2.4 7.5 8 9-5.6 1.5-6.8 2.9-8 9-1.2-6.1-2.4-7.5-8-9 5.6-1.5 6.8-2.9 8-9ZM19 2v6m-3-3h6"/></svg>
-        Descubre mis skills de IA
+        {{ site.data.comunes.navegacion.skills | escape }}
       </a>
 </div>
-<div class="stage" role="region" aria-roledescription="carrusel" aria-label="Proyectos destacados">
-<div class="stage-controls" role="group" aria-label="Elegir y fijar una vista" hidden>
-<button type="button" class="stage-bar" aria-pressed="true" aria-controls="vista-audiencia" aria-label="Fijar 1 de 3 · Audiencia en redes" title="Audiencia en redes"><span><i></i></span></button><button type="button" class="stage-bar" aria-pressed="false" aria-controls="vista-proyectos" aria-label="Fijar 2 de 3 · Web, vídeo y carrusel" title="Web, vídeo y carrusel"><span><i></i></span></button><button type="button" class="stage-bar" aria-pressed="false" aria-controls="vista-freezer" aria-label="Fijar 3 de 3 · Freezer · Vídeo con IA" title="Freezer · Vídeo con IA"><span><i></i></span></button>
-<button type="button" class="stage-toggle" aria-label="Pausar carrusel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+<div class="stage" role="region" aria-roledescription="carrusel" aria-label="{{ site.data.home.portada.ariaProyectosDestacados | escape }}">
+<div class="stage-controls" role="group" aria-label="{{ site.data.home.portada.ariaElegirYFijarUna | escape }}" hidden>
+<button type="button" class="stage-bar" aria-pressed="true" aria-controls="vista-audiencia" aria-label="{{ site.data.home.portada.ariaFijar1De3 | escape }}" title="{{ site.data.comunes.audiencia.titulo | escape }}"><span><i></i></span></button><button type="button" class="stage-bar" aria-pressed="false" aria-controls="vista-proyectos" aria-label="{{ site.data.home.portada.ariaFijar2De3 | escape }}" title="{{ site.data.home.portada.ayudaWebVideoYCarrusel | escape }}"><span><i></i></span></button><button type="button" class="stage-bar" aria-pressed="false" aria-controls="vista-freezer" aria-label="{{ site.data.home.portada.ariaFijar3De3 | escape }}" title="{{ site.data.home.portada.ayudaFreezerVideoConIa | escape }}"><span><i></i></span></button>
+<button type="button" class="stage-toggle" aria-label="{{ site.data.home.interfaz.pausarCarrusel | escape }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
 </div>
 <div class="stage-frame">
 <div class="stage-globe" id="vista-audiencia"><div class="world" data-mode="globo">
       <img src="art/network.webp" width="1290" height="990" alt="" fetchpriority="high">
-      <a class="globe-center" href="#trabajos" data-case="redes" aria-label="Ver mi contenido en redes"></a><div class="reach"><span>Audiencia en redes</span><strong aria-label="Más de seis millones">+6 M</strong><p>Visualizaciones<br>en mis redes</p><small>Media mensual estimada</small></div>
-      <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="Instagram de TriplexSolutio"><svg aria-hidden="true"><use href="#ig"/></svg></a>
-      <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="TikTok de TriplexSolutio"><svg aria-hidden="true"><use href="#tt"/></svg></a>
-      <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="Pinterest de AnimeVeritas"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
-      <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="Threads de TriplexSolutio"><svg aria-hidden="true"><use href="#threads"/></svg></a>
+      <a class="globe-center" href="#trabajos" data-case="redes" aria-label="{{ site.data.home.portada.ariaVerMiContenidoEn | escape }}"></a><div class="reach"><span>{{ site.data.comunes.audiencia.titulo | escape }}</span><strong aria-label="{{ site.data.comunes.audiencia.cantidadAccesible | escape }}">{{ site.data.comunes.audiencia.cantidad | escape }}</strong><p>{{ site.data.comunes.audiencia.vistas | escape }}<br>{{ site.data.comunes.audiencia.canales | escape }}</p><small>{{ site.data.comunes.audiencia.promedio | escape }}</small></div>
+      <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="{{ site.data.comunes.audiencia.ariaInstagramDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+      <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaTiktokDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#tt"/></svg></a>
+      <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="{{ site.data.comunes.audiencia.ariaPinterestDeAnimeveritas | escape }}"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
+      <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaThreadsDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#threads"/></svg></a>
     </div></div>
 <div class="scene" id="vista-proyectos" inert>
-<a class="webcard" href="#trabajos" data-case="web" aria-label="Ver el caso de AnimeVeritas"><img src="muestras/av-desk.jpg" alt="Portada de AnimeVeritas"></a>
-<a class="postcard" href="#trabajos" data-case="redes" aria-label="Los 10 mandamientos para usar la IA · Ver Redes sociales"><img src="muestras/instagram-triplex.jpg" alt="Goku en la portada de Los 10 mandamientos para usar la IA"></a>
-<a class="filmcard" href="#trabajos" data-case="video" data-preview="nito" aria-label="Ver Punch y el pingüino solitario"><img src="muestras/nito.jpg" alt="Punch y el pingüino solitario caminando juntos sobre la nieve"><span><svg aria-hidden="true"><use href="#reproducir"/></svg> 00:30</span></a>
+<a class="webcard" href="#trabajos" data-case="web" aria-label="{{ site.data.home.portada.ariaVerElCasoDe | escape }}"><img src="muestras/av-desk.jpg" alt="{{ site.data.home.portada.altPortadaDeAnimeveritas | escape }}"></a>
+<a class="postcard" href="#trabajos" data-case="redes" aria-label="{{ site.data.home.portada.ariaLos10MandamientosPara | escape }}"><img src="muestras/instagram-triplex.jpg" alt="{{ site.data.home.portada.altGokuEnLaPortada | escape }}"></a>
+<a class="filmcard" href="#trabajos" data-case="video" data-preview="nito" aria-label="{{ site.data.home.portada.ariaVerPunchYEl | escape }}"><img src="muestras/nito.jpg" alt="{{ site.data.home.portada.altPunchYElPinguino | escape }}"><span><svg aria-hidden="true"><use href="#reproducir"/></svg> 00:30</span></a>
 </div>
-<a class="stage-film" id="vista-freezer" href="#trabajos" data-case="video" data-preview="freezer" aria-label="Ver Freezer en Proyectos en acción, Vídeo con IA" inert>
+<a class="stage-film" id="vista-freezer" href="#trabajos" data-case="video" data-preview="freezer" aria-label="{{ site.data.home.portada.ariaVerFreezerEnProyectos | escape }}" inert>
   <video muted playsinline loop preload="none" poster="muestras/freezer.jpg" src="muestras/freezer-preview.mp4" width="768" height="432" aria-hidden="true"></video>
-  <span><svg aria-hidden="true"><use href="#reproducir"/></svg> Vídeo con IA</span>
+  <span><svg aria-hidden="true"><use href="#reproducir"/></svg> {{ site.data.home.trabajos.video | escape }}</span>
 </a>
 </div></div>
 </section>
 <div class="wrap brands"><section id="plataformas" aria-labelledby="platforms-title">
-    <h2 id="platforms-title">Plataformas de IA <span>con las que colaboro como partner</span></h2>
+    <h2 id="platforms-title">{{ site.data.comunes.partners.plataformasDeIa | escape }} <span>{{ site.data.comunes.partners.conLasQueColaboro | escape }}</span></h2>
     <ul class="platforms" role="list">
-      <li><a href="https://higgsfield.ai?fpr=triplex-475437" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://higgsfield.ai?fpr=triplex-475437" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#higgsfield"/></svg>
-        <span>Higgsfield</span>
+        <span>{{ site.data.comunes.partners.higgsfield | escape }}</span>
       </a></li>
-      <li><a href="https://imagineartinc.pxf.io/yZPMJW" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://imagineartinc.pxf.io/yZPMJW" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#imagineart"/></svg>
-        <span>ImagineArt</span>
+        <span>{{ site.data.comunes.partners.imagineart | escape }}</span>
       </a></li>
-      <li><a href="https://hailuoai.pxf.io/9V2gO0" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://hailuoai.pxf.io/9V2gO0" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#hailuo"/></svg>
-        <span>Hailuo AI</span>
+        <span>{{ site.data.comunes.partners.hailuoAi | escape }}</span>
       </a></li>
-      <li><a href="https://go.syntx.ai/triplexsolutio" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://go.syntx.ai/triplexsolutio" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#syntx"/></svg>
-        <span>Syntx</span>
+        <span>{{ site.data.comunes.partners.syntx | escape }}</span>
       </a></li>
-      <li><svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#picsart"/></svg>Picsart</li>
-      <li><svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#aireel"/></svg>AIReel</li>
-      <li><a href="https://domoaipteltd.pxf.io/QYXxBo" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#picsart"/></svg>{{ site.data.comunes.partners.picsart | escape }}</li>
+      <li><svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#aireel"/></svg>{{ site.data.comunes.partners.aireel | escape }}</li>
+      <li><a href="https://domoaipteltd.pxf.io/QYXxBo" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#domoai"/></svg>
-        <span>DomoAI</span>
+        <span>{{ site.data.comunes.partners.domoai | escape }}</span>
       </a></li>
-      <li><a href="https://tuttifrutti.app/?ref=DSHQ5NTN" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://tuttifrutti.app/?ref=DSHQ5NTN" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#tuttifrutti"/></svg>
-        <span>TuttiFrutti</span>
+        <span>{{ site.data.comunes.partners.tuttifrutti | escape }}</span>
       </a></li>
     </ul>
   </section>
 
   </div>
 <section id="trabajos" class="block wrap">
-<div class="kicker"><span></span> Trabajos</div>
-<div class="workhead"><h2>Proyectos en acción<span>.</span></h2>
-<div class="choose" role="group" aria-label="Elegir un trabajo"><button aria-pressed="true" data-case="web" aria-controls="caso-web">Web y SEO</button><button aria-pressed="false" data-case="redes" aria-controls="caso-redes">Redes sociales</button><button aria-pressed="false" data-case="video" aria-controls="caso-video">Vídeo con IA</button><button aria-pressed="false" data-case="demo" aria-controls="caso-demo">Automatización</button></div></div>
+<div class="kicker"><span></span> {{ site.data.comunes.navegacion.trabajos | escape }}</div>
+<div class="workhead"><h2>{{ site.data.home.trabajos.titulo | escape }}<span>.</span></h2>
+<div class="choose" role="group" aria-label="{{ site.data.home.trabajos.ariaElegirUnTrabajo | escape }}"><button aria-pressed="true" data-case="web" aria-controls="caso-web">{{ site.data.home.trabajos.web | escape }}</button><button aria-pressed="false" data-case="redes" aria-controls="caso-redes">{{ site.data.home.trabajos.redes | escape }}</button><button aria-pressed="false" data-case="video" aria-controls="caso-video">{{ site.data.home.trabajos.video | escape }}</button><button aria-pressed="false" data-case="demo" aria-controls="caso-demo">{{ site.data.home.trabajos.demo | escape }}</button></div></div>
 <article id="caso-web" class="case">
  <div class="sitework">
- <h3><a class="domain" href="https://animeveritas.com/">animeveritas.com</a></h3>
- <p>He creado un buscador de anime para que puedas descubrir en qué plataformas oficiales ver cada serie. También te recomienda títulos según tus gustos y reúne colecciones de imágenes en 4K de tus personajes favoritos.</p>
- <a class="devices" href="https://animeveritas.com/" aria-label="Visitar AnimeVeritas"><img class="screen" src="muestras/av-desk.jpg" alt="Buscador y colecciones de AnimeVeritas"><img class="phone" src="muestras/av-premium-m.jpg" alt="Inicio de AnimeVeritas en móvil"></a>
+ <h3><a class="domain" href="https://animeveritas.com/">{{ site.data.comunes.marca.web | escape }}</a></h3>
+ <p>{{ site.data.home.web.descripcion | escape }}</p>
+ <a class="devices" href="https://animeveritas.com/" aria-label="{{ site.data.home.web.ariaVisitarAnimeveritas | escape }}"><img class="screen" src="muestras/av-desk.jpg" alt="{{ site.data.home.web.altBuscadorYColeccionesDe | escape }}"><img class="phone" src="muestras/av-premium-m.jpg" alt="{{ site.data.home.web.altInicioDeAnimeveritasEn | escape }}"></a>
  </div>
  <div class="results-column"><div class="report" id="resultados">
-      <div class="report-title"><h3>Rendimiento de AnimeVeritas</h3></div>
-      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#web"/></svg><button class="traffic-toggle" aria-expanded="false" aria-controls="trafico" disabled>Vercel Analytics <svg aria-hidden="true"><use href="#chevron"/></svg></button></h4><small><!--m:vercelDate--><time datetime="2026-11-14">14 nov</time> – <time datetime="2026-12-13">13 dic 2026</time><!--/m--></small></div><span><b><!--m:pageviews-->43.909<!--/m--></b>Páginas vistas</span><span><b><!--m:visitors-->31.615<!--/m--></b>Visitantes</span></div>
-      <section id="trafico" aria-label="Tráfico de animeveritas.com" hidden>
-        <div class="traffic-tabs" role="group" aria-label="Métrica diaria">
-          <button aria-pressed="true">Visitantes</button>
-          <button aria-pressed="false">Páginas vistas</button>
+      <div class="report-title"><h3>{{ site.data.comunes.trafico.titulo | escape }}</h3></div>
+      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#web"/></svg><button class="traffic-toggle" aria-expanded="false" aria-controls="trafico" disabled>{{ site.data.comunes.trafico.vercel | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button></h4><small><!--m:vercelDate--><time datetime="2026-11-14">14 nov</time> – <time datetime="2026-12-13">13 dic 2026</time><!--/m--></small></div><span><b><!--m:pageviews-->43.909<!--/m--></b>{{ site.data.comunes.trafico.paginas | escape }}</span><span><b><!--m:visitors-->31.615<!--/m--></b>{{ site.data.comunes.trafico.visitas | escape }}</span></div>
+      <section id="trafico" aria-label="{{ site.data.home.web.ariaTraficoDeAnimeveritasCom | escape }}" hidden>
+        <div class="traffic-tabs" role="group" aria-label="{{ site.data.home.web.ariaMetricaDiaria | escape }}">
+          <button aria-pressed="true">{{ site.data.comunes.trafico.visitas | escape }}</button>
+          <button aria-pressed="false">{{ site.data.comunes.trafico.paginas | escape }}</button>
         </div>
         <template><!--m:series-->[[493,753],[597,959],[584,951],[553,806],[470,789],[454,715],[554,909],[521,751],[609,874],[908,1188],[651,956],[641,933],[778,1163],[840,1114],[752,1053],[1261,1610],[1521,1970],[684,1025],[914,1294],[1147,1473],[661,1066],[893,1257],[1455,2125],[1499,1978],[2298,2930],[2439,3178],[1840,2557],[1967,2582],[1282,1826],[2350,3124]]<!--/m--></template>
         <div class="traffic-plot">
@@ -153,56 +160,56 @@
             <path fill="url(#area)" stroke="none"/><path vector-effect="non-scaling-stroke"/>
           </svg>
           <i hidden></i><span class="traffic-tip" aria-hidden="true" hidden></span>
-          <input type="range" min="0" max="29" value="29" aria-label="Consultar tráfico de cada día">
+          <input type="range" min="0" max="29" value="29" aria-label="{{ site.data.home.web.ariaConsultarTraficoDeCada | escape }}">
           <div class="traffic-dates" aria-hidden="true"></div>
         </div>
-        <div class="traffic-head"><strong>Principales fuentes</strong><span>Visitantes</span></div>
-        <ol><!--m:referrers--><li style="--share:100.00%"><span>google.com</span><b>17.910</b></li><li style="--share:1.78%"><span>Brave Search</span><b>318</b></li><li style="--share:0.93%"><span>Instagram</span><b>167</b></li><li style="--share:0.75%"><span>Google · app Android</span><b>135</b></li><li style="--share:0.70%"><span>Pinterest · app</span><b>125</b></li><li style="--share:0.34%"><span>pinterest.com</span><b>60</b></li><!--/m--></ol>
-        <small>Vercel Web Analytics · animeveritas.com · UTC</small>
+        <div class="traffic-head"><strong>{{ site.data.home.web.principalesFuentes | escape }}</strong><span>{{ site.data.comunes.trafico.visitas | escape }}</span></div>
+        <ol><!--m:referrers--><li style="--share:100.00%"><span>google.com</span><b>17.910</b></li><li style="--share:1.78%"><span>{{ site.data.comunes.trafico.brave | escape }}</span><b>318</b></li><li style="--share:0.93%"><span>{{ site.data.comunes.audiencia.instagram | escape }}</span><b>167</b></li><li style="--share:0.75%"><span>{{ site.data.comunes.trafico.googleAndroid | escape }}</span><b>135</b></li><li style="--share:0.70%"><span>{{ site.data.comunes.trafico.pinterestApp | escape }}</span><b>125</b></li><li style="--share:0.34%"><span>pinterest.com</span><b>60</b></li><!--/m--></ol>
+        <small>{{ site.data.home.web.vercelWebAnalyticsAnimeveritas | escape }}</small>
       </section>
-      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#search"/></svg>Google Search Console</h4><small><!--m:googleDate--><time datetime="2026-11-30">Noviembre de 2026</time><!--/m--></small></div><span><b><!--m:searchViews-->235.826<!--/m--></b>Impresiones</span><span><b><!--m:searchClicks-->11.071<!--/m--></b>Clics</span></div>
+      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#search"/></svg>{{ site.data.comunes.trafico.busqueda | escape }}</h4><small><!--m:googleDate--><time datetime="2026-11-30">Noviembre de 2026</time><!--/m--></small></div><span><b><!--m:searchViews-->235.826<!--/m--></b>{{ site.data.comunes.trafico.impresiones | escape }}</span><span><b><!--m:searchClicks-->11.071<!--/m--></b>{{ site.data.comunes.trafico.clics | escape }}</span></div>
       <div class="data-row">
         <div class="ad-origin">
-          <div class="data-source"><h4><svg aria-hidden="true"><use href="#ads"/></svg><a class="partner" href="https://beta.publishers.adsterra.com/referral/bw6CxuuBpx" rel="sponsored" title="Enlace de afiliado de Adsterra">Adsterra</a></h4><small><!--m:adsDate--><time datetime="2026-11-30">Noviembre de 2026</time><!--/m--></small></div>
-          <!--m:adRevenue--><span class="ad-revenue"><b>+10,70 $</b><span>Ingresos</span></span><!--/m-->
+          <div class="data-source"><h4><svg aria-hidden="true"><use href="#ads"/></svg><a class="partner" href="https://beta.publishers.adsterra.com/referral/bw6CxuuBpx" rel="sponsored" title="{{ site.data.home.web.ayudaEnlaceDeAfiliadoDe | escape }}">{{ site.data.comunes.trafico.anuncios | escape }}</a></h4><small><!--m:adsDate--><time datetime="2026-11-30">Noviembre de 2026</time><!--/m--></small></div>
+          <!--m:adRevenue--><span class="ad-revenue"><b>+10,70 $</b><span>{{ site.data.comunes.trafico.ingresos | escape }}</span></span><!--/m-->
         </div>
-        <span><b><!--m:adViews-->38.180<!--/m--></b>Impresiones</span><span><b><!--m:adClicks-->2.296<!--/m--></b>Clics</span>
+        <span><b><!--m:adViews-->38.180<!--/m--></b>{{ site.data.comunes.trafico.impresiones | escape }}</span><span><b><!--m:adClicks-->2.296<!--/m--></b>{{ site.data.comunes.trafico.clics | escape }}</span>
       </div>
-    </div><div class="more"><a href="#servicios" data-service="0">Desarrollo web</a><a href="#servicios" data-service="1">Posicionamiento SEO</a></div></div>
+    </div><div class="more"><a href="#servicios" data-service="0">{{ site.data.home.web.desarrolloWeb | escape }}</a><a href="#servicios" data-service="1">{{ site.data.servicios.seo.nombre | escape }}</a></div></div>
  </article>
  <article id="caso-redes" class="case" hidden>
  <div class="social-intro"><div class="globe-view"><div class="world" data-mode="globo">
       <img src="art/network.webp" width="1290" height="990" alt="" fetchpriority="high">
-      <div class="reach"><span>Audiencia en redes</span><strong aria-label="Más de seis millones">+6 M</strong><p>Visualizaciones<br>en mis redes</p><small>Media mensual estimada</small></div>
-      <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="Instagram de TriplexSolutio"><svg aria-hidden="true"><use href="#ig"/></svg></a>
-      <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="TikTok de TriplexSolutio"><svg aria-hidden="true"><use href="#tt"/></svg></a>
-      <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="Pinterest de AnimeVeritas"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
-      <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="Threads de TriplexSolutio"><svg aria-hidden="true"><use href="#threads"/></svg></a>
+      <div class="reach"><span>{{ site.data.comunes.audiencia.titulo | escape }}</span><strong aria-label="{{ site.data.comunes.audiencia.cantidadAccesible | escape }}">{{ site.data.comunes.audiencia.cantidad | escape }}</strong><p>{{ site.data.comunes.audiencia.vistas | escape }}<br>{{ site.data.comunes.audiencia.canales | escape }}</p><small>{{ site.data.comunes.audiencia.promedio | escape }}</small></div>
+      <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="{{ site.data.comunes.audiencia.ariaInstagramDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+      <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaTiktokDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#tt"/></svg></a>
+      <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="{{ site.data.comunes.audiencia.ariaPinterestDeAnimeveritas | escape }}"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
+      <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaThreadsDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#threads"/></svg></a>
     </div></div>
- <div class="social-copy"><h3>Mi contenido en redes</h3>
- <p>En <a href="https://www.instagram.com/triplexsolutio/">@triplexsolutio</a> te enseño a desarrollar y gestionar webs y a crear imágenes y vídeos con IA.</p>
- <p>En <a class="domain" href="https://animeveritas.com/">animeveritas.com</a> he puesto en práctica lo que enseño. He desarrollado la web y comparto mis colecciones de imágenes creadas con IA en <a href="https://www.instagram.com/animeveritas.official/">@animeveritas.official</a>, una comunidad de <!--m:avRounded-->más de 23 mil<!--/m--> seguidores.</p>
- <a class="igshot" href="https://www.instagram.com/triplexsolutio/"><img loading="lazy" src="muestras/instagram-triplex.jpg" alt="Las tres publicaciones fijadas de @triplexsolutio en Instagram sobre el uso de IA, la comparativa de 24 modelos y los prompts"></a>
- <div class="more"><a href="colaboraciones.html">Colaborar en mis perfiles</a><a href="#servicios" data-service="2">Gestión de tus redes</a></div>
+ <div class="social-copy"><h3>{{ site.data.home.redes.titulo | escape }}</h3>
+ <p>{{ site.data.home.redes.en | escape }} <a href="https://www.instagram.com/triplexsolutio/">{{ site.data.comunes.marca.usuario | escape }}</a> {{ site.data.home.redes.teEnsenoADesarrollar | escape }}</p>
+ <p>{{ site.data.home.redes.en | escape }} <a class="domain" href="https://animeveritas.com/">{{ site.data.comunes.marca.web | escape }}</a> {{ site.data.home.redes.hePuestoEnPractica | escape }} <a href="https://www.instagram.com/animeveritas.official/">{{ site.data.comunes.marca.instagramAnime | escape }}</a>{{ site.data.home.redes.unaComunidadDe | escape }} <!--m:avRounded-->más de 23 mil<!--/m--> {{ site.data.home.redes.seguidores | escape }}</p>
+ <a class="igshot" href="https://www.instagram.com/triplexsolutio/"><img loading="lazy" src="muestras/instagram-triplex.jpg" alt="{{ site.data.home.redes.altLasTresPublicacionesFijadas | escape }}"></a>
+ <div class="more"><a href="colaboraciones.html">{{ site.data.home.redes.colaborarEnMisPerfiles | escape }}</a><a href="#servicios" data-service="2">{{ site.data.home.redes.gestionDeTusRedes | escape }}</a></div>
  </div></div>
- <section id="audiencia" aria-label="Audiencia en redes">
+ <section id="audiencia" aria-label="{{ site.data.comunes.audiencia.titulo | escape }}">
     <div class="highlights">
-      <div><i><svg aria-hidden="true"><use href="#people"/></svg></i><div><b><!--m:followers-->131.593<!--/m--></b><span>Seguidores en redes</span><small><!--m:followersDate-->14 dic 2026<!--/m--></small></div></div>
-      <div><i><svg aria-hidden="true"><use href="#heart"/></svg></i><div><b><!--m:interactions-->59.739<!--/m--></b><span>Interacciones en Instagram</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
-      <div><i><svg aria-hidden="true"><use href="#activity"/></svg></i><div><b><!--m:engagement-->7,56 %<!--/m--></b><span>Engagement en Instagram</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
+      <div><i><svg aria-hidden="true"><use href="#people"/></svg></i><div><b><!--m:followers-->131.593<!--/m--></b><span>{{ site.data.comunes.audiencia.seguidores | escape }}</span><small><!--m:followersDate-->14 dic 2026<!--/m--></small></div></div>
+      <div><i><svg aria-hidden="true"><use href="#heart"/></svg></i><div><b><!--m:interactions-->59.739<!--/m--></b><span>{{ site.data.comunes.audiencia.interacciones | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
+      <div><i><svg aria-hidden="true"><use href="#activity"/></svg></i><div><b><!--m:engagement-->7,56 %<!--/m--></b><span>{{ site.data.comunes.audiencia.engagement | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
     </div>
-    <span class="print-only"><!--m:caption-->Instagram · 14 nov – 13 dic 2026 / Seguidores · 14 dic 2026<!--/m--></span><div class="profiles">
-      <a href="https://www.instagram.com/triplexsolutio/"><svg aria-hidden="true"><use href="#ig"/></svg><span>Instagram<b><!--m:ig-->70.120<!--/m--></b><small>@triplexsolutio</small></span></a>
-      <a href="https://www.tiktok.com/@triplexsolutio"><svg aria-hidden="true"><use href="#tt"/></svg><span>TikTok<b><!--m:tt-->25.300<!--/m--></b><small>@triplexsolutio</small></span></a>
-      <a href="https://www.instagram.com/animeveritas.official/"><svg aria-hidden="true"><use href="#ig"/></svg><span>Instagram<b><!--m:av-->23.490<!--/m--></b><small>@animeveritas.official</small></span></a>
-      <a href="https://www.threads.com/@triplexsolutio"><svg aria-hidden="true"><use href="#threads"/></svg><span>Threads<b><!--m:threads-->11.832<!--/m--></b><small>@triplexsolutio</small></span></a>
-      <a href="https://es.pinterest.com/animeveritas/"><svg aria-hidden="true"><use href="#pinterest"/></svg><span>Pinterest<b><!--m:pin-->671<!--/m--></b><small>@animeveritas</small></span></a>
-      <a href="https://www.facebook.com/triplexsolutio"><svg aria-hidden="true"><use href="#fb"/></svg><span>Facebook<b><!--m:fb-->180<!--/m--></b><small>@triplexsolutio</small></span></a>
+    <span class="print-only"><!--m:caption-->{{ site.data.comunes.audiencia.instagram | escape }} · 14 nov – 13 dic 2026 / {{ site.data.comunes.interfaz.seguidores | escape }} · 14 dic 2026<!--/m--></span><div class="profiles">
+      <a href="https://www.instagram.com/triplexsolutio/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:ig-->70.120<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.tiktok.com/@triplexsolutio"><svg aria-hidden="true"><use href="#tt"/></svg><span>{{ site.data.comunes.audiencia.tiktok | escape }}<b><!--m:tt-->25.300<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.instagram.com/animeveritas.official/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:av-->23.490<!--/m--></b><small>{{ site.data.comunes.marca.instagramAnime | escape }}</small></span></a>
+      <a href="https://www.threads.com/@triplexsolutio"><svg aria-hidden="true"><use href="#threads"/></svg><span>{{ site.data.comunes.audiencia.threads | escape }}<b><!--m:threads-->11.832<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://es.pinterest.com/animeveritas/"><svg aria-hidden="true"><use href="#pinterest"/></svg><span>{{ site.data.comunes.audiencia.pinterest | escape }}<b><!--m:pin-->671<!--/m--></b><small>{{ site.data.comunes.marca.pinterestAnime | escape }}</small></span></a>
+      <a href="https://www.facebook.com/triplexsolutio"><svg aria-hidden="true"><use href="#fb"/></svg><span>{{ site.data.comunes.audiencia.facebook | escape }}<b><!--m:fb-->180<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
     </div>
-    <button class="breakdown" type="button" aria-expanded="false" aria-controls="fuentes" hidden>Detalle de Instagram <svg aria-hidden="true"><use href="#chevron"/></svg></button><div id="fuentes">
-      <div><h3>Instagram · @triplexsolutio</h3>
-        <p>El <!--m:engagement-->7,56 %<!--/m--> mide las interacciones por visualización. Entre las <!--m:interactions-->59.739<!--/m--> interacciones hubo <!--m:likes-->42.155<!--/m--> me gusta, <!--m:saves-->9.963<!--/m--> guardados, <!--m:shares-->4.460<!--/m--> compartidos y <!--m:comments-->343<!--/m--> comentarios.</p>
-        <p>Fuente · Instagram vía <a class="partner" href="https://windsor.ai?fpr=triplexsolutio-89a67e" rel="sponsored" title="Enlace de afiliado de Windsor.ai">Windsor.ai</a>, del <!--m:period-->14 nov al 13 dic 2026<!--/m-->. Seguidores acumulados en seis perfiles a <!--m:followersDate-->14 dic 2026<!--/m-->.</p>
+    <button class="breakdown" type="button" aria-expanded="false" aria-controls="fuentes" hidden>{{ site.data.comunes.interfaz.detalleInstagram | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button><div id="fuentes">
+      <div><h3>{{ site.data.comunes.etiquetas.redes | escape }}</h3>
+        <p>{{ site.data.comunes.audiencia.el | escape }} <!--m:engagement-->7,56 %<!--/m--> {{ site.data.comunes.audiencia.mideLasInteraccionesPor | escape }} <!--m:interactions-->59.739<!--/m--> {{ site.data.comunes.audiencia.interaccionesHubo | escape }} <!--m:likes-->42.155<!--/m--> {{ site.data.comunes.audiencia.meGusta | escape }} <!--m:saves-->9.963<!--/m--> {{ site.data.comunes.audiencia.guardados | escape }} <!--m:shares-->4.460<!--/m--> {{ site.data.comunes.audiencia.compartidosY | escape }} <!--m:comments-->343<!--/m--> {{ site.data.comunes.audiencia.comentarios | escape }}</p>
+        <p>{{ site.data.comunes.audiencia.fuenteInstagramVia | escape }} <a class="partner" href="https://windsor.ai?fpr=triplexsolutio-89a67e" rel="sponsored" title="{{ site.data.comunes.audiencia.ayudaEnlaceDeAfiliadoDe | escape }}">{{ site.data.comunes.audiencia.fuente | escape }}</a>{{ site.data.comunes.audiencia.del | escape }} <!--m:period-->14 nov al 13 dic 2026<!--/m-->{{ site.data.comunes.audiencia.seguidoresAcumuladosEnSeis | escape }} <!--m:followersDate-->14 dic 2026<!--/m-->.</p>
       </div>
     </div>
   </section>
@@ -212,141 +219,141 @@
  <article class="case" id="caso-video" hidden>
  <div class="players">
  <div class="film" id="film-freezer" >
- <video controls playsinline preload="none" poster="muestras/freezer.jpg" src="muestras/freezer.mp4" aria-label="Freezer"></video>
+ <video controls playsinline preload="none" poster="muestras/freezer.jpg" src="muestras/freezer.mp4" aria-label="{{ site.data.home.videos.ariaFreezer | escape }}"></video>
  </div><div class="film" id="film-nito" hidden>
- <video controls playsinline preload="none" poster="muestras/nito.jpg" src="muestras/nito.mp4" aria-label="Punch y el pingüino solitario"></video>
+ <video controls playsinline preload="none" poster="muestras/nito.jpg" src="muestras/nito.mp4" aria-label="{{ site.data.home.videos.ariaPunchYElPinguino | escape }}"></video>
  </div><div class="film" id="film-jardinero" hidden>
- <div class="comparison"><figure><video playsinline muted preload="none" poster="muestras/horizontal.jpg" src="muestras/horizontal.mp4" aria-label="El jardinero robot en horizontal"></video><figcaption>Plano original <span>16:9</span></figcaption></figure><figure><video playsinline muted preload="none" poster="muestras/vertical.jpg" src="muestras/vertical.mp4" aria-label="El jardinero robot en vertical"></video><figcaption>Versión para reels <span>9:16</span></figcaption></figure></div>
- <button class="playboth btn muted"><svg aria-hidden="true"><use href="#reproducir"/></svg><span>Reproducir comparación</span><small>10 s</small></button><span class="status" role="status"></span>
+ <div class="comparison"><figure><video playsinline muted preload="none" poster="muestras/horizontal.jpg" src="muestras/horizontal.mp4" aria-label="{{ site.data.home.videos.ariaElJardineroRobotEn | escape }}"></video><figcaption>{{ site.data.home.videos.planoOriginal | escape }} <span>{{ site.data.comunes.etiquetas.horizontal | escape }}</span></figcaption></figure><figure><video playsinline muted preload="none" poster="muestras/vertical.jpg" src="muestras/vertical.mp4" aria-label="{{ site.data.home.videos.ariaElJardineroRobotEn2 | escape }}"></video><figcaption>{{ site.data.home.videos.versionParaReels | escape }} <span>{{ site.data.comunes.etiquetas.vertical | escape }}</span></figcaption></figure></div>
+ <button class="playboth btn muted"><svg aria-hidden="true"><use href="#reproducir"/></svg><span>{{ site.data.home.interfaz.reproducirComparacion | escape }}</span><small>{{ site.data.home.videos.n10S | escape }}</small></button><span class="status" role="status"></span>
  </div>
  </div>
  <div class="film-info">
- <div class="micro">Vídeos con IA</div>
- <div class="synopsis" data-synopsis="freezer" ><h3>Freezer</h3><p>Una pelea bajo la lluvia. El montaje alterna planos generales y primeros planos para que puedas seguir la acción incluso en los cortes más rápidos.</p></div><div class="synopsis" data-synopsis="nito" hidden><h3>Punch y el pingüino solitario</h3><p>Punch, el pequeño macaco japonés que abrazaba a su peluche, falleció el 11 de diciembre de 2026. Como homenaje, he imaginado que se une al pingüino que se alejó de su colonia para caminar solo hacia las montañas.</p></div><div class="synopsis" data-synopsis="jardinero" hidden><h3>El jardinero robot</h3><p>He conservado el vídeo horizontal original en el centro y he ampliado la escena con IA para adaptarla al formato vertical. Fíjate en la parte superior e inferior del vídeo. La imagen continúa sin cortes visibles.</p></div>
- <div class="playlist" role="group" aria-label="Seleccionar vídeo">
- <button data-film="freezer" aria-controls="film-freezer" aria-pressed="true"><img src="muestras/freezer.jpg" alt=""><span><b>Freezer</b><small>Acción · 30 s</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button><button data-film="nito" aria-controls="film-nito" aria-pressed="false"><img src="muestras/nito.jpg" alt=""><span><b>Punch y el pingüino solitario</b><small>Cortometraje · 30 s</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button><button data-film="jardinero" aria-controls="film-jardinero" aria-pressed="false"><img src="muestras/horizontal.jpg" alt=""><span><b>El jardinero robot</b><small>De horizontal a vertical · 10 s</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <div class="micro">{{ site.data.home.videos.videosConIa | escape }}</div>
+ <div class="synopsis" data-synopsis="freezer" ><h3>{{ site.data.home.videos.ariaFreezer | escape }}</h3><p>{{ site.data.home.videos.descripcionFreezer | escape }}</p></div><div class="synopsis" data-synopsis="nito" hidden><h3>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</h3><p>{{ site.data.home.videos.descripcionPunch | escape }}</p></div><div class="synopsis" data-synopsis="jardinero" hidden><h3>{{ site.data.home.videos.elJardineroRobot | escape }}</h3><p>{{ site.data.home.videos.descripcionJardinero | escape }}</p></div>
+ <div class="playlist" role="group" aria-label="{{ site.data.home.videos.ariaSeleccionarVideo | escape }}">
+ <button data-film="freezer" aria-controls="film-freezer" aria-pressed="true"><img src="muestras/freezer.jpg" alt=""><span><b>{{ site.data.home.videos.ariaFreezer | escape }}</b><small>{{ site.data.home.videos.accion30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button><button data-film="nito" aria-controls="film-nito" aria-pressed="false"><img src="muestras/nito.jpg" alt=""><span><b>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</b><small>{{ site.data.home.videos.cortometraje30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button><button data-film="jardinero" aria-controls="film-jardinero" aria-pressed="false"><img src="muestras/horizontal.jpg" alt=""><span><b>{{ site.data.home.videos.elJardineroRobot | escape }}</b><small>{{ site.data.home.videos.deHorizontalAVertical | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
  </div>
- <div class="more"><a id="film-service" data-service="3" href="#servicios">Vídeos promocionales</a><a href="https://animeveritas.com/skills/video-horizontal-to-vertical" id="explicacion" hidden>Ver el proceso</a></div>
+ <div class="more"><a id="film-service" data-service="3" href="#servicios">{{ site.data.servicios.video.nombre | escape }}</a><a href="https://animeveritas.com/skills/video-horizontal-to-vertical" id="explicacion" hidden>{{ site.data.home.videos.verElProceso | escape }}</a></div>
  </div>
  </article>
  <article class="case" id="caso-demo" hidden>
- <div class="description"><div class="micro">Automatización de Instagram</div><h3>Del comentario al mensaje</h3>
- <p>He diseñado un panel para responder a los comentarios de mis publicaciones y enviar por privado lo que pide cada persona.</p>
- <p>Prueba a comentar «SKILL». Elige un idioma y abre uno de los enlaces para ver qué recibirías. La simulación se queda en tu navegador.</p>
- <div class="more"><a href="#contacto" data-choose="2">Quiero automatizar mis redes</a></div>
+ <div class="description"><div class="micro">{{ site.data.home.automatizacion.automatizacionDeInstagram | escape }}</div><h3>{{ site.data.home.automatizacion.delComentarioAlMensaje | escape }}</h3>
+ <p>{{ site.data.home.automatizacion.heDisenadoUnPanel | escape }}</p>
+ <p>{{ site.data.home.automatizacion.pruebaAComentarSkill | escape }}</p>
+ <div class="more"><a href="#contacto" data-choose="2">{{ site.data.home.automatizacion.quieroAutomatizarMisRedes | escape }}</a></div>
  </div>
  <div class="automation-sample">
-      <div class="sample-heading"><svg aria-hidden="true"><use href="#ig"/></svg> Instagram <small>Simulación</small></div>
+      <div class="sample-heading"><svg aria-hidden="true"><use href="#ig"/></svg> {{ site.data.comunes.audiencia.instagram | escape }} <small>{{ site.data.comunes.interfaz.simulacion | escape }}</small></div>
       <details>
-        <summary><span class="sample-start">Comentar «SKILL»</span><span class="sample-again">Cerrar ejemplo</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
-        <div class="sample-reply"><strong>Respuesta pública</strong>Te paso mis skills por DM 📩 / Check your DMs!</div>
+        <summary><span class="sample-start">{{ site.data.home.automatizacion.comentarSkill | escape }}</span><span class="sample-again">{{ site.data.home.automatizacion.cerrarEjemplo | escape }}</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <div class="sample-reply"><strong>{{ site.data.comunes.etiquetas.respuestaPublica | escape }}</strong>{{ site.data.home.automatizacion.tePasoMisSkills | escape }}</div>
         <div class="sample-dm">
-          <strong>Mensaje privado</strong>
+          <strong>{{ site.data.comunes.interfaz.mensajePrivado | escape }}</strong>
           <fieldset>
             <legend>
-              ¡Hola! 👋 He visto que has escrito «SKILL» en una de mis publicaciones. ¿En qué idioma quieres seguir?
-              <span lang="en">Hi! I saw your “SKILL” comment. English or Spanish?</span>
+              {{ site.data.home.automatizacion.holaHeVistoQue | escape }}
+              <span lang="en">{{ site.data.home.automatizacion.hiISawYour | escape }}</span>
             </legend>
-            <label><input type="radio" name="sample-language" value="es" checked>Español</label>
-            <label><input type="radio" name="sample-language" value="en">English</label>
-            <p class="sample-es">Aquí tienes mis skills de AnimeVeritas. También te regalo mi guía para crear imágenes con IA.</p>
-            <p class="sample-en" lang="en">Here are my AnimeVeritas skills and a free guide to creating images with AI.</p>
+            <label><input type="radio" name="sample-language" value="es" checked>{{ site.data.comunes.interfaz.espanol | escape }}</label>
+            <label><input type="radio" name="sample-language" value="en">{{ site.data.comunes.interfaz.english | escape }}</label>
+            <p class="sample-es">{{ site.data.home.automatizacion.aquiTienesMisSkills | escape }}</p>
+            <p class="sample-en" lang="en">{{ site.data.home.automatizacion.hereAreMyAnimeveritas | escape }}</p>
             <details class="sample-link" name="sample-destination">
               <summary>
-                <span class="sample-es">Ver skills</span><span class="sample-en" lang="en">View skills</span>
+                <span class="sample-es">{{ site.data.comunes.interfaz.verSkills | escape }}</span><span class="sample-en" lang="en">{{ site.data.comunes.interfaz.viewSkills | escape }}</span>
 
               </summary>
               <div class="sample-target">
-                <strong class="sample-es">Clic simulado · Destino</strong>
-                <strong class="sample-en" lang="en">Simulated click · Destination</strong>
+                <strong class="sample-es">{{ site.data.home.automatizacion.clicSimuladoDestino | escape }}</strong>
+                <strong class="sample-en" lang="en">{{ site.data.home.automatizacion.simulatedClickDestination | escape }}</strong>
                 https://animeveritas.com/skills
               </div>
             </details>
             <details class="sample-link" name="sample-destination">
               <summary>
-                <span class="sample-es">🎁 Quiero mi guía</span><span class="sample-en" lang="en">🎁 Get my free guide</span>
+                <span class="sample-es">{{ site.data.home.automatizacion.quieroMiGuia | escape }}</span><span class="sample-en" lang="en">{{ site.data.home.automatizacion.getMyFreeGuide | escape }}</span>
 
               </summary>
               <div class="sample-target">
-                <strong class="sample-es">Clic simulado · Guía gratuita de IA</strong>
-                <strong class="sample-en" lang="en">Simulated click · Free AI guide</strong>
+                <strong class="sample-es">{{ site.data.home.automatizacion.clicSimuladoGuiaGratuita | escape }}</strong>
+                <strong class="sample-en" lang="en">{{ site.data.home.automatizacion.simulatedClickFreeAi | escape }}</strong>
                 https://triplex.example/guia
               </div>
             </details>
           </fieldset>
         </div>
       </details>
-      <a class="btn primary" href="automatizacion-redes-sociales.html">Probar el panel completo <svg aria-hidden="true"><use href="#next"/></svg></a>
+      <a class="btn primary" href="automatizacion-redes-sociales.html">{{ site.data.home.automatizacion.probarElPanelCompleto | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
     </div>
  </article>
 </section>
 <section id="servicios" class="band"><div class="wrap block">
-<div class="kicker"><span></span> Servicios</div><h2>¿Qué necesitas?</h2>
-<div class="servicegrid"><div class="indexlist" role="group" aria-label="Selecciona un servicio">
-<button data-service="0" aria-pressed="true" aria-controls="oferta-0"><span>01</span>Diseño y desarrollo web <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="1" aria-pressed="false" aria-controls="oferta-1"><span>02</span>Posicionamiento SEO <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="2" aria-pressed="false" aria-controls="oferta-2"><span>03</span>Gestión de redes sociales <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="3" aria-pressed="false" aria-controls="oferta-3"><span>04</span>Vídeos promocionales <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="4" aria-pressed="false" aria-controls="oferta-4"><span>05</span>Te enseño a exprimir la IA <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="5" aria-pressed="false" aria-controls="oferta-5"><span>06</span>Consultoría de marketing y UX <svg aria-hidden="true"><use href="#next"/></svg></button></div>
-<div class="offers"><article id="oferta-0" class="offer" ><div class="micro">Proyecto</div><h3>Crea tu web o renueva la que ya tienes</h3><p>Te ayudo a definir qué páginas y funciones necesitas. Diseño la interfaz, programo la web y me encargo de ponerla en marcha.</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>Prototipo para probar la navegación</li><li><svg aria-hidden="true"><use href="#check"/></svg>Desarrollo para móvil y escritorio</li><li><svg aria-hidden="true"><use href="#check"/></svg>Configuración del SEO y la analítica web</li></ul><a href="#contacto" class="btn primary" data-choose="0">Hablemos de mi web <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-1" class="offer" hidden><div class="micro">Seguimiento mensual</div><h3>Mejora tu visibilidad en Google y en redes sociales</h3><p>Analizo cómo busca la gente tus productos o servicios. Con esos datos optimizo las páginas de tu web para Google y adapto tus perfiles y publicaciones a las búsquedas en cada red.</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>Auditoría técnica y estudio de palabras clave</li><li><svg aria-hidden="true"><use href="#check"/></svg>Mejoras en páginas, perfiles y publicaciones</li><li><svg aria-hidden="true"><use href="#check"/></svg>Informe mensual de posiciones, clics y alcance</li></ul><a href="#contacto" class="btn primary" data-choose="1">Quiero mejorar mi visibilidad <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-2" class="offer" hidden><div class="micro">Gestión mensual</div><h3>Me encargo de tus redes sociales</h3><p>Planifico el contenido contigo, preparo las publicaciones y te las envío para que las revises. Cuando las apruebas, las publico en tus cuentas.</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>Calendario de contenidos por canal</li><li><svg aria-hidden="true"><use href="#check"/></svg>Guiones, imágenes, carruseles y reels</li><li><svg aria-hidden="true"><use href="#check"/></svg>Análisis mensual de alcance e interacciones</li></ul><a href="#contacto" class="btn primary" data-choose="2">Quiero delegar mis redes <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-3" class="offer" hidden><div class="micro">Campaña</div><h3>Muestra cómo funciona tu producto</h3><p>A partir de tus imágenes, grabaciones o una demostración, preparo un guion y produzco un vídeo que enseña cómo se usa tu producto y qué problema resuelve.</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>Guion y propuesta visual para tu aprobación</li><li><svg aria-hidden="true"><use href="#check"/></svg>Producción, montaje y subtítulos</li><li><svg aria-hidden="true"><use href="#check"/></svg>Versiones para tu web y tus redes</li></ul><a href="#contacto" class="btn primary" data-choose="3">Quiero un vídeo promocional <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-4" class="offer" hidden><div class="micro">Formación práctica</div><h3>Aprende a crear imágenes y vídeos con IA</h3><p>Trabajamos con un proyecto tuyo. Por ejemplo, te enseño a convertir una foto de producto en un anuncio, desde la elección de la herramienta hasta el montaje final.</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>Ejercicios con tu propio material</li><li><svg aria-hidden="true"><use href="#check"/></svg>Instrucciones que puedes reutilizar</li><li><svg aria-hidden="true"><use href="#check"/></svg>Tutoriales para ti o para tu equipo</li></ul><a href="#contacto" class="btn primary" data-choose="4">Quiero aprender a usar la IA <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-5" class="offer" hidden><div class="micro">Consultoría</div><h3>Haz que tu web sea más fácil de usar</h3><p>Reviso cómo llega una persona a tu web y qué pasos tiene que dar para encontrar información, pedir presupuesto o comprar. Te muestro dónde puede atascarse y cómo resolverlo.</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>Revisión de textos, navegación y formularios</li><li><svg aria-hidden="true"><use href="#check"/></svg>Ejemplos visuales de los cambios propuestos</li><li><svg aria-hidden="true"><use href="#check"/></svg>Plan de mejoras y métricas para evaluarlas</li></ul><a href="#contacto" class="btn primary" data-choose="5">Quiero una revisión de mi web <svg aria-hidden="true"><use href="#next"/></svg></a></article></div></div>
+<div class="kicker"><span></span> {{ site.data.comunes.navegacion.servicios | escape }}</div><h2>{{ site.data.comunes.navegacion.seleccion | escape }}</h2>
+<div class="servicegrid"><div class="indexlist" role="group" aria-label="{{ site.data.servicios.general.ariaSeleccionaUnServicio | escape }}">
+<button data-service="0" aria-pressed="true" aria-controls="oferta-0"><span>01</span>{{ site.data.servicios.web.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="1" aria-pressed="false" aria-controls="oferta-1"><span>02</span>{{ site.data.servicios.seo.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="2" aria-pressed="false" aria-controls="oferta-2"><span>03</span>{{ site.data.servicios.redes.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="3" aria-pressed="false" aria-controls="oferta-3"><span>04</span>{{ site.data.servicios.video.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="4" aria-pressed="false" aria-controls="oferta-4"><span>05</span>{{ site.data.servicios.ia.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="5" aria-pressed="false" aria-controls="oferta-5"><span>06</span>{{ site.data.servicios.consultoria.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button></div>
+<div class="offers"><article id="oferta-0" class="offer" ><div class="micro">{{ site.data.servicios.web.etiqueta | escape }}</div><h3>{{ site.data.servicios.web.titulo | escape }}</h3><p>{{ site.data.servicios.web.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.web.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.web.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.web.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="0">{{ site.data.servicios.web.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-1" class="offer" hidden><div class="micro">{{ site.data.servicios.seo.etiqueta | escape }}</div><h3>{{ site.data.servicios.seo.titulo | escape }}</h3><p>{{ site.data.servicios.seo.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.seo.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.seo.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.seo.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="1">{{ site.data.servicios.seo.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-2" class="offer" hidden><div class="micro">{{ site.data.servicios.redes.etiqueta | escape }}</div><h3>{{ site.data.servicios.redes.titulo | escape }}</h3><p>{{ site.data.servicios.redes.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.redes.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.redes.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.redes.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="2">{{ site.data.servicios.redes.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-3" class="offer" hidden><div class="micro">{{ site.data.servicios.video.etiqueta | escape }}</div><h3>{{ site.data.servicios.video.titulo | escape }}</h3><p>{{ site.data.servicios.video.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.video.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.video.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.video.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="3">{{ site.data.servicios.video.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-4" class="offer" hidden><div class="micro">{{ site.data.servicios.ia.etiqueta | escape }}</div><h3>{{ site.data.servicios.ia.titulo | escape }}</h3><p>{{ site.data.servicios.ia.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.ia.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.ia.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.ia.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="4">{{ site.data.servicios.ia.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-5" class="offer" hidden><div class="micro">{{ site.data.servicios.consultoria.etiqueta | escape }}</div><h3>{{ site.data.servicios.consultoria.titulo | escape }}</h3><p>{{ site.data.servicios.consultoria.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.consultoria.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.consultoria.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.consultoria.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="5">{{ site.data.servicios.consultoria.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article></div></div>
 </div></section>
 <section id="guia-gratuita-ia" class="block wrap" aria-labelledby="guia-titulo">
   <div class="guide-copy">
-    <div class="kicker"><span></span> Guía gratuita de IA</div>
-    <h2 id="guia-titulo">Aprende a crear con IA <em>en 7 días.</em></h2>
-    <p>¿Cómo sería Goku en la vida real? Te enseño a crear sus imágenes, animar una escena y preparar un carrusel y un reel para tus redes.</p>
+    <div class="kicker"><span></span> {{ site.data.guia.portada.nombre | escape }}</div>
+    <h2 id="guia-titulo">{{ site.data.guia.portada.titulo | escape }} <em>{{ site.data.guia.portada.destacado | escape }}</em></h2>
+    <p>{{ site.data.guia.portada.descripcion | escape }}</p>
   </div>
   <div class="guide-sample">
     <figure id="guia-ejemplo">
-      <img width="1536" height="1024" src="muestras/guia-estilos.webp" alt="Goku en estilo anime, realista y CGI" loading="lazy">
-      <img width="1536" height="1024" src="muestras/guia-ficha.webp" alt="Ficha de Goku con retrato y vistas de frente, perfil y espalda" loading="lazy" hidden>
-      <img width="1536" height="864" src="muestras/guia-planos.webp" alt="Cuatro planos de la escena de Goku y la mariposa junto al lago" loading="lazy" hidden>
+      <img width="1536" height="1024" src="muestras/guia-estilos.webp" alt="{{ site.data.guia.portada.altGokuEnEstiloAnime | escape }}" loading="lazy">
+      <img width="1536" height="1024" src="muestras/guia-ficha.webp" alt="{{ site.data.guia.portada.altFichaDeGokuCon | escape }}" loading="lazy" hidden>
+      <img width="1536" height="864" src="muestras/guia-planos.webp" alt="{{ site.data.guia.portada.altCuatroPlanosDeLa | escape }}" loading="lazy" hidden>
     </figure>
-    <div class="guide-tabs" role="group" aria-label="Ejemplos de la guía">
-      <button type="button" aria-controls="guia-ejemplo" aria-pressed="true">Tres estilos</button><button type="button" aria-controls="guia-ejemplo" aria-pressed="false">Ficha</button><button type="button" aria-controls="guia-ejemplo" aria-pressed="false">Guion gráfico</button>
+    <div class="guide-tabs" role="group" aria-label="{{ site.data.guia.portada.ariaEjemplosDeLaGuia | escape }}">
+      <button type="button" aria-controls="guia-ejemplo" aria-pressed="true">{{ site.data.guia.portada.tresEstilos | escape }}</button><button type="button" aria-controls="guia-ejemplo" aria-pressed="false">{{ site.data.guia.portada.ficha | escape }}</button><button type="button" aria-controls="guia-ejemplo" aria-pressed="false">{{ site.data.guia.portada.guionGrafico | escape }}</button>
     </div>
   </div>
   <div class="guide-order">
     <ol>
-      <li><b>Días 1–3</b> Diseña tu personaje y crea las imágenes.</li>
-      <li><b>Días 4–6</b> Pasa del guion al vídeo animado.</li>
-      <li><b>Día 7</b> Publica y analiza los resultados.</li>
+      <li><b>{{ site.data.guia.portada.dias13 | escape }}</b> {{ site.data.guia.portada.disenaTuPersonajeY | escape }}</li>
+      <li><b>{{ site.data.guia.portada.dias46 | escape }}</b> {{ site.data.guia.portada.pasaDelGuionAl | escape }}</li>
+      <li><b>{{ site.data.guia.portada.dia7 | escape }}</b> {{ site.data.guia.portada.publicaYAnalizaLos | escape }}</li>
     </ol>
     <form id="guia-form" method="post" action="/api/guia-gratuita-ia">
-      <label for="guia-correo">Recibe el enlace y el PDF adjunto por email</label>
+      <label for="guia-correo">{{ site.data.guia.portada.etiqueta | escape }}</label>
       <div class="guide-fields">
-        <input id="guia-correo" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="Tu correo electrónico" aria-describedby="guia-info">
+        <input id="guia-correo" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="{{ site.data.guia.portada.email | escape }}" aria-describedby="guia-info">
         <button class="btn primary" type="submit" aria-live="polite" aria-atomic="true">
-          <span class="guide-label"><svg aria-hidden="true"><use href="#email"/></svg><span>Recibir la guía</span></span>
+          <span class="guide-label"><svg aria-hidden="true"><use href="#email"/></svg><span>{{ site.data.guia.portada.boton | escape }}</span></span>
           <span class="guide-detail"></span>
         </button>
       </div>
       <div id="guia-check"></div>
-      <small id="guia-info">Guardaré tu correo solo para gestionar el envío de la guía. <a href="privacidad.html#guia">Privacidad</a></small>
+      <small id="guia-info">{{ site.data.guia.portada.aviso | escape }} <a href="privacidad.html#guia">{{ site.data.comunes.pie.privacidad | escape }}</a></small>
     </form>
   </div>
 </section>
 <section id="proceso" class="block wrap">
-<div class="kicker"><span></span> Cómo trabajo</div><h2>¿Qué pasa cuando me escribes?</h2>
+<div class="kicker"><span></span> {{ site.data.comunes.navegacion.proceso | escape }}</div><h2>{{ site.data.home.proceso.titulo | escape }}</h2>
 <div class="steps">
- <div><h3>Me cuentas tu idea</h3><p>Si estás empezando, basta con que me expliques qué quieres hacer. Si ya tienes una web o un perfil en redes, pásame el enlace y dime qué te gustaría mejorar.</p></div>
- <div><h3>Te preparo una propuesta</h3><p>Estudio tu caso y te explico qué haría, qué necesitaría de ti y qué recibirías. Antes de empezar, acordamos el presupuesto y los plazos.</p></div>
- <div><h3>Revisamos el trabajo juntos</h3><p>Si me encargas una web, pruebas el diseño antes de que la programe. Si es un vídeo, revisas el guion antes de la producción. En una consultoría, te llevas un plan de mejoras por orden de prioridad.</p></div>
+ <div><h3>{{ site.data.home.proceso.meCuentasTuIdea | escape }}</h3><p>{{ site.data.home.proceso.mensaje | escape }}</p></div>
+ <div><h3>{{ site.data.home.proceso.tePreparoUnaPropuesta | escape }}</h3><p>{{ site.data.home.proceso.propuesta | escape }}</p></div>
+ <div><h3>{{ site.data.home.proceso.revisamosElTrabajoJuntos | escape }}</h3><p>{{ site.data.home.proceso.revision | escape }}</p></div>
 </div>
 </section>
 <section id="contacto"><div class="wrap block contactgrid"><div>
-<div class="kicker"><span></span> Contacto</div>
-<h2>Cuéntame <em>tu proyecto.</em></h2>
-<p>Puedo ayudarte a dar forma a tu idea y desarrollar tu web desde cero. Si ya tienes un proyecto en marcha, puedo mejorar la navegación, trabajar el SEO o automatizar tareas. También creo contenido con IA y te enseño a hacerlo.</p>
-<a class="address" href="mailto:triplexsolutio@gmail.com"><svg aria-hidden="true"><use href="#email"/></svg> triplexsolutio@gmail.com</a>
-<div class="partnership"><span>¿Quieres colaborar conmigo?</span> <a href="colaboraciones.html">Ver audiencia y tarifas</a></div>
+<div class="kicker"><span></span> {{ site.data.comunes.navegacion.contacto | escape }}</div>
+<h2>{{ site.data.home.contacto.titulo | escape }} <em>{{ site.data.home.contacto.destacado | escape }}</em></h2>
+<p>{{ site.data.home.contacto.descripcion | escape }}</p>
+<a class="address" href="mailto:{{ site.data.comunes.interfaz.correo | escape }}"><svg aria-hidden="true"><use href="#email"/></svg> {{ site.data.comunes.interfaz.correo | escape }}</a>
+<div class="partnership"><span>{{ site.data.home.contacto.quieresColaborarConmigo | escape }}</span> <a href="colaboraciones.html">{{ site.data.home.contacto.verAudienciaYTarifas | escape }}</a></div>
 </div>
-<form id="brief"><label>¿Qué necesitas?<select name="tipo"><option value="">Ayúdame a decidir</option><option value="0">Diseño y desarrollo web</option><option value="1">Posicionamiento SEO</option><option value="2">Gestión de redes sociales</option><option value="3">Vídeos promocionales</option><option value="4">Aprender a usar la IA</option><option value="5">Consultoría de marketing y UX</option></select></label>
-<label>Web o perfil <span>Opcional</span><input name="marca" maxlength="160" placeholder="tuweb.com o @tumarca" autocomplete="url"></label>
-<label>¿Qué quieres conseguir?<textarea required name="objetivo" maxlength="550" placeholder="Por ejemplo, quiero renovar mi web y necesito ayuda con el diseño y el SEO."></textarea></label>
-<button type="submit" class="btn primary">Preparar correo <svg aria-hidden="true"><use href="#next"/></svg></button><small>Se abrirá tu aplicación de correo para que revises el mensaje antes de enviarlo.</small>
-<div class="fallback" hidden><label>Tu borrador<textarea readonly name="borrador"></textarea></label><small>Si tu aplicación no se abre, copia el texto y escríbeme a triplexsolutio@gmail.com.</small></div>
+<form id="brief"><label>{{ site.data.comunes.navegacion.seleccion | escape }}<select name="tipo"><option value="">{{ site.data.home.contacto.ayuda | escape }}</option><option value="0">{{ site.data.servicios.web.nombre | escape }}</option><option value="1">{{ site.data.servicios.seo.nombre | escape }}</option><option value="2">{{ site.data.servicios.redes.nombre | escape }}</option><option value="3">{{ site.data.servicios.video.nombre | escape }}</option><option value="4">{{ site.data.servicios.ia.consulta | escape }}</option><option value="5">{{ site.data.servicios.consultoria.nombre | escape }}</option></select></label>
+<label>{{ site.data.home.contacto.webOPerfil | escape }} <span>{{ site.data.home.contacto.opcional | escape }}</span><input name="marca" maxlength="160" placeholder="{{ site.data.home.contacto.ejemploTuwebComOTumarca | escape }}" autocomplete="url"></label>
+<label>{{ site.data.home.contacto.queQuieresConseguir | escape }}<textarea required name="objetivo" maxlength="550" placeholder="{{ site.data.home.contacto.ejemploPorEjemploQuieroRenovar | escape }}"></textarea></label>
+<button type="submit" class="btn primary">{{ site.data.comunes.navegacion.prepararCorreo | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><small>{{ site.data.home.contacto.seAbriraTuAplicacion | escape }}</small>
+<div class="fallback" hidden><label>{{ site.data.home.contacto.tuBorrador | escape }}<textarea readonly name="borrador"></textarea></label><small>{{ site.data.home.contacto.siTuAplicacionNo | escape }} {{ site.data.comunes.interfaz.correo | escape }}.</small></div>
 </form>
 </div></section>
 </main><footer id="pie" class="wrap">
-  <a href="#inicio" class="brand"><img src="art/triplexsolutio.webp" width="32" height="32" alt="">TriplexSolutio</a>
-  <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="politica-cookies.html">Cookies</a>
-  <p>Todo esto lo hago como hobby porque me gusta enseñar lo que sé y echar una mano a quien lo necesite, a buen precio :)</p>
+  <a href="#inicio" class="brand"><img src="art/triplexsolutio.webp" width="32" height="32" alt="">{{ site.data.comunes.interfaz.triplexsolutio | escape }}</a>
+  <a href="aviso-legal.html">{{ site.data.comunes.pie.aviso | escape }}</a><a href="privacidad.html">{{ site.data.comunes.pie.privacidad | escape }}</a><a href="politica-cookies.html">{{ site.data.comunes.pie.cookies | escape }}</a>
+  <p>{{ site.data.comunes.pie.descripcion | escape }}</p>
 </footer>
 </body></html>

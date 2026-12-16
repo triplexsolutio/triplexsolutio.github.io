@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "titulo": "TriplexSolutio | Software, IA y redes sociales",
+    "descripcion": "Carlos, ingeniero de software, desarrollador frontend sénior y creador de AnimeVeritas. Desarrollo web, consultoría de IA, skills a medida y colaboraciones en redes.",
+    "descripcion2": "Desarrollo web, consultoría de IA, skills a medida y colaboraciones en redes con el creador de AnimeVeritas."
+  },
+  "portada": {
+    "ariaContactoPorCorreo": "Contacto por correo",
+    "deLosUltimos30": "de los últimos 30 días",
+    "miComunidad": "Mi comunidad",
+    "cargo": ", ingeniero de software y desarrollador frontend"
+  },
+  "proyecto": {
+    "casoDeUsoDe": "Caso de uso de éxito",
+    "desarrolleUnBuscadorQue": "Desarrollé un buscador que te muestra en qué plataformas oficiales puedes ver cada anime y te ofrece recomendaciones personalizadas. También publico colecciones en 4K que creo con herramientas como",
+    "ayudaEnlaceDeAfiliadoDe": "Enlace de afiliado de Higgsfield",
+    "convertiMiProcesoDe": "Convertí mi proceso de creación de contenido en una serie de skills para IA. Así automatizo tareas repetitivas y dedico más tiempo a cada idea.",
+    "colecciones": "Colecciones",
+    "skillsParaIa": "Skills para IA"
+  },
+  "tarifas": {
+    "conLasQueHe": "con las que he colaborado",
+    "proyectosYConsultoria": "Proyectos y consultoría",
+    "estoyAbiertoAColaborar": "Estoy abierto a colaborar con empresas, equipos y creadores. Puedo sumarme a tu proyecto, desarrollar una web o diseñar un proceso de trabajo con IA a medida.",
+    "tambienCreoSkillsDe": "También creo skills de IA personalizadas y ofrezco consultoría. Cuéntame qué quieres conseguir y qué parte del trabajo te lleva más tiempo."
+  },
+  "demo": {
+    "analiticaDeInstagramVia": "Analítica de Instagram vía",
+    "asiAutomatizoLasRespuestas": "Así automatizo las respuestas en mis redes",
+    "heCreadoMiPropio": "He creado mi propio panel para responder a comentarios y enviar mensajes privados. Prueba qué pasa cuando comentas «SKILL» en mi Instagram."
+  }
+}

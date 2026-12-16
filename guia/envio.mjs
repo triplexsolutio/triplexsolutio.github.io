@@ -68,7 +68,7 @@ export async function handle({request,env}, transport=fetch, now=Date.now) {
     }
     const pdf=await env.ASSETS.fetch(new URL(pdfPath,url));
     if (!pdf.ok) throw Error('pdf');
-    const payload=mail(email,preview?'http://127.0.0.1:3027/guide-to-using-ai':env.GUIDE_PUBLIC_URL,encodePdf(new Uint8Array(await pdf.arrayBuffer())));
+    const payload=mail(email,env.GUIDE_PUBLIC_URL || publicPdf,encodePdf(new Uint8Array(await pdf.arrayBuffer())));
     if (preview) return env.preview(payload);
     const post=(path,data)=>transport(endpoint+path,{
       method:'POST',headers:{'api-key':env.BREVO_API_KEY,'Content-Type':'application/json'},

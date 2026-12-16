@@ -1,16 +1,19 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacidad · TriplexSolutio</title><link rel="stylesheet" href="site.css"></head>
+<title>{{ site.data.legales.privacidad.titulo | escape }}</title><link rel="stylesheet" href="site.css"></head>
 <body class="legal"><main>
-<a href="index.html">← TriplexSolutio</a><h1>Privacidad</h1>
-<p>TriplexSolutio es responsable del tratamiento de tus datos. Al visitar la web, el servicio de alojamiento recibe datos técnicos, como tu dirección IP, para mostrarte la página.</p>
-<h2 id="guia">Guía gratuita de IA</h2>
-<p>Al solicitar la guía, das tu consentimiento para que guarde tu dirección de correo y te envíe el enlace y el PDF adjunto. La solicitud no te suscribe a ningún boletín ni a mensajes publicitarios.</p>
-<p>Los proveedores de alojamiento, seguridad y correo electrónico procesan los datos necesarios para comprobar que la solicitud es legítima, registrarla y entregar la guía.</p>
-<p>Conservo tu dirección solo mientras sea necesaria para atender tu solicitud y resolver posibles problemas de entrega.</p>
-<h2>Tus derechos</h2>
-<p>Puedes retirar tu consentimiento o solicitar el acceso, la rectificación o la eliminación de tus datos escribiendo a <a href="mailto:triplexsolutio@gmail.com">triplexsolutio@gmail.com</a>. También puedes presentar una reclamación ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.</p>
-<p><a href="index.html#guia-gratuita-ia">Volver a la guía</a></p>
-<h2>Contacto</h2>
-<p>Si me escribes, usaré tu dirección y el contenido del mensaje para responderte.</p>
+<a href="index.html">{{ site.data.comunes.marca.volver | escape }}</a><h1>{{ site.data.comunes.pie.privacidad | escape }}</h1>
+<p>{{ site.data.legales.privacidad.triplexsolutioEsResponsableDel | escape }}</p>
+<h2 id="guia">{{ site.data.guia.portada.nombre | escape }}</h2>
+<p>{{ site.data.legales.privacidad.alSolicitarLaGuia | escape }}</p>
+<p>{{ site.data.legales.privacidad.losProveedoresDeAlojamiento | escape }}</p>
+<p>{{ site.data.legales.privacidad.conservoTuDireccionSolo | escape }}</p>
+<h2>{{ site.data.legales.privacidad.tusDerechos | escape }}</h2>
+<p>{{ site.data.legales.privacidad.puedesRetirarTuConsentimiento | escape }} <a href="mailto:{{ site.data.comunes.interfaz.correo | escape }}">{{ site.data.comunes.interfaz.correo | escape }}</a>{{ site.data.legales.privacidad.tambienPuedesPresentarUna | escape }} <a href="https://www.aepd.es/">{{ site.data.legales.privacidad.agenciaEspanolaDeProteccion | escape }}</a>.</p>
+<p><a href="index.html#guia-gratuita-ia">{{ site.data.legales.privacidad.volverALaGuia | escape }}</a></p>
+<h2>{{ site.data.comunes.navegacion.contacto | escape }}</h2>
+<p>{{ site.data.legales.privacidad.siMeEscribesUsare | escape }}</p>
 </main></body></html>

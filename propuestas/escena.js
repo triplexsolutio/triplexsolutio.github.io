@@ -1,4 +1,6 @@
 'use strict';
+{
+  const ui = JSON.parse(document.querySelector('meta[name="ui-comunes"]').content);
 for (const world of document.querySelectorAll('.world')) {
   const hero = world.closest('.stage');
   const lightId = hero ? 'lightHero' : 'light';
@@ -58,8 +60,9 @@ for (const world of document.querySelectorAll('.world')) {
   const detail = document.createElement('div');
   detail.className = 'reach detail';
   detail.setAttribute('aria-hidden','true');
-  detail.innerHTML = '<span></span><strong></strong><p>Seguidores</p><small></small>';
+  detail.innerHTML = '<span></span><strong></strong><p></p><small></small>';
   reach.after(detail);
+  detail.querySelector('p').textContent=ui.seguidores;
   const profiles = [...document.querySelectorAll('.profiles a')];
   const metrics = [];
   for (const selector of ['.insta','.thread','.pin','.tiktok']) {
@@ -68,7 +71,7 @@ for (const world of document.querySelectorAll('.world')) {
     const profile = profiles.find(a => a.href === link.href);
     if (!profile) continue;
     const count = profile.querySelector('b').textContent;
-    link.setAttribute('aria-label', link.getAttribute('aria-label') + ', ' + count + ' seguidores');
+    link.setAttribute('aria-label', link.getAttribute('aria-label') + ', ' + count + " " + ui.seguidoresMinuscula);
     const item = {link,profile};
     metrics.push(item);
     link.addEventListener('pointerenter', e => {
@@ -120,7 +123,7 @@ for (const world of document.querySelectorAll('.world')) {
   pause.className = 'motion';
   world.append(pause);
   function toggle() {
-    const label = paused ? 'Reanudar animación' : 'Pausar animación';
+    const label = paused ? ui.reanudarAnimacion : ui.pausarAnimacion;
     pause.setAttribute('aria-label', label);
     pause.title = label;
     if (!globe) pause.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paused ? 'M7 4v16l13-8Z' : 'M8 5v14M16 5v14'}"/></svg>`;
@@ -156,7 +159,7 @@ if (document.querySelector('.world[data-mode="globo"]')) {
     network.textContent = text.textContent;
     text.replaceWith(network);
     link.setAttribute('aria-label', [network.textContent, link.querySelector('small').textContent,
-      link.querySelector('b').textContent + ' seguidores'].join(', '));
+      link.querySelector('b').textContent + " " + ui.seguidoresMinuscula].join(', '));
   }
 
   const metrics = audience.querySelectorAll('.highlights > div');
@@ -179,7 +182,7 @@ if (document.querySelector('.world[data-mode="globo"]')) {
     const button = document.createElement('button');
     button.className = 'period';
     button.type = 'button';
-    button.setAttribute('aria-label','Fecha de ' + item.querySelector('span').textContent.toLowerCase());
+    button.setAttribute('aria-label',ui.fechaDe + " " + item.querySelector('span').textContent.toLowerCase());
     button.setAttribute('aria-expanded','false');
     button.setAttribute('aria-controls',period.id);
     button.setAttribute('aria-describedby',period.id);
@@ -218,8 +221,8 @@ if (document.querySelector("#trafico")) {
     const preview = document.createElement('button');
     preview.className = 'trend';
     preview.setAttribute('aria-controls','trafico');
-    preview.setAttribute('aria-label',`Ver tráfico diario. Máximo de ${count} visitantes el ${day}`);
-    preview.innerHTML = `<span>Máximo diario · ${day}<b>${count} visitantes</b></span>
+    preview.setAttribute('aria-label',ui.maximoAccesible + " "+count+" " + ui.visitantesEl + " "+day);
+    preview.innerHTML = `<span><b></b></span>
       <svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="tint" x2="0" y2="1">
           <stop stop-color="#22d3ee" stop-opacity=".36"/><stop offset="1" stop-color="#16c9fc" stop-opacity=".01"/>
@@ -227,10 +230,13 @@ if (document.querySelector("#trafico")) {
         <path d="${line} V52 H0 Z" fill="url(#tint)" stroke="none"/>
         <path d="${line}" vector-effect="non-scaling-stroke"/>
       </svg><i style="left:${x/3}%;top:${y/52*100}%"></i>`;
+    preview.querySelector('span').prepend(ui.maximoDiario + " "+day);
+    preview.querySelector('b').textContent=count+" " + ui.visitantes;
     preview.onclick = () => {
       toggle.focus({preventScroll:true});
       toggle.click();
     };
     traffic.before(preview);
   }
+}
 }

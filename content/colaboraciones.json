@@ -1,0 +1,55 @@
+{
+  "interfaz": {
+    "reelsOCarruseles": "Reels o carruseles",
+    "historiasDe24Horas": "Historias de 24 horas",
+    "diasEnDestacadas": "Días en destacadas",
+    "diasDeEnlaceEn": "Días de enlace en perfil",
+    "asunto": "Colaboración en redes · TriplexSolutio",
+    "unidad": "unidad",
+    "dia": "día",
+    "restar": "Restar ·",
+    "anadir": "Añadir ·",
+    "anadeAlMenosUn": "Añade al menos un formato",
+    "revisaLasCantidades": "Revisa las cantidades",
+    "elPackDeRedes": "el pack de redes sociales con un 20 % de descuento",
+    "unaCampanaAMedida": "una campaña a medida en tus redes",
+    "holaCarlosMeInteresa": "Hola, Carlos. Me interesa",
+    "presupuestoEstimado": "Presupuesto estimado ·",
+    "marcaOPerfilObjetivo": "€\n\nMarca o perfil\nObjetivo\nFechas",
+    "copiado": "Copiado",
+    "seleccionaElCorreoPara": "Selecciona el correo para copiarlo"
+  },
+  "seo": {
+    "titulo": "Colaboraciones en redes · TriplexSolutio",
+    "descripcion": "Consulta mi audiencia en redes, los formatos disponibles y las tarifas para crear y publicar contenido de tu marca."
+  },
+  "portada": {
+    "volver": "Volver",
+    "enRedesSociales": "en redes sociales.",
+    "calcularCampana": "Calcular campaña",
+    "verAudiencia": "Ver audiencia",
+    "descripcion": "Cuéntame qué hace tu producto y a quién quieres llegar. Elegimos juntos el formato que mejor encaje con tu marca. Yo me encargo de crear y publicar en mis redes un reel, un carrusel o una historia que muestre tu producto en acción."
+  },
+  "tarifas": {
+    "precioInicial": "336 €",
+    "importeSinDescuento": "420 €",
+    "descuento": "−20 %",
+    "tarifasDePublicacion": "Tarifas de publicación",
+    "planificaTuCampana": "Planifica tu campaña",
+    "eligeLasPiezasQue": "Elige las piezas que quieres publicar en mis perfiles. Al preparar el correo podrás añadir tu marca, el objetivo y las fechas.",
+    "paraEncargarContenidoPara": "Para encargar contenido para tus propios canales,",
+    "cuentameTuProyecto": "cuéntame tu proyecto",
+    "ariaCopiarCorreo": "Copiar correo",
+    "colaboracionesEnRedes": "Colaboraciones en redes",
+    "calculaElPrecioDe": "Calcula el precio de una campaña en mis redes sociales.",
+    "ariaTipoDeCampanaEn": "Tipo de campaña en redes",
+    "packRecomendado": "Pack recomendado",
+    "campanaAMedida": "Campaña a medida",
+    "n1ReelOCarrusel": "1 reel o carrusel",
+    "n1HistoriaDe24": "1 historia de 24 horas",
+    "n3DiasEnHistorias": "3 días en historias destacadas",
+    "presupuestoEstimado": "Presupuesto estimado",
+    "asuntoConsulta": "Proyecto o consultoría",
+    "asuntoPack": "Pack de colaboración en redes"
+  }
+}

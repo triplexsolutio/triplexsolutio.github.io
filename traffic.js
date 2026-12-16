@@ -1,4 +1,5 @@
 {
+  const perDay = JSON.parse(document.querySelector('meta[name="ui-comunes"]').content).porDia;
   const panel = document.querySelector('#trafico');
   const toggle = document.querySelector('.traffic-toggle');
   const tabs = panel.querySelectorAll('button');
@@ -28,7 +29,7 @@
     const column = tab === tabs[0] ? 0 : 1;
     values = series.map(pair => pair[column]);
     slider.max = values.length-1;
-    slider.setAttribute('aria-label',tab.firstChild.textContent+' por día');
+    slider.setAttribute('aria-label',tab.firstChild.textContent+' '+perDay);
     max = Math.max(1000,Math.ceil(Math.max(...values)/1000)*1000);
     const path = 'M'+values.map((_,i)=>[300*x(i),120*y(i)].join(',')).join(' L');
     line.setAttribute('d',path);

@@ -1,16 +1,23 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Automatización de redes sociales | TriplexSolutio</title>
-<meta name="description" content="Prueba mi panel de respuestas automáticas. Crea una regla por palabra clave y simula los comentarios y mensajes de tus clientes sin conectar tus redes.">
+<title>{{ site.data.automatizacion.seo.titulo | escape }}</title>
+<meta name="description" content="{{ site.data.automatizacion.seo.descripcion | escape }}">
 <meta name="robots" content="noindex,follow">
 <link rel="icon" type="image/webp" href="art/logo.webp">
 <link rel="stylesheet" href="site.css?v=25">
 <link rel="stylesheet" href="automatizacion-redes-sociales.css?v=5">
-<script defer src="automatizacion-redes-sociales.js?v=5"></script>
-<link rel="stylesheet" href="interfaz.css?v=3"></head>
+<script defer src="automatizacion-redes-sociales.js?v=101"></script>
+<link rel="stylesheet" href="interfaz.css?v=3">
+<meta name="ui-automatizacion" content="{{ site.data.automatizacion.interfaz | jsonify | escape }}">
+<meta name="ui-comunes" content="{{ site.data.comunes.interfaz | jsonify | escape }}">
+<meta name="demo-skills" content="{{ site.data.comunes.enlaces.skills | escape }}">
+</head>
 <body>
 <svg aria-hidden="true" class="icons"><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="chip" viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="6"/><path d="M17 4v6m7-6v6m7-6v6M17 38v6m7-6v6m7-6v6M4 17h6m-6 7h6m-6 7h6m28-14h6m-6 7h6m-6 7h6M16 30l4-12h2l4 12m-8-4h6m7-8v12"/></symbol>
@@ -29,14 +36,14 @@
 <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 4.5-5"/></symbol>
 <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
 <symbol id="both" viewBox="0 0 24 24"><path d="M16 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10l4-3h2M9 10a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11l-4-3h-6a2 2 0 0 1-2-2Z"/></symbol></svg>
-<header><a class="demoBrand" href="index.html?trabajo=demo#trabajos" aria-label="Volver a la portada de TriplexSolutio"><img width="34" height="34" src="art/triplexsolutio.webp" alt=""><span>Triplex<b>Solutio</b></span></a><div class="headerTools"><button type="button" id="themeToggle" aria-label="Cambiar a modo claro">
+<header><a class="demoBrand" href="index.html?trabajo=demo#trabajos" aria-label="{{ site.data.automatizacion.cabecera.ariaVolverALaPortada | escape }}"><img width="34" height="34" src="art/triplexsolutio.webp" alt=""><span>{{ site.data.comunes.marca.primeraParte | escape }}<b>{{ site.data.comunes.marca.segundaParte | escape }}</b></span></a><div class="headerTools"><button type="button" id="themeToggle" aria-label="{{ site.data.automatizacion.cabecera.ariaCambiarAModoClaro | escape }}">
 <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
 <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
-<span id="themeLabel">Modo claro</span></button><a class="headerLink" href="#oferta">Pedir propuesta <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></header>
+<span id="themeLabel">{{ site.data.automatizacion.interfaz.modoClaro | escape }}</span></button><a class="headerLink" href="#oferta">{{ site.data.automatizacion.cabecera.pedirPropuesta | escape }} <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></header>
 <main>
 <section class="top">
-<div class="introCopy"><p class="kicker"><i></i>Demo interactiva</p><h1>Automatización de<br><span>redes sociales</span></h1>
-<p>Elige un negocio y abre una palabra clave para probar la conversación que recibiría tu cliente.</p></div>
+<div class="introCopy"><p class="kicker"><i></i>{{ site.data.automatizacion.cabecera.demoInteractiva | escape }}</p><h1>{{ site.data.automatizacion.cabecera.automatizacionDe | escape }}<br><span>{{ site.data.automatizacion.cabecera.redesSociales | escape }}</span></h1>
+<p>{{ site.data.automatizacion.cabecera.eligeUnNegocioY | escape }}</p></div>
 <div class="illustration" aria-hidden="true">
 <svg class="ribbon" viewBox="0 0 640 300" preserveAspectRatio="none">
 <defs><linearGradient id="silk" x1="0%" x2="100%" y1="0%" y2="0%"><stop stop-color="#bbeaff" stop-opacity="0"/><stop offset=".27" stop-color="#8bdbff"/><stop offset=".53" stop-color="#63cfff"/><stop offset=".78" stop-color="#339cff"/><stop offset="1" stop-color="#1675dc" stop-opacity="0"/></linearGradient></defs>
@@ -50,134 +57,134 @@
 </section>
 <div class="work" id="work">
 <div class="row workspace">
-<nav class="templates" aria-label="Negocio de ejemplo">
-<button data-example="2" aria-pressed="true"><svg aria-hidden="true"><use href="#chip"/></svg><span>TriplexSolutio</span></button>
-<button data-example="0" aria-pressed="false"><svg aria-hidden="true"><use href="#cake"/></svg><span>Magdalenas del Barrio</span></button>
-<button data-example="1" aria-pressed="false"><svg aria-hidden="true"><use href="#bag"/></svg><span>Bolsos de Marisol</span></button>
+<nav class="templates" aria-label="{{ site.data.automatizacion.cabecera.ariaNegocioDeEjemplo | escape }}">
+<button data-example="2" aria-pressed="true"><svg aria-hidden="true"><use href="#chip"/></svg><span>{{ site.data.comunes.interfaz.triplexsolutio | escape }}</span></button>
+<button data-example="0" aria-pressed="false"><svg aria-hidden="true"><use href="#cake"/></svg><span>{{ site.data.automatizacion.interfaz.magdalenasDelBarrio | escape }}</span></button>
+<button data-example="1" aria-pressed="false"><svg aria-hidden="true"><use href="#bag"/></svg><span>{{ site.data.automatizacion.interfaz.bolsosDeMarisol | escape }}</span></button>
 </nav>
-<div class="controls" role="group" aria-label="Diseño del panel">
-<button data-style="base">Estándar</button><button data-style="preset" id="preset">Plantilla</button><button data-style="custom"><svg aria-hidden="true"><use href="#sliders"/></svg>A medida</button>
+<div class="controls" role="group" aria-label="{{ site.data.automatizacion.cabecera.ariaDisenoDelPanel | escape }}">
+<button data-style="base">{{ site.data.automatizacion.interfaz.estandar2 | escape }}</button><button data-style="preset" id="preset">{{ site.data.automatizacion.interfaz.plantilla | escape }}</button><button data-style="custom"><svg aria-hidden="true"><use href="#sliders"/></svg>{{ site.data.automatizacion.interfaz.aMedida2 | escape }}</button>
 </div></div>
 <section class="library" id="library" aria-labelledby="rulesHeading">
 <div class="row heading">
-<div class="ruleTitle"><div class="profile"><svg aria-hidden="true"><use href="#instagram"/></svg>Instagram<span>·</span><b id="board">TriplexSolutio</b></div>
-<h2 id="rulesHeading" tabindex="-1">Respuestas automáticas <span id="ruleCount"></span></h2></div>
-<div class="toolbar"><label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" aria-label="Buscar por palabra clave" id="filter" placeholder="Buscar palabra clave"></label>
-<button class="action" id="newRule"><svg aria-hidden="true"><use href="#plus"/></svg>Nueva regla</button></div>
+<div class="ruleTitle"><div class="profile"><svg aria-hidden="true"><use href="#instagram"/></svg>{{ site.data.comunes.audiencia.instagram | escape }}<span>·</span><b id="board">{{ site.data.comunes.interfaz.triplexsolutio | escape }}</b></div>
+<h2 id="rulesHeading" tabindex="-1">{{ site.data.automatizacion.reglas.respuestasAutomaticas | escape }} <span id="ruleCount"></span></h2></div>
+<div class="toolbar"><label class="search"><svg aria-hidden="true"><use href="#search"/></svg><input type="search" aria-label="{{ site.data.automatizacion.reglas.ariaBuscarPorPalabraClave | escape }}" id="filter" placeholder="{{ site.data.automatizacion.reglas.ejemploBuscarPalabraClave | escape }}"></label>
+<button class="action" id="newRule"><svg aria-hidden="true"><use href="#plus"/></svg>{{ site.data.automatizacion.interfaz.nuevaRegla | escape }}</button></div>
 </div>
 <small role="status" id="notice"></small>
-<div class="listHead" aria-hidden="true"><div><span>Palabras clave</span><span>Canal</span><span>Recorrido</span><span>Botones</span></div><span>Estado</span><span>Acciones</span></div>
+<div class="listHead" aria-hidden="true"><div><span>{{ site.data.automatizacion.reglas.palabrasClave | escape }}</span><span>{{ site.data.automatizacion.reglas.canal | escape }}</span><span>{{ site.data.automatizacion.reglas.recorrido | escape }}</span><span>{{ site.data.automatizacion.reglas.botones | escape }}</span></div><span>{{ site.data.automatizacion.reglas.estado | escape }}</span><span>{{ site.data.automatizacion.reglas.acciones | escape }}</span></div>
 <div id="items"></div>
-<div class="localNote"><svg aria-hidden="true"><use href="#shield"/></svg><small id="storageNote">Simulación local. Sin envíos reales.</small></div>
+<div class="localNote"><svg aria-hidden="true"><use href="#shield"/></svg><small id="storageNote">{{ site.data.automatizacion.reglas.simulacionLocalSinEnvios | escape }}</small></div>
 </section>
 <div id="ruleEditor" hidden>
-<div class="row editbar"><div><small id="editingLabel"></small><b id="draftTitle"></b></div><div class="controls"><button id="cancel">Cancelar</button><button class="saveRule">Guardar regla</button></div></div>
+<div class="row editbar"><div><small id="editingLabel"></small><b id="draftTitle"></b></div><div class="controls"><button id="cancel">{{ site.data.automatizacion.reglas.cancelar | escape }}</button><button class="saveRule">{{ site.data.automatizacion.reglas.guardarRegla | escape }}</button></div></div>
 <details id="special" class="banner" hidden>
-<summary><svg aria-hidden="true"><use href="#layout"/></svg>Personalizar la distribución y los campos <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
-<p>Elige qué aparece primero y qué campos necesita tu equipo.</p>
-<div class="tools"><label>Primer bloque<select id="first"><option value="messages">Mensajes</option><option value="links">Botones y enlaces</option><option value="detail">Datos del negocio</option></select></label>
-<label>Vista del cliente<select id="side"><option value="right">Derecha · debajo en móvil</option><option value="left">Izquierda · arriba en móvil</option></select></label>
-<div class="checks"><label><input id="showPublic" type="checkbox" checked>Respuesta pública</label><label><input id="showDetail" type="checkbox" checked>Campo adicional</label><label><input type="checkbox" id="bilingual">Elegir idioma</label></div></div>
+<summary><svg aria-hidden="true"><use href="#layout"/></svg>{{ site.data.automatizacion.reglas.personalizarLaDistribucionY | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+<p>{{ site.data.automatizacion.reglas.eligeQueAparecePrimero | escape }}</p>
+<div class="tools"><label>{{ site.data.automatizacion.reglas.primerBloque | escape }}<select id="first"><option value="messages">{{ site.data.automatizacion.reglas.mensajes | escape }}</option><option value="links">{{ site.data.automatizacion.reglas.botonesYEnlaces | escape }}</option><option value="detail">{{ site.data.automatizacion.reglas.datosDelNegocio | escape }}</option></select></label>
+<label>{{ site.data.automatizacion.reglas.vistaDelCliente | escape }}<select id="side"><option value="right">{{ site.data.automatizacion.reglas.derechaDebajoEnMovil | escape }}</option><option value="left">{{ site.data.automatizacion.reglas.izquierdaArribaEnMovil | escape }}</option></select></label>
+<div class="checks"><label><input id="showPublic" type="checkbox" checked>{{ site.data.comunes.etiquetas.respuestaPublica | escape }}</label><label><input id="showDetail" type="checkbox" checked>{{ site.data.automatizacion.reglas.campoAdicional | escape }}</label><label><input type="checkbox" id="bilingual">{{ site.data.automatizacion.reglas.elegirIdioma | escape }}</label></div></div>
 </details>
 <div class="lab" id="replyLab">
-<section class="editor" aria-label="Configuración de la regla" id="editor">
-<div class="row paneHead"><h2 class="paneTitle"><svg aria-hidden="true"><use href="#sliders"/></svg><span id="editorTitle">Configura la regla</span></h2><button class="mini" id="reset">Restaurar</button></div>
+<section class="editor" aria-label="{{ site.data.automatizacion.editor.ariaConfiguracionDeLaRegla | escape }}" id="editor">
+<div class="row paneHead"><h2 class="paneTitle"><svg aria-hidden="true"><use href="#sliders"/></svg><span id="editorTitle">{{ site.data.automatizacion.interfaz.configuraLaRegla | escape }}</span></h2><button class="mini" id="reset">{{ site.data.automatizacion.editor.restaurar | escape }}</button></div>
 <section class="fold" id="trigger">
-<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="triggerBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="triggerTitle">Activación</span><small id="triggerSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="triggerBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="triggerTitle">{{ site.data.automatizacion.editor.activacion | escape }}</span><small id="triggerSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
 <div id="triggerBody" class="foldBody" hidden><div class="ruleSettings">
-<label>Se activa con<select id="channel"><option value="comment">Comentario</option><option value="dm">Mensaje directo</option><option value="both">Comentario o DM</option></select></label>
-<label>Estado<select id="enabled"><option value="yes">Activa</option><option value="no">Pausada</option></select></label>
+<label>{{ site.data.automatizacion.editor.seActivaCon | escape }}<select id="channel"><option value="comment">{{ site.data.automatizacion.interfaz.comentario | escape }}</option><option value="dm">{{ site.data.automatizacion.interfaz.mensajeDirecto | escape }}</option><option value="both">{{ site.data.automatizacion.editor.comentarioODm | escape }}</option></select></label>
+<label>{{ site.data.automatizacion.reglas.estado | escape }}<select id="enabled"><option value="yes">{{ site.data.automatizacion.interfaz.activa | escape }}</option><option value="no">{{ site.data.automatizacion.interfaz.pausada | escape }}</option></select></label>
 
 </div>
 <div class="keywordField">
-<label for="key">Palabras clave</label>
-<input id="key" placeholder="Ej. INFO, PRECIO, TARIFAS" aria-describedby="keywordHelp" autocomplete="off" spellcheck="false">
-<small id="keywordHelp">Separa con comas y pulsa una palabra para probarla.</small>
-<div class="keywordChoices" id="keywordChoices" role="group" aria-label="Palabra que activa la simulación" hidden></div>
+<label for="key">{{ site.data.automatizacion.reglas.palabrasClave | escape }}</label>
+<input id="key" placeholder="{{ site.data.automatizacion.editor.ejemploEjInfoPrecioTarifas | escape }}" aria-describedby="keywordHelp" autocomplete="off" spellcheck="false">
+<small id="keywordHelp">{{ site.data.automatizacion.editor.separaConComasY | escape }}</small>
+<div class="keywordChoices" id="keywordChoices" role="group" aria-label="{{ site.data.automatizacion.editor.ariaPalabraQueActivaLa | escape }}" hidden></div>
 </div>
 </div>
 </section>
 <div id="blocks">
 <section class="fold" id="publicBox">
-<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="publicBoxBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="publicBoxTitle">Respuesta pública</span><small id="publicBoxSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
-<div id="publicBoxBody" class="foldBody" hidden><div class="row"><label for="pub">Una respuesta por línea</label><small id="variantCount"></small></div>
-<textarea id="pub" rows="5" aria-describedby="publicHelp" placeholder="Escribe una respuesta por línea"></textarea>
-<small id="publicHelp">Con una línea se responde siempre lo mismo. Con varias se elige una al azar por comentario. Las líneas vacías se ignoran.</small>
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="publicBoxBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="publicBoxTitle">{{ site.data.comunes.etiquetas.respuestaPublica | escape }}</span><small id="publicBoxSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<div id="publicBoxBody" class="foldBody" hidden><div class="row"><label for="pub">{{ site.data.automatizacion.editor.unaRespuestaPorLinea | escape }}</label><small id="variantCount"></small></div>
+<textarea id="pub" rows="5" aria-describedby="publicHelp" placeholder="{{ site.data.automatizacion.editor.ejemploEscribeUnaRespuestaPor | escape }}"></textarea>
+<small id="publicHelp">{{ site.data.automatizacion.editor.conUnaLineaSe | escape }}</small>
 </div>
 </section>
 <section class="fold" id="privateBox">
-<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="privateBoxBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="privateBoxTitle">Mensaje privado</span><small id="privateBoxSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
-<div id="privateBoxBody" class="foldBody" hidden><label>Recorrido del mensaje<select id="mode"><option value="pick">Confirmar en el chat</option><option value="url">Abrir el enlace</option><option value="lang">Preguntar el idioma</option></select></label>
-<label id="promptBox" hidden>Pregunta para elegir idioma<textarea id="prompt" rows="3" maxlength="300"></textarea></label>
-<label><span id="msgLabel">Mensaje privado</span><textarea id="msg" rows="3" maxlength="400"></textarea></label>
-<label id="engBox" hidden>Mensaje privado en inglés<textarea id="eng" rows="3" maxlength="400"></textarea></label>
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="privateBoxBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="privateBoxTitle">{{ site.data.comunes.interfaz.mensajePrivado | escape }}</span><small id="privateBoxSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<div id="privateBoxBody" class="foldBody" hidden><label>{{ site.data.automatizacion.editor.recorridoDelMensaje | escape }}<select id="mode"><option value="pick">{{ site.data.automatizacion.editor.confirmarEnElChat | escape }}</option><option value="url">{{ site.data.automatizacion.editor.abrirElEnlace | escape }}</option><option value="lang">{{ site.data.automatizacion.editor.preguntarElIdioma | escape }}</option></select></label>
+<label id="promptBox" hidden>{{ site.data.automatizacion.editor.preguntaParaElegirIdioma | escape }}<textarea id="prompt" rows="3" maxlength="300"></textarea></label>
+<label><span id="msgLabel">{{ site.data.comunes.interfaz.mensajePrivado | escape }}</span><textarea id="msg" rows="3" maxlength="400"></textarea></label>
+<label id="engBox" hidden>{{ site.data.automatizacion.editor.mensajePrivadoEnIngles | escape }}<textarea id="eng" rows="3" maxlength="400"></textarea></label>
 </div>
 </section>
 <section class="fold" id="detail">
-<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="detailBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="detailTitle">Datos del negocio</span><small id="detailSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
-<div id="detailBody" class="foldBody" hidden><label id="fieldNameBox">Nombre del campo<input id="fieldName" maxlength="40"></label>
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="detailBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="detailTitle">{{ site.data.automatizacion.reglas.datosDelNegocio | escape }}</span><small id="detailSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<div id="detailBody" class="foldBody" hidden><label id="fieldNameBox">{{ site.data.automatizacion.editor.nombreDelCampo | escape }}<input id="fieldName" maxlength="40"></label>
 <div class="two"><label><span id="fieldLabel"></span><input id="extra" maxlength="60"></label><label><span id="choiceLabel"></span><select id="choice"></select></label></div>
-<label id="extraEnBox" hidden>Detalle en inglés<input id="extraEn" maxlength="130"></label><small>El detalle aparece al final del mensaje privado.</small>
+<label id="extraEnBox" hidden>{{ site.data.automatizacion.editor.detalleEnIngles | escape }}<input id="extraEn" maxlength="130"></label><small>{{ site.data.automatizacion.editor.elDetalleApareceAl | escape }}</small>
 </div>
 </section>
 <section class="fold" id="links">
-<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="linksBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="linksTitle">Botones y enlaces</span><small id="linksSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
-<div id="linksBody" class="foldBody" hidden><div class="row"><strong id="count"></strong><button class="mini" id="add">＋ Añadir botón</button></div><div id="fields"></div></div>
+<h3><button type="button" class="stepToggle" aria-expanded="false" aria-controls="linksBody"><span class="stepNo"></span><span class="stepInfo"><span class="stepTitle" id="linksTitle">{{ site.data.automatizacion.reglas.botonesYEnlaces | escape }}</span><small id="linksSummary"></small></span><svg aria-hidden="true"><use href="#chevron"/></svg></button></h3>
+<div id="linksBody" class="foldBody" hidden><div class="row"><strong id="count"></strong><button class="mini" id="add">{{ site.data.automatizacion.editor.anadirBoton | escape }}</button></div><div id="fields"></div></div>
 </section>
 </div>
-<a id="try" href="#chat" class="action">Ver conversación <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a id="try" href="#chat" class="action">{{ site.data.automatizacion.editor.verConversacion | escape }} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </section>
-<section class="screen" id="chat" aria-label="Conversación de ejemplo">
-<div class="row paneHead"><h2 class="paneTitle"><svg aria-hidden="true"><use href="#comment"/></svg>Vista del cliente</h2><span class="pill" id="simState">Simulación</span></div>
+<section class="screen" id="chat" aria-label="{{ site.data.automatizacion.chat.ariaConversacionDeEjemplo | escape }}">
+<div class="row paneHead"><h2 class="paneTitle"><svg aria-hidden="true"><use href="#comment"/></svg>{{ site.data.automatizacion.reglas.vistaDelCliente | escape }}</h2><span class="pill" id="simState">{{ site.data.comunes.interfaz.simulacion | escape }}</span></div>
 <div class="previewBrand">
 <div class="art" aria-hidden="true"><svg><use id="art1"/></svg><svg><use id="art2"/></svg><svg><use id="art3"/></svg></div>
 <div><strong id="name"></strong><small id="post"></small></div></div>
 <div id="feed">
 <div id="commentZone" class="previewZone">
-<div class="zoneLabel"><span data-for="trigger"></span>Comentario</div>
-<div class="comment"><strong>Laura</strong><mark id="word"></mark></div>
+<div class="zoneLabel"><span data-for="trigger"></span>{{ site.data.automatizacion.interfaz.comentario | escape }}</div>
+<div class="comment"><strong>{{ site.data.automatizacion.chat.laura | escape }}</strong><mark id="word"></mark></div>
 </div>
 <div id="replyZone" class="previewZone">
-<div class="zoneLabel"><span data-for="publicBox"></span>Respuesta pública</div>
+<div class="zoneLabel"><span data-for="publicBox"></span>{{ site.data.comunes.etiquetas.respuestaPublica | escape }}</div>
 <div class="reply" id="replyLine"><strong id="sender"></strong> <span id="reply" aria-live="polite"></span></div>
-<div class="row" id="commentTest"><small id="sampleNumber" role="status"></small><button type="button" class="mini" id="anotherComment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M5 8a8 8 0 0 1 15 3M4 13a8 8 0 0 0 15 3"/></svg>Otro comentario</button></div>
+<div class="row" id="commentTest"><small id="sampleNumber" role="status"></small><button type="button" class="mini" id="anotherComment"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M5 8a8 8 0 0 1 15 3M4 13a8 8 0 0 0 15 3"/></svg>{{ site.data.automatizacion.chat.otroComentario | escape }}</button></div>
 </div>
 </div>
-<div id="incoming" class="previewZone" hidden><div class="zoneLabel"><span data-for="trigger"></span>Mensaje recibido</div><div class="chosen" id="dmWord"></div></div>
+<div id="incoming" class="previewZone" hidden><div class="zoneLabel"><span data-for="trigger"></span>{{ site.data.automatizacion.chat.mensajeRecibido | escape }}</div><div class="chosen" id="dmWord"></div></div>
 <div id="privateZone" class="previewZone">
-<div class="zoneLabel"><span data-for="privateBox"></span><span id="chatLabel">Mensaje privado</span></div>
+<div class="zoneLabel"><span data-for="privateBox"></span><span id="chatLabel">{{ site.data.comunes.interfaz.mensajePrivado | escape }}</span></div>
 <div id="intro"></div>
 <div id="next" aria-live="polite" hidden></div>
 </div>
 <div id="destination" aria-live="polite" hidden><small id="destTitle"></small><b id="destName"></b><span id="destUrl"></span></div>
-<details id="testStats"><summary>Actividad de la simulación <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
-<div id="tracking" aria-live="polite" class="result"><div><small>Elección en el chat</small><b id="decision">—</b></div><div><small>Clic en el enlace</small><b id="click">—</b></div></div>
-<small>La demo no abre enlaces ni envía mensajes reales.</small></details>
-<a href="#editor" class="mini returnEdit">Volver a la regla ↑</a>
+<details id="testStats"><summary>{{ site.data.automatizacion.chat.actividadDeLaSimulacion | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+<div id="tracking" aria-live="polite" class="result"><div><small>{{ site.data.automatizacion.chat.eleccionEnElChat | escape }}</small><b id="decision">—</b></div><div><small>{{ site.data.automatizacion.chat.clicEnElEnlace | escape }}</small><b id="click">—</b></div></div>
+<small>{{ site.data.automatizacion.chat.laDemoNoAbre | escape }}</small></details>
+<a href="#editor" class="mini returnEdit">{{ site.data.automatizacion.chat.volverALaRegla | escape }}</a>
 </section>
 </div>
-<div class="row editfoot"><button id="backList" class="mini">Cancelar</button><button class="action saveRule">Guardar regla</button></div>
+<div class="row editfoot"><button id="backList" class="mini">{{ site.data.automatizacion.reglas.cancelar | escape }}</button><button class="action saveRule">{{ site.data.automatizacion.reglas.guardarRegla | escape }}</button></div>
 </div>
 </div>
-<dialog id="deleteDialog" aria-labelledby="deleteHeading"><h2 id="deleteHeading">¿Eliminar esta regla?</h2><p id="removeName"></p><div class="row"><button id="cancelDelete" class="control" autofocus>Cancelar</button><button class="action" id="removeRule">Eliminar</button></div></dialog>
-<div class="plans" aria-label="Modalidades de servicio">
-<button data-style="base" aria-pressed="true"><small>Menor inversión</small><strong>Panel estándar</strong><span>Partimos de la interfaz de la demo. Tú editas las palabras clave, los mensajes, los idiomas y los botones.</span><small>Ver panel estándar ↑</small></button>
-<button data-style="custom" aria-pressed="false"><small>Presupuesto personalizado</small><strong>Panel a medida</strong><span>Diseño cada pantalla con tu marca. Tú decides qué campos necesita tu equipo, dónde aparecen y qué recorrido sigue el cliente.</span><small>Probar la personalización ↑</small></button>
+<dialog id="deleteDialog" aria-labelledby="deleteHeading"><h2 id="deleteHeading">{{ site.data.automatizacion.chat.eliminarEstaRegla | escape }}</h2><p id="removeName"></p><div class="row"><button id="cancelDelete" class="control" autofocus>{{ site.data.automatizacion.reglas.cancelar | escape }}</button><button class="action" id="removeRule">{{ site.data.automatizacion.interfaz.eliminar | escape }}</button></div></dialog>
+<div class="plans" aria-label="{{ site.data.automatizacion.chat.ariaModalidadesDeServicio | escape }}">
+<button data-style="base" aria-pressed="true"><small>{{ site.data.automatizacion.chat.menorInversion | escape }}</small><strong>{{ site.data.automatizacion.chat.panelEstandar | escape }}</strong><span>{{ site.data.automatizacion.chat.partimosDeLaInterfaz | escape }}</span><small>{{ site.data.automatizacion.chat.verPanelEstandar | escape }}</small></button>
+<button data-style="custom" aria-pressed="false"><small>{{ site.data.automatizacion.chat.presupuestoPersonalizado | escape }}</small><strong>{{ site.data.automatizacion.chat.panelAMedida | escape }}</strong><span>{{ site.data.automatizacion.chat.disenoCadaPantallaCon | escape }}</span><small>{{ site.data.automatizacion.chat.probarLaPersonalizacion | escape }}</small></button>
 </div>
-<p class="future">¿También quieres programar publicaciones? Estudiamos esa posibilidad para tu negocio según las redes y los formatos que utilices.</p>
+<p class="future">{{ site.data.automatizacion.chat.tambienQuieresProgramarPublicaciones | escape }}</p>
 <section class="offer" id="oferta">
-<div><h2>¿Qué tarea repites cada día en tus redes?</h2><p>Cuéntame qué te gustaría automatizar y en qué redes. Te propongo una primera versión con alcance, plazo y precio. Si necesitas pantallas propias, te las presupuesto por separado.</p></div>
-<div><button id="ask" class="action">Pedir una propuesta <svg aria-hidden="true"><use href="#arrow"/></svg></button><small>Incluye tu ejemplo en el correo</small></div>
+<div><h2>{{ site.data.automatizacion.propuesta.queTareaRepitesCada | escape }}</h2><p>{{ site.data.automatizacion.propuesta.cuentameQueTeGustaria | escape }}</p></div>
+<div><button id="ask" class="action">{{ site.data.automatizacion.propuesta.pedirUnaPropuesta | escape }} <svg aria-hidden="true"><use href="#arrow"/></svg></button><small>{{ site.data.automatizacion.propuesta.incluyeTuEjemploEn | escape }}</small></div>
 </section>
 </main>
 <footer id="pie" class="wrap">
-  <a href="index.html" class="brand"><img src="art/triplexsolutio.webp" width="32" height="32" alt="">TriplexSolutio</a>
-  <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="politica-cookies.html">Cookies</a>
-  <p>Soy desarrollador de software sénior en una importante consultora tecnológica de España. Todo esto lo hago como hobby porque me gusta enseñar lo que sé y echar una mano a quien lo necesite, a buen precio :)</p>
+  <a href="index.html" class="brand"><img src="art/triplexsolutio.webp" width="32" height="32" alt="">{{ site.data.comunes.interfaz.triplexsolutio | escape }}</a>
+  <a href="aviso-legal.html">{{ site.data.comunes.pie.aviso | escape }}</a><a href="privacidad.html">{{ site.data.comunes.pie.privacidad | escape }}</a><a href="politica-cookies.html">{{ site.data.comunes.pie.cookies | escape }}</a>
+  <p>{{ site.data.comunes.pie.soyDesarrolladorDeSoftware | escape }} {{ site.data.comunes.pie.descripcion | escape }}</p>
 </footer>
-<dialog id="contact" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading">Cuéntame tu caso</h2><button id="close" class="control" aria-label="Cerrar">×</button></div>
-<p>He preparado un borrador con tu ejemplo. Revísalo y añade tu cuenta antes de enviarlo.</p>
-<label>Tu consulta<textarea id="body" rows="10"></textarea></label>
-<a id="mail" class="action">Abrir mi aplicación de correo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-<small>Solo se enviará si lo confirmas en tu correo. También puedes copiar el texto y escribir a triplexsolutio@gmail.com.</small></dialog>
+<dialog id="contact" aria-labelledby="modalHeading"><div class="row"><h2 id="modalHeading">{{ site.data.automatizacion.contacto.titulo | escape }}</h2><button id="close" class="control" aria-label="{{ site.data.comunes.etiquetas.cerrar | escape }}">×</button></div>
+<p>{{ site.data.automatizacion.contacto.hePreparadoUnBorrador | escape }}</p>
+<label>{{ site.data.automatizacion.contacto.tuConsulta | escape }}<textarea id="body" rows="10"></textarea></label>
+<a id="mail" class="action">{{ site.data.automatizacion.contacto.abrirMiAplicacionDe | escape }} <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<small>{{ site.data.automatizacion.contacto.soloSeEnviaraSi | escape }} {{ site.data.comunes.interfaz.correo | escape }}.</small></dialog>
 </body></html>

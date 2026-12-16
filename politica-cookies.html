@@ -1,4 +1,7 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cookies · TriplexSolutio</title><link rel="stylesheet" href="site.css"></head>
-<body class="legal"><main><a href="index.html">← TriplexSolutio</a><h1>Cookies</h1><p>Esta página no instala cookies propias ni utiliza almacenamiento local. Las imágenes se sirven desde el propio sitio. Las redes sociales y AnimeVeritas aplican sus propias políticas cuando sigues sus enlaces.</p></main></body></html>
+<title>{{ site.data.legales.cookies.titulo | escape }}</title><link rel="stylesheet" href="site.css"></head>
+<body class="legal"><main><a href="index.html">{{ site.data.comunes.marca.volver | escape }}</a><h1>{{ site.data.comunes.pie.cookies | escape }}</h1><p>{{ site.data.legales.cookies.estaPaginaNoInstala | escape }}</p></main></body></html>

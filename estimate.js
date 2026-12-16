@@ -1,25 +1,33 @@
+const uiTarifas = {
+  colaboraciones: JSON.parse(document.querySelector('meta[name="ui-colaboraciones"]').content),
+  comunes: JSON.parse(document.querySelector('meta[name="ui-comunes"]').content)
+};
 const formats = [
-  ['Reels o carruseles', 300, 1],
-  ['Historias de 24 horas', 60, 1],
-  ['Días en destacadas', 20, 3],
-  ['Días de enlace en perfil', 30, 0],
+  [uiTarifas.colaboraciones.reelsOCarruseles, 300, 1],
+  [uiTarifas.colaboraciones.historiasDe24Horas, 60, 1],
+  [uiTarifas.colaboraciones.diasEnDestacadas, 20, 3],
+  [uiTarifas.colaboraciones.diasDeEnlaceEn, 30, 0],
 ];
 const tabs = document.querySelector('.tabs');
 const custom = document.querySelector('#custom');
 const mail = document.querySelector('#mail');
 const output = document.querySelector('output');
-const address = 'triplexsolutio@gmail.com';
-const emailBase = 'mailto:' + address + '?subject=' + encodeURIComponent('Colaboración en redes · TriplexSolutio');
+const address = uiTarifas.comunes.correo;
+const emailBase = 'mailto:' + address + '?subject=' + encodeURIComponent(uiTarifas.colaboraciones.asunto);
 const inputs = formats.map(([name, rate, count], i) => {
   const item = document.createElement('div');
   item.className = 'item';
-  const unit = i < 2 ? 'unidad' : 'día';
-  item.innerHTML = '<label for="quantity-' + i + '">' + name + '<small>' + rate + ' € / ' + unit + '</small></label>' +
-    '<div class="step"><button type="button" aria-label="Restar · ' + name + '">−</button>' +
+  const unit = i < 2 ? uiTarifas.colaboraciones.unidad : uiTarifas.colaboraciones.dia;
+  item.innerHTML = '<label for="quantity-' + i + '"><small></small></label>' +
+    '<div class="step"><button type="button">−</button>' +
     '<input type="number" min="0" step="1" inputmode="numeric" id="quantity-' + i + '" value="' + count + '" required>' +
-    '<button type="button" aria-label="Añadir · ' + name + '">+</button></div>';
+    '<button type="button">+</button></div>';
   const input = item.querySelector('input');
   const [less, more] = item.querySelectorAll('button');
+  item.querySelector('label').prepend(name);
+  item.querySelector('small').textContent = rate + ' € / ' + unit;
+  less.setAttribute('aria-label',uiTarifas.colaboraciones.restar + " "+name);
+  more.setAttribute('aria-label',uiTarifas.colaboraciones.anadir + " "+name);
   less.onclick = () => { input.stepDown(); update(); };
   more.onclick = () => { input.stepUp(); update(); };
   custom.append(item);
@@ -33,15 +41,15 @@ function update() {
   inputs.forEach(input => { input.previousElementSibling.disabled = !input.valueAsNumber || input.valueAsNumber < 0; });
   const price = pack ? Math.round(sum * .8) : sum;
   output.classList.toggle('error', !valid);
-  output.value = valid ? price + ' €' : sum === 0 ? 'Añade al menos un formato' : 'Revisa las cantidades';
+  output.value = valid ? price + ' €' : sum === 0 ? uiTarifas.colaboraciones.anadeAlMenosUn : uiTarifas.colaboraciones.revisaLasCantidades;
   document.querySelector('s').hidden = !pack;
   document.querySelector('#discount').hidden = !pack;
   mail.hidden = !valid;
   if (!valid) return;
   const lines = formats.map(([name], i) => counts[i] ? name + ' · ' + counts[i] : '').filter(Boolean).join('\n');
-  const choice = pack ? 'el pack de redes sociales con un 20 % de descuento' : 'una campaña a medida en tus redes';
-  mail.href = emailBase + '&body=' + encodeURIComponent('Hola, Carlos. Me interesa ' + choice + '.\n\n' +
-    lines + '\nPresupuesto estimado · ' + price + ' €\n\nMarca o perfil\nObjetivo\nFechas');
+  const choice = pack ? uiTarifas.colaboraciones.elPackDeRedes : uiTarifas.colaboraciones.unaCampanaAMedida;
+  mail.href = emailBase + '&body=' + encodeURIComponent(uiTarifas.colaboraciones.holaCarlosMeInteresa + " " + choice + '.\n\n' +
+    lines + "\n" + uiTarifas.colaboraciones.presupuestoEstimado + " " + price + " " + uiTarifas.colaboraciones.marcaOPerfilObjetivo);
 }
 for (const [i, tab] of Array.from(tabs.children).entries()) {
   tab.onclick = () => {
@@ -55,16 +63,6 @@ custom.oninput = update;
 update();
 tabs.hidden = false;
 
-const disclosure = document.querySelector('.breakdown');
-const sources = document.querySelector('#fuentes');
-sources.hidden = true;
-disclosure.hidden = false;
-disclosure.onclick = () => {
-  sources.hidden = !sources.hidden;
-  disclosure.setAttribute('aria-expanded', String(!sources.hidden));
-  disclosure.firstChild.textContent = sources.hidden ? 'Detalle de Instagram ' : 'Ocultar detalle ';
-};
-
 const copyButton = document.querySelector('#copy');
 const feedback = document.querySelector('#feedback');
 let reset;
@@ -73,9 +71,9 @@ if (navigator.clipboard?.writeText) {
   copyButton.onclick = async () => {
     try {
       await navigator.clipboard.writeText(address);
-      feedback.textContent = 'Copiado';
+      feedback.textContent = uiTarifas.colaboraciones.copiado;
     } catch {
-      feedback.textContent = 'Selecciona el correo para copiarlo';
+      feedback.textContent = uiTarifas.colaboraciones.seleccionaElCorreoPara;
     }
     clearTimeout(reset);
     reset = setTimeout(() => { feedback.textContent = ''; }, 3000);

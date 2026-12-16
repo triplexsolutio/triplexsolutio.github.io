@@ -1,4 +1,8 @@
 'use strict';
+const uiHome = {
+  comunes: JSON.parse(document.querySelector('meta[name="ui-comunes"]').content),
+  home: JSON.parse(document.querySelector('meta[name="ui-home"]').content)
+};
 const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const menu=one('#menu'), trigger=one('.burger');
 const smallScreen=matchMedia('(max-width:870px)');
@@ -6,7 +10,7 @@ function nav(open){
  if(menu.classList.contains('open')===open)return;
  menu.classList.toggle('open',open);
  trigger.setAttribute('aria-expanded',String(open));
- trigger.setAttribute('aria-label',open?'Cerrar menú':'Menú');
+ trigger.setAttribute('aria-label',open?uiHome.home.cerrarMenu:uiHome.home.menu);
  for(const section of all('main,footer'))section.inert=open;
 }
 trigger.onclick=e=>{
@@ -30,16 +34,16 @@ const mark=new IntersectionObserver(entries=>{
 },{rootMargin:'-18% 0px -65% 0px'});
 all('.hero,main>section[id]').forEach(s=>mark.observe(s));
 const videos=all('.comparison video'), play=one('.playboth');
-function pause(){videos.forEach(v=>v.pause());play.querySelector('span').textContent=videos[0].currentTime?'Continuar comparación':'Reproducir comparación'}
-function rewind(){videos.forEach(v=>{if(v.readyState)v.currentTime=0});pause();play.querySelector('span').textContent='Reproducir comparación'}
+function pause(){videos.forEach(v=>v.pause());play.querySelector('span').textContent=videos[0].currentTime?uiHome.home.continuarComparacion:uiHome.home.reproducirComparacion}
+function rewind(){videos.forEach(v=>{if(v.readyState)v.currentTime=0});pause();play.querySelector('span').textContent=uiHome.home.reproducirComparacion}
 play.onclick=async()=>{
  if(!videos[0].paused)return pause();
  one('.status').textContent='';
  try {
   videos[1].currentTime=videos[0].currentTime;
   await Promise.all(videos.map(v=>v.play()));
-  play.querySelector('span').textContent='Pausar comparación';
- } catch {pause();one('.status').textContent='No se pudo reproducir el vídeo. Puedes abrir el proceso completo.'}
+  play.querySelector('span').textContent=uiHome.home.pausarComparacion;
+ } catch {pause();one('.status').textContent=uiHome.home.errorVideo}
 };
 videos[0].ontimeupdate=()=>{if(!videos[0].paused&&Math.abs(videos[0].currentTime-videos[1].currentTime)>.18)videos[1].currentTime=videos[0].currentTime};
 videos[0].onended=rewind;
@@ -52,8 +56,9 @@ clips.forEach(clip=>{
  playerObserver.observe(clip);
  const start=document.createElement('button');
  start.className='startfilm';
- start.setAttribute('aria-label','Reproducir '+clip.getAttribute('aria-label'));
- start.innerHTML='<span><svg aria-hidden="true"><use href="#reproducir"/></svg>Reproducir</span>';
+ start.setAttribute('aria-label',uiHome.home.reproducir + " "+clip.getAttribute('aria-label'));
+ start.innerHTML='<span><svg aria-hidden="true"><use href="#reproducir"/></svg></span>';
+ start.querySelector('span').append(uiHome.home.reproducir);
  clip.controls=false;
  clip.after(start);
  start.onclick=async()=>{
@@ -62,7 +67,7 @@ clips.forEach(clip=>{
   try{await clip.play();clip.focus({preventScroll:true})}
   catch(e){if(e.name!=='AbortError'){
    start.hidden=false;clip.controls=false;
-   start.querySelector('span').textContent='Reintentar reproducción';
+   start.querySelector('span').textContent=uiHome.home.reintentarReproduccion;
   }}
  };
 });
@@ -77,7 +82,7 @@ function showFilm(key){
  all('[data-synopsis]').forEach(el=>el.hidden=el.dataset.synopsis!==key);
  const lesson=key==='jardinero';
  one('#film-service').dataset.service=lesson?'4':'3';
- one('#film-service').textContent=lesson?'Aprender a usar la IA':'Vídeos promocionales';
+ one('#film-service').textContent=fields.tipo.querySelector(lesson?'[value="4"]':'[value="3"]').textContent;
  one('#explicacion').hidden=!lesson;
 }
 all('[data-film]').forEach(el=>el.onclick=()=>{
@@ -109,9 +114,9 @@ brief.oninput=()=>{one('.fallback').hidden=true;fields.objetivo.setCustomValidit
 brief.onsubmit=e=>{
  e.preventDefault();
  const subject=fields.tipo.selectedOptions[0].textContent;
- if(!fields.objetivo.value.trim()){fields.objetivo.setCustomValidity('Escribe una frase sobre tu objetivo.');fields.objetivo.reportValidity();return}
- const body=['Hola, Carlos.',subject,fields.marca.value.trim(),fields.objetivo.value.trim()].filter(Boolean).join('\n\n');
+ if(!fields.objetivo.value.trim()){fields.objetivo.setCustomValidity(uiHome.home.objetivoVacio);fields.objetivo.reportValidity();return}
+ const body=[uiHome.home.saludo,subject,fields.marca.value.trim(),fields.objetivo.value.trim()].filter(Boolean).join('\n\n');
  fields.borrador.value=body;
  one('.fallback').hidden=false;
- location.href='mailto:triplexsolutio@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ location.href='mailto:'+uiHome.comunes.correo+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 };

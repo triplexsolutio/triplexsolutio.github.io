@@ -1,0 +1,66 @@
+{
+  "web": {
+    "nombre": "Diseño y desarrollo web",
+    "etiqueta": "Proyecto",
+    "titulo": "Crea tu web o renueva la que ya tienes",
+    "descripcion": "Te ayudo a definir qué páginas y funciones necesitas. Diseño la interfaz, programo la web y me encargo de ponerla en marcha.",
+    "punto1": "Prototipo para probar la navegación",
+    "punto2": "Desarrollo para móvil y escritorio",
+    "punto3": "Configuración del SEO y la analítica web",
+    "accion": "Hablemos de mi web"
+  },
+  "seo": {
+    "nombre": "Posicionamiento SEO",
+    "etiqueta": "Seguimiento mensual",
+    "titulo": "Mejora tu visibilidad en Google y en redes sociales",
+    "descripcion": "Analizo cómo busca la gente tus productos o servicios. Con esos datos optimizo las páginas de tu web para Google y adapto tus perfiles y publicaciones a las búsquedas en cada red.",
+    "punto1": "Auditoría técnica y estudio de palabras clave",
+    "punto2": "Mejoras en páginas, perfiles y publicaciones",
+    "punto3": "Informe mensual de posiciones, clics y alcance",
+    "accion": "Quiero mejorar mi visibilidad"
+  },
+  "redes": {
+    "nombre": "Gestión de redes sociales",
+    "etiqueta": "Gestión mensual",
+    "titulo": "Me encargo de tus redes sociales",
+    "descripcion": "Planifico el contenido contigo, preparo las publicaciones y te las envío para que las revises. Cuando las apruebas, las publico en tus cuentas.",
+    "punto1": "Calendario de contenidos por canal",
+    "punto2": "Guiones, imágenes, carruseles y reels",
+    "punto3": "Análisis mensual de alcance e interacciones",
+    "accion": "Quiero delegar mis redes"
+  },
+  "video": {
+    "nombre": "Vídeos promocionales",
+    "etiqueta": "Campaña",
+    "titulo": "Muestra cómo funciona tu producto",
+    "descripcion": "A partir de tus imágenes, grabaciones o una demostración, preparo un guion y produzco un vídeo que enseña cómo se usa tu producto y qué problema resuelve.",
+    "punto1": "Guion y propuesta visual para tu aprobación",
+    "punto2": "Producción, montaje y subtítulos",
+    "punto3": "Versiones para tu web y tus redes",
+    "accion": "Quiero un vídeo promocional"
+  },
+  "ia": {
+    "nombre": "Te enseño a exprimir la IA",
+    "etiqueta": "Formación práctica",
+    "titulo": "Aprende a crear imágenes y vídeos con IA",
+    "descripcion": "Trabajamos con un proyecto tuyo. Por ejemplo, te enseño a convertir una foto de producto en un anuncio, desde la elección de la herramienta hasta el montaje final.",
+    "punto1": "Ejercicios con tu propio material",
+    "punto2": "Instrucciones que puedes reutilizar",
+    "punto3": "Tutoriales para ti o para tu equipo",
+    "accion": "Quiero aprender a usar la IA",
+    "consulta": "Aprender a usar la IA"
+  },
+  "consultoria": {
+    "nombre": "Consultoría de marketing y UX",
+    "etiqueta": "Consultoría",
+    "titulo": "Haz que tu web sea más fácil de usar",
+    "descripcion": "Reviso cómo llega una persona a tu web y qué pasos tiene que dar para encontrar información, pedir presupuesto o comprar. Te muestro dónde puede atascarse y cómo resolverlo.",
+    "punto1": "Revisión de textos, navegación y formularios",
+    "punto2": "Ejemplos visuales de los cambios propuestos",
+    "punto3": "Plan de mejoras y métricas para evaluarlas",
+    "accion": "Quiero una revisión de mi web"
+  },
+  "general": {
+    "ariaSeleccionaUnServicio": "Selecciona un servicio"
+  }
+}

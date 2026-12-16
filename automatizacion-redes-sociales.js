@@ -1,11 +1,13 @@
+const demo = JSON.parse(document.querySelector('meta[name="ui-automatizacion"]').content);
+const compartido = JSON.parse(document.querySelector('meta[name="ui-comunes"]').content);
 const $=id=>document.getElementById(id);
 const themeKey="triplex.demo.tema";
 function setTheme(theme){
   document.documentElement.dataset.theme=theme;
-  const action=theme==="light"?"Modo oscuro":"Modo claro";
+  const action=theme==="light"?demo.modoOscuro:demo.modoClaro;
   setText("themeLabel",action);
   $("themeToggle").title=action;
-  $("themeToggle").setAttribute("aria-label","Cambiar a "+action.toLowerCase())
+  $("themeToggle").setAttribute("aria-label",demo.cambiarA + " "+action.toLowerCase())
 }
 let initialTheme="dark";
 try{if(localStorage.getItem(themeKey)==="light")initialTheme="light"}catch{}
@@ -44,17 +46,17 @@ for(let i=0;i<38;i++){
   $("rays").append(path)
 }
 const examples=[
-{business:"Magdalenas del Barrio",key:"CAJA",reward:"el menú.",post:"Este sábado preparamos cajas para compartir 🧁",pub:"¡Te he enviado el menú por privado! Mira también en solicitudes 🧁\n¡Listo! Ya tienes los sabores de esta semana en tus mensajes.\nTe paso las opciones de cajas por DM 📩",msg:"¡Hola, Laura! Esta semana tenemos limón, chocolate y canela. ¿Qué caja te apetece?",eng:"Hi, Laura! This week we have lemon, chocolate and cinnamon. Pick a box below.",mode:"pick",labels:["Caja de 6 · 9 €","Caja de 12 · 16 €"],en:["Box of 6 · €9","Box of 12 · €16"]},
-{business:"Bolsos de Marisol",key:"BOLSO",reward:"el catálogo.",post:"La colección de primavera ya está aquí.",pub:"¡Listo! Te he pasado los modelos por DM 👜\nYa tienes la colección en tus mensajes 💌\nTe envío el catálogo por privado. ¡Mira también en solicitudes!",msg:"¡Hola, Laura! Aquí tienes los modelos, los colores y los precios de esta colección. ¿Cuál quieres ver?",eng:"Hi, Laura! Explore the new collection, available colors and prices.",mode:"url",labels:["Bandoleras","Bolsos de mano","Mochilas"],en:["Crossbody bags","Handbags","Backpacks"]},
-{business:"TriplexSolutio",key:"SKILL",reward:"mis skills.",post:"Así preparo mis imágenes de anime con IA.",pub:"Te paso mis skills por DM 📩 / Check your DMs!\n¡Listo! Mira también en solicitudes 👀 / DM sent!\n¡Hecho! 🙌 / Check your inbox and message requests.",msg:"¡Hola! 👋 Aquí tienes mis skills de AnimeVeritas.",eng:"Hi! 👋 Browse my skills on AnimeVeritas.",mode:"lang",labels:["Ver skills"],en:["View skills"]}
+{business:demo.magdalenasDelBarrio,key:demo.caja,reward:demo.elMenu,post:demo.esteSabadoPreparamosCajas,pub:demo.teHeEnviadoEl,msg:demo.holaLauraEstaSemana,eng:demo.hiLauraThisWeek,mode:"pick",labels:[demo.cajaDe69,demo.cajaDe1216],en:[demo.boxOf69,demo.boxOf1216]},
+{business:demo.bolsosDeMarisol,key:demo.bolso,reward:demo.elCatalogo,post:demo.laColeccionDePrimavera,pub:demo.listoTeHePasado,msg:demo.holaLauraAquiTienes,eng:demo.hiLauraExploreThe,mode:"url",labels:[demo.bandoleras,demo.bolsosDeMano,demo.mochilas],en:[demo.crossbodyBags,demo.handbags,demo.backpacks]},
+{business:compartido.triplexsolutio,key:demo.skill,reward:demo.misSkills,post:demo.asiPreparoMisImagenes,pub:demo.tePasoMisSkills,msg:demo.holaAquiTienesMis,eng:demo.hiBrowseMySkills,mode:"lang",labels:[compartido.verSkills],en:[compartido.viewSkills]}
 ];
 const cases=[
-{icons:["cake","cake","cake"],title:"Pedidos y recogida",short:"Pedidos",field:"Punto de recogida",value:"Tienda del barrio",select:"Horario de recogida",options:["Sábado · 10 a 12 h","Sábado · 12 a 14 h","Domingo · 10 a 12 h"],urls:["https://magdalenas.example/caja-6","https://magdalenas.example/caja-12"],first:"detail",side:"left"},
-{icons:["bag","bag","bag"],title:"Catálogo de bolsos",short:"Catálogo",field:"Colección",value:"Primavera",select:"Disponibilidad",options:["En tienda y online","Solo en tienda","Solo online"],urls:["https://marisol.example/bandoleras","https://marisol.example/bolsos-de-mano","https://marisol.example/mochilas"],first:"links",side:"right"},
-{icons:["code","chip","spark"],title:"IA y tecnología",short:"Skills",field:"Skill",value:"Guía de imágenes con IA",select:"Formato",options:["Guía PDF","Vídeo","Plantilla"],urls:["https://animeveritas.com/skills"],first:"messages",side:"right"}
+{icons:["cake","cake","cake"],title:demo.pedidosYRecogida,short:demo.pedidos,field:demo.puntoDeRecogida,value:demo.tiendaDelBarrio,select:demo.horarioDeRecogida,options:[demo.sabado10A12,demo.sabado12A14,demo.domingo10A12],urls:["https://magdalenas.example/caja-6","https://magdalenas.example/caja-12"],first:"detail",side:"left"},
+{icons:["bag","bag","bag"],title:demo.catalogoDeBolsos,short:demo.catalogo,field:demo.coleccion,value:demo.primavera,select:demo.disponibilidad,options:[demo.enTiendaYOnline,demo.soloEnTienda,demo.soloOnline],urls:["https://marisol.example/bandoleras","https://marisol.example/bolsos-de-mano","https://marisol.example/mochilas"],first:"links",side:"right"},
+{icons:["code","chip","spark"],title:demo.iaYTecnologia,short:demo.skills,field:demo.skill2,value:demo.guiaDeImagenesCon,select:demo.formato,options:[demo.guiaPdf,demo.video,demo.plantilla],urls:[document.querySelector('meta[name="demo-skills"]').content],first:"messages",side:"right"}
 ];
-const extraEnglish=["Local pickup · Saturday, 10 am to noon","Spring · In store and online","AI image guide · PDF"];
-const defaultPrompt="¡Hola! 👋 Antes de enviarte la información, ¿en qué idioma prefieres recibirla?\nHi! Would you like the details in English or Spanish?";
+const extraEnglish=[demo.localPickupSaturday10,demo.springInStoreAnd,demo.aiImageGuidePdf];
+const defaultPrompt=demo.holaAntesDeEnviarte;
 let current=2,buttons=[],picked="",clicked="",style="base",singleMode="url";
 const isCustom=()=>style==="custom";
 const isLang=()=>$("mode").value==="lang";
@@ -63,7 +65,7 @@ const publicVisible=()=>!isCustom()||$("showPublic").checked;
 function setText(id,s){$(id).textContent=s}
 function updateBrand(){
   setText("board",examples[current].business);
-  setText("fieldLabel",$("fieldName").value.trim()||"Detalle");
+  setText("fieldLabel",$("fieldName").value.trim()||demo.detalle);
 }
 const openParts=new Set(["trigger"]);
 let activePart="trigger",languageShown="";
@@ -82,9 +84,9 @@ function refreshSteps(){
   const labels=buttons.map(b=>b.text.trim()).filter(Boolean);
   setText("triggerSummary",[$("enabled").selectedOptions[0].textContent,$("channel").selectedOptions[0].textContent,...keywords($("key").value)].join(" · "));
   const total=publicVariants($("pub").value).length;
-  setText("publicBoxSummary",total>1?total+" variantes · Elección aleatoria":total?"Una respuesta fija":"Añade una respuesta");
-  setText("privateBoxSummary",isLang()?"Elegir idioma · Español e inglés":$("mode").selectedOptions[0].textContent);
-  setText("linksSummary",labels.join("  ·  ")||"Añade un enlace");
+  setText("publicBoxSummary",total>1?total+" " + demo.variantesEleccionAleatoria:total?demo.unaRespuestaFija:demo.anadeUnaRespuesta);
+  setText("privateBoxSummary",isLang()?demo.elegirIdiomaEspanolE:$("mode").selectedOptions[0].textContent);
+  setText("linksSummary",labels.join("  ·  ")||demo.anadeUnEnlace);
   setText("detailSummary",[$("extra").value,$("choice").value].filter(Boolean).join(" · "));
   nodes.forEach((section,i)=>{
     const selected=openParts.has(section.id);
@@ -130,7 +132,7 @@ function setWorkspace(){
   $("work").classList.toggle("custom",!standard);$("work").dataset.case=String(current);
   info.icons.forEach((icon,i)=>$("art"+(i+1)).setAttribute("href","#"+icon));
   updateBrand();
-  setText("editorTitle","Configura la regla");
+  setText("editorTitle",demo.configuraLaRegla);
   $("preset").hidden=current===2;
   setText("preset",info.short);
   $("special").hidden=!tailor;
@@ -140,7 +142,7 @@ function setWorkspace(){
   $("publicBox").hidden=$("replyZone").hidden=$("replyLine").hidden=$("commentTest").hidden=dm||!publicVisible();
   $("showPublic").disabled=dm;
   $("feed").hidden=dm;$("incoming").hidden=!dm;
-  setText("chatLabel","Mensaje privado");
+  setText("chatLabel",compartido.mensajePrivado);
   setText("detailTitle",info.title);
   setText("choiceLabel",info.select);
   $("first").querySelector('[value="detail"]').disabled=!$("showDetail").checked;
@@ -157,12 +159,12 @@ for(const b of document.querySelectorAll("[data-style]"))b.onclick=()=>{
   style=b.dataset.style;
   if(!editing)preferred=style;
   setWorkspace();
-  if(!editing)setText("notice",isCustom()?"Abre una regla o crea una para personalizar el panel.":"Abre una regla para probar este diseño.");
+  if(!editing)setText("notice",isCustom()?demo.abreUnaReglaO:demo.abreUnaReglaPara);
   if(b.closest(".plans"))$("work").scrollIntoView({block:"start"})
 };
 function title(i,lang){
   const button=buttons[i];
-  return (lang==="en"&&button.en.trim())||button.text.trim()||"Botón "+(i+1)
+  return (lang==="en"&&button.en.trim())||button.text.trim()||demo.boton + " "+(i+1)
 }
 function target(i,lang){
   const b=buttons[i];return (lang==="en"&&b.enUrl.trim())||b.url.trim()
@@ -179,9 +181,9 @@ function link(el,label,i,lang){
   const control=labelButton(el,label+"\u00a0↗",()=>{
     const ok=valid(url);
     clicked=ok?name:"";result();$("testStats").open=true;
-    setText("destTitle",ok?"Destino simulado · "+new URL(url).hostname:"Enlace pendiente");
-    setText("destName",ok?name:"Revisa la URL del botón "+(i+1));
-    setText("destUrl",ok?url:"Escribe una dirección completa que empiece por https:// o http://.");
+    setText("destTitle",ok?demo.destinoSimulado + " "+new URL(url).hostname:demo.enlacePendiente);
+    setText("destName",ok?name:demo.revisaLaUrlDel + " "+(i+1));
+    setText("destUrl",ok?url:demo.escribeUnaDireccionCompleta);
     $("destination").classList.toggle("invalid",!ok);$("destination").hidden=false;
     $("destination").scrollIntoView({block:"nearest"})
   });
@@ -220,9 +222,9 @@ function previewComment(){
     publicSource=source;commentNumber=1;
     variantIndex=variants.length>1?Math.floor(Math.random()*variants.length):0
   }
-  setText("variantCount",variants.length+(variants.length===1?" variante":" variantes"));
+  setText("variantCount",variants.length+(variants.length===1?" " + demo.variante:" " + demo.variantes));
   setText("reply",variants[variantIndex]||"…");
-  setText("sampleNumber",variants.length?(variants.length===1?"Respuesta fija":"Variante "+(variantIndex+1)+" de "+variants.length):"Añade una respuesta");
+  setText("sampleNumber",variants.length?(variants.length===1?demo.respuestaFija:demo.variante2 + " "+(variantIndex+1)+" " + demo.de + " "+variants.length):demo.anadeUnaRespuesta);
   $("anotherComment").disabled=!variants.length
 }
 $("anotherComment").onclick=()=>{
@@ -233,16 +235,16 @@ $("anotherComment").onclick=()=>{
 };
 function draw(){
   const item=examples[current],name=examples[current].business,word=previewKey||"…",mode=$("mode").value;
-  setText("dmWord",word);setText("simState",$("enabled").value==="no"?"Pausada · Demo":"Simulación");
-  if(editing)setText("draftTitle",keywords($("key").value).join(", ")||"Escribe una palabra clave");
+  setText("dmWord",word);setText("simState",$("enabled").value==="no"?demo.pausadaDemo:compartido.simulacion);
+  if(editing)setText("draftTitle",keywords($("key").value).join(", ")||demo.escribeUnaPalabraClave);
   const primary=editing?.id==="base"&&keywords($("key").value).includes(item.key);
   setText("name",name);setText("sender",name);
-  setText("post",$("channel").value==="dm"?"Instagram · Mensaje directo":primary?item.post+" Comenta «"+word+"».":"Comenta «"+word+"» y te envío los detalles.");
+  setText("post",$("channel").value==="dm"?demo.instagramMensajeDirecto:primary?item.post+" Comenta «"+word+"».":demo.comenta+word+demo.yTeEnvioLos);
   setText("word",word);previewComment();refreshSteps();
   $("bilingual").checked=isLang();
   $("extraEnBox").hidden=!isLang();
   $("promptBox").hidden=$("engBox").hidden=!isLang();
-  setText("msgLabel",isLang()?"Mensaje privado en español":"Mensaje privado");
+  setText("msgLabel",isLang()?demo.mensajePrivadoEnEspanol:compartido.mensajePrivado);
   $("next").hidden=true;$("next").replaceChildren();picked=clicked="";result();
   const opts=makeMessage($("intro"),isLang()?$("prompt").value:message("es"));
   if(isLang()){
@@ -252,7 +254,7 @@ function draw(){
       showContext(next,lang);buttons.forEach((v,i)=>link(next,title(i,lang),i,lang));
       if(scroll)$("next").scrollIntoView({block:"nearest"})
     }
-    for(const [text,lang] of [["Español","es"],["English","en"]]){
+    for(const [text,lang] of [[compartido.espanol,"es"],[compartido.english,"en"]]){
       labelButton(opts,text,()=>showLanguage(text,lang,true));
       if(languageShown===lang)showLanguage(text,lang,false)
     }
@@ -260,20 +262,20 @@ function draw(){
     const text=title(i);
     if(mode==="url")link(opts,text,i,"es");
     else labelButton(opts,text,()=>{
-      const next=follow(text,"Has elegido «"+text+"». Aquí tienes el enlace 👇");
-      link(next,"Abrir enlace",i,"es");$("next").scrollIntoView({block:"nearest"})
+      const next=follow(text,demo.hasElegido+text+demo.aquiTienesElEnlace);
+      link(next,demo.abrirEnlace,i,"es");$("next").scrollIntoView({block:"nearest"})
     })
   })}
 }
 function drawFields(){
   $("fields").replaceChildren();
-  setText("count",buttons.length+" de 3 botones");
+  setText("count",buttons.length+" " + demo.de3Botones);
   $("add").disabled=buttons.length>=3;
   buttons.forEach((v,i)=>{
     const card=document.createElement("section"),head=document.createElement("div"),n=document.createElement("strong");
-    card.className="linkCard";head.className="row";n.textContent="Botón 0"+(i+1);head.append(n);
+    card.className="linkCard";head.className="row";n.textContent=demo.boton0+(i+1);head.append(n);
     const remove=labelButton(head,"×",()=>{buttons.splice(i,1);drawFields();draw()});
-    remove.className="remove";remove.setAttribute("aria-label","Quitar botón "+(i+1));remove.disabled=buttons.length===1;
+    remove.className="remove";remove.setAttribute("aria-label",demo.quitarBoton + " "+(i+1));remove.disabled=buttons.length===1;
     card.append(head);
     function pair(english){
       const row=document.createElement("div");row.className="linkPair";card.append(row);
@@ -282,8 +284,8 @@ function drawFields(){
         wrap.textContent=label;
         input.value=v[key];input.placeholder=placeholder;input.type=isUrl?"url":"text";
         input.maxLength=isUrl?2048:20;
-        input.setAttribute("aria-label",label+" del botón "+(i+1));
-        error.className="error";error.textContent="Usa una URL con https:// o http://.";error.hidden=true;
+        input.setAttribute("aria-label",label+" " + demo.delBoton + " "+(i+1));
+        error.className="error";error.textContent=demo.usaUnaUrlCon;error.hidden=true;
         function validate(){
           if(!isUrl)return;
           const ok=(english&&!input.value.trim())||valid(input.value.trim());
@@ -292,29 +294,29 @@ function drawFields(){
         input.oninput=()=>{v[key]=input.value;validate();if(isLang())languageShown=english?"en":"es";draw()};
         wrap.append(input,error);row.append(wrap);validate()
       }
-      field(english?"en":"text",english?"Texto EN":isLang()?"Texto ES":"Texto",false,english?"Igual que en ES":"Ver más");
-      field(english?"enUrl":"url",english?"Enlace EN · opcional":isLang()?"Enlace ES":"Enlace",true,english?"Usar el mismo enlace":"https://…")
+      field(english?"en":"text",english?demo.textoEn:isLang()?demo.textoEs:demo.texto,false,english?demo.igualQueEnEs:demo.verMas);
+      field(english?"enUrl":"url",english?demo.enlaceEnOpcional:isLang()?demo.enlaceEs:demo.enlace,true,english?demo.usarElMismoEnlace:"https://…")
     }
     pair(false);if(isLang())pair(true);
     $("fields").append(card)
   })
 }
 const fields=["key","pub","msg","eng","mode","prompt","extraEn","extra","fieldName","choice","first","side","channel","enabled"];
-const modeNames={pick:"Confirma en el chat",url:"Enlace directo",lang:"Elige idioma"};
-const channelNames={comment:"Comentario",dm:"Mensaje directo",both:"Comentario y DM"};
+const modeNames={pick:demo.confirmaEnElChat,url:demo.enlaceDirecto,lang:demo.eligeIdioma};
+const channelNames={comment:demo.comentario,dm:demo.mensajeDirecto,both:demo.comentarioYDm};
 const seedRows=[
-  [["MENÚ","Aquí tienes los sabores y los precios de esta semana.","Ver menú","menu"],["ENCARGO","Cuéntanos para cuántas personas es tu celebración.","Pedir presupuesto","encargos"]],
-  [["ENVÍO","Consulta los plazos y gastos de envío de tu pedido.","Ver envíos","envios"],["COLORES","Elige el color que mejor combina contigo.","Ver colores","colores"]],
-  [["DEMO","Así organizo las respuestas automáticas de mis redes.","Probar la demo","demo"],["GUÍA","Aquí tienes mi guía para crear imágenes con IA.","Ver guía","guia"]]
+  [[demo.menu,demo.aquiTienesLosSabores,demo.verMenu,"menu"],[demo.encargo,demo.cuentanosParaCuantasPersonas,demo.pedirPresupuesto,"encargos"]],
+  [[demo.envio,demo.consultaLosPlazosY,demo.verEnvios,"envios"],[demo.colores,demo.eligeElColorQue,demo.verColores,"colores"]],
+  [[demo.demo,demo.asiOrganizoLasRespuestas,demo.probarLaDemo,"demo"],[demo.guia,demo.aquiTienesMiGuia,demo.verGuia,"guia"]]
 ];
 function starter(i){
   const item=examples[i],info=cases[i];
-  const base={id:"base",key:[item.key,["CAJAS","BOLSOS","SKILLS"][i]].join(", "),pub:item.pub,msg:item.msg,eng:item.eng,mode:item.mode,
+  const base={id:"base",key:[item.key,[demo.cajas,demo.bolsos,demo.skills2][i]].join(", "),pub:item.pub,msg:item.msg,eng:item.eng,mode:item.mode,
     prompt:defaultPrompt,extraEn:extraEnglish[i],extra:info.value,fieldName:info.field,choice:info.options[0],first:info.first,side:info.side,
     showPublic:true,showDetail:i!==2,channel:"comment",enabled:"yes",style:i===2?"base":"preset",
     buttons:item.labels.map((text,j)=>({text,url:info.urls[j],en:item.en[j],enUrl:""}))};
-  return [base,...seedRows[i].map(([key,msg,text,path],j)=>({...base,id:path,key,msg,eng:"Hi! Here's the link you asked for.",pub:"¡Listo! Te he enviado los detalles por privado.",channel:j?"both":"dm",mode:j?"pick":"url",enabled:j?"no":"yes",
-    buttons:[{text,url:"https://"+["magdalenas","marisol","triplex"][i]+".example/"+path,en:"Open link",enUrl:""}]}))]
+  return [base,...seedRows[i].map(([key,msg,text,path],j)=>({...base,id:path,key,msg,eng:demo.hiHereSThe,pub:demo.listoTeHeEnviado,channel:j?"both":"dm",mode:j?"pick":"url",enabled:j?"no":"yes",
+    buttons:[{text,url:"https://"+["magdalenas","marisol","triplex"][i]+".example/"+path,en:demo.openLink,enUrl:""}]}))]
 }
 const storageKey="triplex.demo.reglas.v1";
 let local=true,editing=null,original="",preferred=null,removing=null,highlight=null;
@@ -344,7 +346,7 @@ function fill(data){
   setWorkspace()
 }
 function canLeave(){
-  return !editing||original===JSON.stringify(snapshot())||confirm("¿Salir sin guardar los cambios de esta regla?")
+  return !editing||original===JSON.stringify(snapshot())||confirm(demo.salirSinGuardarLos)
 }
 function icon(name){
   const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg"),use=document.createElementNS(ns,"use");
@@ -355,9 +357,9 @@ function listRules(){
   const visible=lists[current].filter(r=>keywords(r.key).some(word=>word.includes(q)));
   $("work").append($("ruleEditor"));$("ruleEditor").hidden=true;
   list.replaceChildren();setText("ruleCount","· "+lists[current].length);
-  setText("storageNote",local?"Guardado local en este navegador. La demo no envía mensajes.":"Los cambios se conservan solo durante esta sesión. La demo no envía mensajes.");
+  setText("storageNote",local?demo.guardadoLocalEnEste:demo.losCambiosSeConservan);
   if(!visible.length){
-    const empty=document.createElement("p");empty.id="emptyRules";empty.textContent=q?"No hay coincidencias. Prueba otra palabra.":"Todavía no hay reglas. Pulsa «Nueva regla» para crear la primera.";list.append(empty)
+    const empty=document.createElement("p");empty.id="emptyRules";empty.textContent=q?demo.noHayCoincidenciasPrueba:demo.todaviaNoHayReglas;list.append(empty)
   }
   for(const r of visible){
     const row=document.createElement("div");row.className="ruleRow";row.classList.toggle("highlight",highlight===r.id);
@@ -368,16 +370,16 @@ function listRules(){
     const channel=document.createElement("span"),mode=document.createElement("span"),qty=document.createElement("span");
     channel.append(icon(r.channel==="dm"?"send":r.channel),channelNames[r.channel]);
     mode.textContent=modeNames[r.mode];qty.className="qty";qty.textContent=String(r.buttons.length);
-    const suffix=document.createElement("em");suffix.textContent=r.buttons.length===1?"botón":"botones";qty.append(suffix);
+    const suffix=document.createElement("em");suffix.textContent=r.buttons.length===1?demo.boton2:demo.botones;qty.append(suffix);
     main.setAttribute("aria-label",[r.key,channelNames[r.channel],modeNames[r.mode],r.buttons.length+" "+suffix.textContent].join(" · "));
     main.append(keyword,channel,mode,qty);
     const state=document.createElement("span"),active=r.enabled==="yes";
-    state.className=active?"ruleState on":"ruleState";state.textContent=active?"Activa":"Pausada";row.append(state);
+    state.className=active?"ruleState on":"ruleState";state.textContent=active?demo.activa:demo.pausada;row.append(state);
     function control(symbol,action,fn){
       const b=labelButton(row,"",fn);b.title=action+" "+r.key;b.setAttribute("aria-label",b.title);b.className="iconBtn "+symbol;b.append(icon(symbol))
     }
-    control("pencil","Editar",open);
-    control("trash","Eliminar",()=>{
+    control("pencil",demo.editar,open);
+    control("trash",demo.eliminar,()=>{
       if(editing&&!canLeave())return;
       removing=r;setText("removeName",r.key+" · "+channelNames[r.channel]+" · "+examples[current].business);
       $("deleteDialog").showModal()
@@ -407,15 +409,15 @@ function editRule(data,row){
   if(row){row.after(panel);row.classList.add("open");row.querySelector(".ruleMain").setAttribute("aria-expanded","true")}
   else $("items").prepend(panel);
   panel.hidden=false;$("filter").disabled=true;
-  setText("editingLabel",row?"Editar regla":"Nueva regla");
-  setText("draftTitle",row?data.key:"Escribe una palabra clave");
+  setText("editingLabel",row?demo.editarRegla:demo.nuevaRegla);
+  setText("draftTitle",row?data.key:demo.escribeUnaPalabraClave);
   fill(editing);original=JSON.stringify(snapshot());
   panel.scrollIntoView({block:"start"});$("key").focus({preventScroll:true})
 }
 $("newRule").onclick=()=>{
   const base=starter(current)[0];
-  editRule({...base,id:null,key:"",style,buttons:[{text:"Ver más",url:"https://ejemplo.test/enlace",en:"Learn more",enUrl:""}],
-    msg:"¡Hola! Aquí tienes la información que me has pedido.",eng:"Hi! Here’s the information you requested.",pub:"¡Listo! Te lo he enviado por privado 📩\n¡Hecho! Revisa tus mensajes o solicitudes 🙌\nTe lo paso por DM. ¡Gracias por comentar!"})
+  editRule({...base,id:null,key:"",style,buttons:[{text:demo.verMas,url:"https://ejemplo.test/enlace",en:demo.learnMore,enUrl:""}],
+    msg:demo.holaAquiTienesLa,eng:demo.hiHeresTheInformation,pub:demo.listoTeLoHe})
 };
 $("cancel").onclick=()=>showList();
 $("reset").onclick=()=>fill(editing);
@@ -423,7 +425,7 @@ $("filter").oninput=listRules;
 $("cancelDelete").onclick=()=>$("deleteDialog").close();
 $("removeRule").onclick=()=>{
   lists[current]=lists[current].filter(r=>r.id!==removing.id);persist();highlight=null;
-  $("deleteDialog").close();showList("Regla «"+removing.key+"» eliminada.")
+  $("deleteDialog").close();showList(demo.regla+removing.key+demo.eliminada)
 };
 function saveRule(){
   const data=snapshot(),rows=lists[current],isNew=data.id===null;
@@ -434,23 +436,23 @@ function saveRule(){
     const section=input.closest(".fold");if(section){openParts.add(section.id);activePart=section.id;refreshSteps()}
     input.setCustomValidity(text);input.reportValidity();input.setCustomValidity("")
   }
-  if(!data.key)return warn("key","Escribe una palabra clave.");
+  if(!data.key)return warn("key",demo.escribeUnaPalabraClave2);
   const conflict=words.find(word=>rows.some(r=>r.id!==data.id&&r.enabled==="yes"&&data.enabled==="yes"&&
     (r.channel===data.channel||r.channel==="both"||data.channel==="both")&&keywords(r.key).includes(word)));
-  if(conflict)return warn("key","«"+conflict+"» ya está activa en otra regla del mismo canal.");
-  if(data.channel!=="dm"&&publicVisible()&&!publicVariants(data.pub).length)return warn("pub","Escribe una respuesta para el comentario.");
-  if(!data.msg.trim())return warn("msg","Escribe el mensaje privado.");
-  if(isLang()&&!data.prompt.trim())return warn("prompt","Escribe la pregunta para elegir idioma.");
-  if(isLang()&&!data.eng.trim())return warn("eng","Escribe el mensaje en inglés.");
+  if(conflict)return warn("key","«"+conflict+demo.yaEstaActivaEn);
+  if(data.channel!=="dm"&&publicVisible()&&!publicVariants(data.pub).length)return warn("pub",demo.escribeUnaRespuestaPara);
+  if(!data.msg.trim())return warn("msg",demo.escribeElMensajePrivado);
+  if(isLang()&&!data.prompt.trim())return warn("prompt",demo.escribeLaPreguntaPara);
+  if(isLang()&&!data.eng.trim())return warn("eng",demo.escribeElMensajeEn);
   for(const [i,b] of data.buttons.entries()){
     const inputs=$("fields").children[i].querySelectorAll("input");
-    if(!b.text.trim())return warn(inputs[0],"Escribe el texto del botón.");
-    if(!valid(b.url.trim()))return warn(inputs[1],"Introduce un enlace válido.");
-    if(isLang()&&b.enUrl.trim()&&!valid(b.enUrl.trim()))return warn(inputs[3],"Introduce un enlace válido o deja el campo vacío.")
+    if(!b.text.trim())return warn(inputs[0],demo.escribeElTextoDel);
+    if(!valid(b.url.trim()))return warn(inputs[1],demo.introduceUnEnlaceValido);
+    if(isLang()&&b.enUrl.trim()&&!valid(b.enUrl.trim()))return warn(inputs[3],demo.introduceUnEnlaceValido2)
   }
   if(isNew)data.id="r"+Date.now();
   lists[current]=[data,...rows.filter(r=>r.id!==data.id)];highlight=data.id;preferred=null;persist();
-  showList("«"+data.key+"» "+(isNew?"creada":"actualizada")+(local?" y guardada.":" para esta sesión."))
+  showList("«"+data.key+"» "+(isNew?demo.creada:demo.actualizada)+(local?" " + demo.yGuardada:" " + demo.paraEstaSesion))
 }
 for(const button of document.querySelectorAll(".saveRule"))button.onclick=saveRule;
 $("channel").onchange=setWorkspace;
@@ -463,7 +465,7 @@ document.querySelectorAll("[data-example]").forEach(b=>b.onclick=()=>choose(Numb
 $("backList").onclick=()=>showList();
 $("add").onclick=()=>{
   if(buttons.length===3)return;
-  buttons.push({text:"Nuevo botón",url:"https://ejemplo.test/enlace-"+(buttons.length+1),en:"",enUrl:""});
+  buttons.push({text:demo.nuevoBoton,url:"https://ejemplo.test/enlace-"+(buttons.length+1),en:"",enUrl:""});
   drawFields();draw();$("fields").lastElementChild.querySelector("input").select()
 };
 for(const id of ["first","side","showPublic","showDetail"])$(id).onchange=setWorkspace;
@@ -477,12 +479,12 @@ for(const id of ["pub","msg","eng","prompt","extra","extraEn","fieldName","choic
   updateBrand();draw()
 };
 $("ask").onclick=()=>{
-  const sample=!editing&&!lists[current].length?["Quiero configurar mi primera regla."]:["Respuestas en Instagram · "+$("key").value,"Recorrido · "+$("mode").selectedOptions[0].textContent,"Botones · "+buttons.map(b=>b.text).join(" / ")];
-  if(isCustom())sample.push("Primer bloque · "+$("first").selectedOptions[0].textContent,"Respuesta pública · "+(publicVisible()?"Sí":"No"));
-  if(hasDetail())sample.push("Campo adicional · "+$("fieldName").value);
-  $("body").value=["Hola, Carlos. Me interesa una propuesta de automatización de redes sociales.","","Mi negocio y mis redes son…","La tarea que más repito es…","Lo hago unas … veces al mes.","Me gustaría tenerlo listo para…","","Ejemplo probado · "+examples[current].business,"Me interesa el panel "+(style==="base"?"estándar":"a medida"),...sample,"","¿Me puedes indicar el precio y el plazo?"].join("\n");
+  const sample=!editing&&!lists[current].length?[demo.quieroConfigurarMiPrimera]:[demo.respuestasEnInstagram + " "+$("key").value,demo.recorrido + " "+$("mode").selectedOptions[0].textContent,demo.botones2 + " "+buttons.map(b=>b.text).join(" / ")];
+  if(isCustom())sample.push(demo.primerBloque + " "+$("first").selectedOptions[0].textContent,demo.respuestaPublica + " "+(publicVisible()?demo.si:demo.no));
+  if(hasDetail())sample.push(demo.campoAdicional + " "+$("fieldName").value);
+  $("body").value=[demo.holaCarlosMeInteresa,"",demo.miNegocioYMis,demo.laTareaQueMas,demo.loHagoUnasVeces,demo.meGustariaTenerloListo,"",demo.ejemploProbado + " "+examples[current].business,demo.meInteresaElPanel + " "+(style==="base"?demo.estandar:demo.aMedida),...sample,"",demo.mePuedesIndicarEl].join("\n");
   $("contact").showModal()
 };
 $("close").onclick=()=>$("contact").close();
-$("mail").onclick=()=>{$("mail").href="mailto:triplexsolutio@gmail.com?subject="+encodeURIComponent("Automatización de redes sociales · "+(style==="base"?"Estándar":"A medida"))+"&body="+encodeURIComponent($("body").value)};
+$("mail").onclick=()=>{$("mail").href="mailto:"+compartido.correo+"?subject="+encodeURIComponent(demo.automatizacionDeRedesSociales + " "+(style==="base"?demo.estandar2:demo.aMedida2))+"&body="+encodeURIComponent($("body").value)};
 choose(2);

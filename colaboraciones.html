@@ -1,30 +1,36 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Colaboraciones en redes · TriplexSolutio</title>
-<meta name="description" content="Consulta mi audiencia en redes, los formatos disponibles y las tarifas para crear y publicar contenido de tu marca.">
+<title>{{ site.data.colaboraciones.seo.titulo | escape }}</title>
+<meta name="description" content="{{ site.data.colaboraciones.seo.descripcion | escape }}">
 <link rel="canonical" href="https://triplexsolutio.pages.dev/colaboraciones">
 <link rel="icon" type="image/webp" href="art/logo.webp">
 <meta name="theme-color" content="#050816">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Colaboraciones en redes · TriplexSolutio">
-<meta property="og:description" content="Consulta mi audiencia en redes, los formatos disponibles y las tarifas para crear y publicar contenido de tu marca.">
+<meta property="og:title" content="{{ site.data.colaboraciones.seo.titulo | escape }}">
+<meta property="og:description" content="{{ site.data.colaboraciones.seo.descripcion | escape }}">
 <meta property="og:url" content="https://triplexsolutio.pages.dev/colaboraciones">
 <meta property="og:image" content="https://triplexsolutio.pages.dev/art/network.webp">
-<meta name="twitter:title" content="Colaboraciones en redes · TriplexSolutio">
+<meta name="twitter:title" content="{{ site.data.colaboraciones.seo.titulo | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="art/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=31">
 <link rel="stylesheet" media="screen" href="propuestas/escena.css?v=1">
 
-<script defer src="estimate.js?v=6"></script>
-<script defer src="propuestas/escena.js?v=4"></script>
+<script defer src="audiencia.js?v=101"></script><script defer src="estimate.js?v=101"></script>
+<script defer src="propuestas/escena.js?v=101"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","url":"https://triplexsolutio.pages.dev/colaboraciones","mainEntity":{"@type":"Person","name":"Carlos","alternateName":"TriplexSolutio","jobTitle":"Ingeniero de software y desarrollador frontend sénior","knowsAbout":["Desarrollo de software","Marketing digital","Inteligencia artificial"],"sameAs":["https://www.instagram.com/triplexsolutio/","https://www.threads.com/@triplexsolutio","https://www.tiktok.com/@triplexsolutio","https://es.pinterest.com/animeveritas/","https://www.facebook.com/triplexsolutio","https://github.com/triplexsolutio"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://triplexsolutio.pages.dev/colaboraciones","mainEntity":{"@type":"Person","name":{{ site.data.comunes.marca.autor | jsonify | replace: '<', '\u003c' }},"alternateName":{{ site.data.comunes.interfaz.triplexsolutio | jsonify | replace: '<', '\u003c' }},"jobTitle":{{ site.data.comunes.marca.cargo | jsonify | replace: '<', '\u003c' }},"knowsAbout":[{{ site.data.comunes.marca.conocimientos | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.marketing | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.ia | jsonify | replace: '<', '\u003c' }}],"sameAs":["https://www.instagram.com/triplexsolutio/","https://www.threads.com/@triplexsolutio","https://www.tiktok.com/@triplexsolutio","https://es.pinterest.com/animeveritas/","https://www.facebook.com/triplexsolutio","https://github.com/triplexsolutio"]}}
 </script>
-<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js"></script></head>
+<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js?v=101"></script>
+<meta name="ui-colaboraciones" content="{{ site.data.colaboraciones.interfaz | jsonify | escape }}">
+<meta name="ui-comunes" content="{{ site.data.comunes.interfaz | jsonify | escape }}">
+</head>
 
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
@@ -49,36 +55,36 @@
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
   <symbol id="ads" viewBox="0 0 24 24"><path d="M3 9h5l12-5v15L8 14H3ZM8 9v5m-4 0 2 6h4l-2-6"/></symbol>
 </svg>
-<style>.mast .top-actions{gap:16px}.kit,.top-actions .btn{white-space:nowrap}@media(max-width:550px){.mast .top-actions{gap:10px}.top-actions .btn{padding-inline:10px;min-height:40px}.kit{font-size:13px;gap:6px}}@media(max-width:370px){.kit{font-size:0;gap:0;min-width:36px}.kit svg{width:20px;height:20px}}</style><header class="wrap mast"><a class="brand" href="index.html"><img src="art/triplexsolutio.webp" width="44" height="44" alt=""><span>Triplex<span>Solutio</span></span></a>
-  <div class="top-actions"><a class="kit" href="TriplexSolutio-Media-Kit.pdf?v=2a167acbc6" download><svg aria-hidden="true"><use href="#download"/></svg>Media kit</a>
-    <a class="btn muted" href="index.html">Volver</a></div></header>
-<main class="wrap"><section class="intro"><div class="bio"><h1>Trabajemos juntos<br><em>en redes sociales.</em></h1><p class="lead">Cuéntame qué hace tu producto y a quién quieres llegar. Elegimos juntos el formato que mejor encaje con tu marca. Yo me encargo de crear y publicar en mis redes un reel, un carrusel o una historia que muestre tu producto en acción.</p><div class="actions"><a class="btn primary" href="#colaboraciones">Calcular campaña <svg aria-hidden="true"><use href="#next"/></svg></a><a href="#audiencia" class="btn muted">Ver audiencia</a></div></div>
+<style>.mast .top-actions{gap:16px}.kit,.top-actions .btn{white-space:nowrap}@media(max-width:550px){.mast .top-actions{gap:10px}.top-actions .btn{padding-inline:10px;min-height:40px}.kit{font-size:13px;gap:6px}}@media(max-width:370px){.kit{font-size:0;gap:0;min-width:36px}.kit svg{width:20px;height:20px}}</style><header class="wrap mast"><a class="brand" href="index.html"><img src="art/triplexsolutio.webp" width="44" height="44" alt=""><span>{{ site.data.comunes.marca.primeraParte | escape }}<span>{{ site.data.comunes.marca.segundaParte | escape }}</span></span></a>
+  <div class="top-actions"><a class="kit" href="TriplexSolutio-Media-Kit.pdf?v=2a167acbc6" download><svg aria-hidden="true"><use href="#download"/></svg>{{ site.data.comunes.navegacion.mediaKit | escape }}</a>
+    <a class="btn muted" href="index.html">{{ site.data.colaboraciones.portada.volver | escape }}</a></div></header>
+<main class="wrap"><section class="intro"><div class="bio"><h1>{{ site.data.comunes.navegacion.juntos | escape }}<br><em>{{ site.data.colaboraciones.portada.enRedesSociales | escape }}</em></h1><p class="lead">{{ site.data.colaboraciones.portada.descripcion | escape }}</p><div class="actions"><a class="btn primary" href="#colaboraciones">{{ site.data.colaboraciones.portada.calcularCampana | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a><a href="#audiencia" class="btn muted">{{ site.data.colaboraciones.portada.verAudiencia | escape }}</a></div></div>
 <div class="world" data-mode="globo">
       <img src="art/network.webp" width="1290" height="990" alt="" fetchpriority="high">
-      <div class="reach"><span>Audiencia en redes</span><strong aria-label="Más de seis millones">+6 M</strong><p>Visualizaciones<br>en mis redes</p><small>Media mensual estimada</small></div>
-      <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="Instagram de TriplexSolutio"><svg aria-hidden="true"><use href="#ig"/></svg></a>
-      <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="TikTok de TriplexSolutio"><svg aria-hidden="true"><use href="#tt"/></svg></a>
-      <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="Pinterest de AnimeVeritas"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
-      <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="Threads de TriplexSolutio"><svg aria-hidden="true"><use href="#threads"/></svg></a>
+      <div class="reach"><span>{{ site.data.comunes.audiencia.titulo | escape }}</span><strong aria-label="{{ site.data.comunes.audiencia.cantidadAccesible | escape }}">{{ site.data.comunes.audiencia.cantidad | escape }}</strong><p>{{ site.data.comunes.audiencia.vistas | escape }}<br>{{ site.data.comunes.audiencia.canales | escape }}</p><small>{{ site.data.comunes.audiencia.promedio | escape }}</small></div>
+      <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="{{ site.data.comunes.audiencia.ariaInstagramDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+      <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaTiktokDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#tt"/></svg></a>
+      <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="{{ site.data.comunes.audiencia.ariaPinterestDeAnimeveritas | escape }}"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
+      <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaThreadsDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#threads"/></svg></a>
     </div></section>
-<section id="audiencia" aria-label="Audiencia en redes">
+<section id="audiencia" aria-label="{{ site.data.comunes.audiencia.titulo | escape }}">
     <div class="highlights">
-      <div><i><svg aria-hidden="true"><use href="#people"/></svg></i><div><b><!--m:followers-->131.593<!--/m--></b><span>Seguidores en redes</span><small><!--m:followersDate-->14 dic 2026<!--/m--></small></div></div>
-      <div><i><svg aria-hidden="true"><use href="#heart"/></svg></i><div><b><!--m:interactions-->59.739<!--/m--></b><span>Interacciones en Instagram</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
-      <div><i><svg aria-hidden="true"><use href="#activity"/></svg></i><div><b><!--m:engagement-->7,56 %<!--/m--></b><span>Engagement en Instagram</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
+      <div><i><svg aria-hidden="true"><use href="#people"/></svg></i><div><b><!--m:followers-->131.593<!--/m--></b><span>{{ site.data.comunes.audiencia.seguidores | escape }}</span><small><!--m:followersDate-->14 dic 2026<!--/m--></small></div></div>
+      <div><i><svg aria-hidden="true"><use href="#heart"/></svg></i><div><b><!--m:interactions-->59.739<!--/m--></b><span>{{ site.data.comunes.audiencia.interacciones | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
+      <div><i><svg aria-hidden="true"><use href="#activity"/></svg></i><div><b><!--m:engagement-->7,56 %<!--/m--></b><span>{{ site.data.comunes.audiencia.engagement | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
     </div>
-    <span class="print-only"><!--m:caption-->Instagram · 14 nov – 13 dic 2026 / Seguidores · 14 dic 2026<!--/m--></span><div class="profiles">
-      <a href="https://www.instagram.com/triplexsolutio/"><svg aria-hidden="true"><use href="#ig"/></svg><span>Instagram<b><!--m:ig-->70.120<!--/m--></b><small>@triplexsolutio</small></span></a>
-      <a href="https://www.tiktok.com/@triplexsolutio"><svg aria-hidden="true"><use href="#tt"/></svg><span>TikTok<b><!--m:tt-->25.300<!--/m--></b><small>@triplexsolutio</small></span></a>
-      <a href="https://www.instagram.com/animeveritas.official/"><svg aria-hidden="true"><use href="#ig"/></svg><span>Instagram<b><!--m:av-->23.490<!--/m--></b><small>@animeveritas.official</small></span></a>
-      <a href="https://www.threads.com/@triplexsolutio"><svg aria-hidden="true"><use href="#threads"/></svg><span>Threads<b><!--m:threads-->11.832<!--/m--></b><small>@triplexsolutio</small></span></a>
-      <a href="https://es.pinterest.com/animeveritas/"><svg aria-hidden="true"><use href="#pinterest"/></svg><span>Pinterest<b><!--m:pin-->671<!--/m--></b><small>@animeveritas</small></span></a>
-      <a href="https://www.facebook.com/triplexsolutio"><svg aria-hidden="true"><use href="#fb"/></svg><span>Facebook<b><!--m:fb-->180<!--/m--></b><small>@triplexsolutio</small></span></a>
+    <span class="print-only"><!--m:caption-->{{ site.data.comunes.audiencia.instagram | escape }} · 14 nov – 13 dic 2026 / {{ site.data.comunes.interfaz.seguidores | escape }} · 14 dic 2026<!--/m--></span><div class="profiles">
+      <a href="https://www.instagram.com/triplexsolutio/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:ig-->70.120<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.tiktok.com/@triplexsolutio"><svg aria-hidden="true"><use href="#tt"/></svg><span>{{ site.data.comunes.audiencia.tiktok | escape }}<b><!--m:tt-->25.300<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.instagram.com/animeveritas.official/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:av-->23.490<!--/m--></b><small>{{ site.data.comunes.marca.instagramAnime | escape }}</small></span></a>
+      <a href="https://www.threads.com/@triplexsolutio"><svg aria-hidden="true"><use href="#threads"/></svg><span>{{ site.data.comunes.audiencia.threads | escape }}<b><!--m:threads-->11.832<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://es.pinterest.com/animeveritas/"><svg aria-hidden="true"><use href="#pinterest"/></svg><span>{{ site.data.comunes.audiencia.pinterest | escape }}<b><!--m:pin-->671<!--/m--></b><small>{{ site.data.comunes.marca.pinterestAnime | escape }}</small></span></a>
+      <a href="https://www.facebook.com/triplexsolutio"><svg aria-hidden="true"><use href="#fb"/></svg><span>{{ site.data.comunes.audiencia.facebook | escape }}<b><!--m:fb-->180<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
     </div>
-    <button class="breakdown" type="button" aria-expanded="false" aria-controls="fuentes" hidden>Detalle de Instagram <svg aria-hidden="true"><use href="#chevron"/></svg></button><div id="fuentes">
-      <div><h3>Instagram · @triplexsolutio</h3>
-        <p>El <!--m:engagement-->7,56 %<!--/m--> mide las interacciones por visualización. Entre las <!--m:interactions-->59.739<!--/m--> interacciones hubo <!--m:likes-->42.155<!--/m--> me gusta, <!--m:saves-->9.963<!--/m--> guardados, <!--m:shares-->4.460<!--/m--> compartidos y <!--m:comments-->343<!--/m--> comentarios.</p>
-        <p>Fuente · Instagram vía <a class="partner" href="https://windsor.ai?fpr=triplexsolutio-89a67e" rel="sponsored" title="Enlace de afiliado de Windsor.ai">Windsor.ai</a>, del <!--m:period-->14 nov al 13 dic 2026<!--/m-->. Seguidores acumulados en seis perfiles a <!--m:followersDate-->14 dic 2026<!--/m-->.</p>
+    <button class="breakdown" type="button" aria-expanded="false" aria-controls="fuentes" hidden>{{ site.data.comunes.interfaz.detalleInstagram | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button><div id="fuentes">
+      <div><h3>{{ site.data.comunes.etiquetas.redes | escape }}</h3>
+        <p>{{ site.data.comunes.audiencia.el | escape }} <!--m:engagement-->7,56 %<!--/m--> {{ site.data.comunes.audiencia.mideLasInteraccionesPor | escape }} <!--m:interactions-->59.739<!--/m--> {{ site.data.comunes.audiencia.interaccionesHubo | escape }} <!--m:likes-->42.155<!--/m--> {{ site.data.comunes.audiencia.meGusta | escape }} <!--m:saves-->9.963<!--/m--> {{ site.data.comunes.audiencia.guardados | escape }} <!--m:shares-->4.460<!--/m--> {{ site.data.comunes.audiencia.compartidosY | escape }} <!--m:comments-->343<!--/m--> {{ site.data.comunes.audiencia.comentarios | escape }}</p>
+        <p>{{ site.data.comunes.audiencia.fuenteInstagramVia | escape }} <a class="partner" href="https://windsor.ai?fpr=triplexsolutio-89a67e" rel="sponsored" title="{{ site.data.comunes.audiencia.ayudaEnlaceDeAfiliadoDe | escape }}">{{ site.data.comunes.audiencia.fuente | escape }}</a>{{ site.data.comunes.audiencia.del | escape }} <!--m:period-->14 nov al 13 dic 2026<!--/m-->{{ site.data.comunes.audiencia.seguidoresAcumuladosEnSeis | escape }} <!--m:followersDate-->14 dic 2026<!--/m-->.</p>
       </div>
     </div>
   </section>
@@ -86,68 +92,68 @@
 
 <section id="colaboraciones" class="split">
     <div>
-      <p class="eyebrow">Tarifas de publicación</p><h2>Planifica tu campaña</h2><p>Elige las piezas que quieres publicar en mis perfiles. Al preparar el correo podrás añadir tu marca, el objetivo y las fechas.</p><p>Para encargar contenido para tus propios canales, <a class="partner" href="index.html#contacto">cuéntame tu proyecto</a>.</p><div class="direct"><a href="mailto:triplexsolutio@gmail.com?subject=Proyecto%20o%20consultor%C3%ADa"><svg aria-hidden="true"><use href="#email"/></svg>triplexsolutio@gmail.com</a>
-        <button id="copy" aria-label="Copiar correo" title="Copiar correo" hidden><svg aria-hidden="true"><use href="#copy-icon"/></svg></button><span id="feedback" aria-live="polite"></span>
+      <p class="eyebrow">{{ site.data.colaboraciones.tarifas.tarifasDePublicacion | escape }}</p><h2>{{ site.data.colaboraciones.tarifas.planificaTuCampana | escape }}</h2><p>{{ site.data.colaboraciones.tarifas.eligeLasPiezasQue | escape }}</p><p>{{ site.data.colaboraciones.tarifas.paraEncargarContenidoPara | escape }} <a class="partner" href="index.html#contacto">{{ site.data.colaboraciones.tarifas.cuentameTuProyecto | escape }}</a>.</p><div class="direct"><a href="mailto:{{ site.data.comunes.interfaz.correo | escape }}?subject={{ site.data.colaboraciones.tarifas.asuntoConsulta | url_encode | replace: '+', '%20' }}"><svg aria-hidden="true"><use href="#email"/></svg>{{ site.data.comunes.interfaz.correo | escape }}</a>
+        <button id="copy" aria-label="{{ site.data.colaboraciones.tarifas.ariaCopiarCorreo | escape }}" title="{{ site.data.colaboraciones.tarifas.ariaCopiarCorreo | escape }}" hidden><svg aria-hidden="true"><use href="#copy-icon"/></svg></button><span id="feedback" aria-live="polite"></span>
       </div>
     </div>
     <div class="quote" role="region" aria-labelledby="social-title">
-      <h3 id="social-title">Colaboraciones en redes</h3>
-      <p class="quote-intro">Calcula el precio de una campaña en mis redes sociales.</p>
-      <div class="tabs" role="group" aria-label="Tipo de campaña en redes" hidden>
-        <button type="button" aria-pressed="true">Pack recomendado</button>
-        <button type="button" aria-pressed="false">Campaña a medida</button>
+      <h3 id="social-title">{{ site.data.colaboraciones.tarifas.colaboracionesEnRedes | escape }}</h3>
+      <p class="quote-intro">{{ site.data.colaboraciones.tarifas.calculaElPrecioDe | escape }}</p>
+      <div class="tabs" role="group" aria-label="{{ site.data.colaboraciones.tarifas.ariaTipoDeCampanaEn | escape }}" hidden>
+        <button type="button" aria-pressed="true">{{ site.data.colaboraciones.tarifas.packRecomendado | escape }}</button>
+        <button type="button" aria-pressed="false">{{ site.data.colaboraciones.tarifas.campanaAMedida | escape }}</button>
       </div>
       <div id="pack">
-        <div><svg aria-hidden="true"><use href="#check"/></svg>1 reel o carrusel</div>
-        <div><svg aria-hidden="true"><use href="#check"/></svg>1 historia de 24 horas</div>
-        <div><svg aria-hidden="true"><use href="#check"/></svg>3 días en historias destacadas</div>
+        <div><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.colaboraciones.tarifas.n1ReelOCarrusel | escape }}</div>
+        <div><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.colaboraciones.tarifas.n1HistoriaDe24 | escape }}</div>
+        <div><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.colaboraciones.tarifas.n3DiasEnHistorias | escape }}</div>
       </div>
       <div id="custom" hidden></div>
       <div class="total">
-        <div><small>Presupuesto estimado</small>
-          <div class="price"><output aria-live="polite">336 €</output><s>420 €</s><span id="discount">−20 %</span></div>
+        <div><small>{{ site.data.colaboraciones.tarifas.presupuestoEstimado | escape }}</small>
+          <div class="price"><output aria-live="polite">{{ site.data.colaboraciones.tarifas.precioInicial | escape }}</output><s>{{ site.data.colaboraciones.tarifas.importeSinDescuento | escape }}</s><span id="discount">{{ site.data.colaboraciones.tarifas.descuento | escape }}</span></div>
         </div>
-        <a class="btn primary" id="mail" href="mailto:triplexsolutio@gmail.com?subject=Pack%20de%20colaboraci%C3%B3n%20en%20redes">Preparar correo <svg aria-hidden="true"><use href="#next"/></svg></a>
+        <a class="btn primary" id="mail" href="mailto:{{ site.data.comunes.interfaz.correo | escape }}?subject={{ site.data.colaboraciones.tarifas.asuntoPack | url_encode | replace: '+', '%20' }}">{{ site.data.comunes.navegacion.prepararCorreo | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
       </div>
     </div>
   </section>
 
 <section id="plataformas" aria-labelledby="platforms-title">
-    <h2 id="platforms-title">Plataformas de IA <span>con las que colaboro como partner</span></h2>
+    <h2 id="platforms-title">{{ site.data.comunes.partners.plataformasDeIa | escape }} <span>{{ site.data.comunes.partners.conLasQueColaboro | escape }}</span></h2>
     <ul class="platforms" role="list">
-      <li><a href="https://higgsfield.ai?fpr=triplex-475437" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://higgsfield.ai?fpr=triplex-475437" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#higgsfield"/></svg>
-        <span>Higgsfield</span>
+        <span>{{ site.data.comunes.partners.higgsfield | escape }}</span>
       </a></li>
-      <li><a href="https://imagineartinc.pxf.io/yZPMJW" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://imagineartinc.pxf.io/yZPMJW" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#imagineart"/></svg>
-        <span>ImagineArt</span>
+        <span>{{ site.data.comunes.partners.imagineart | escape }}</span>
       </a></li>
-      <li><a href="https://hailuoai.pxf.io/9V2gO0" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://hailuoai.pxf.io/9V2gO0" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#hailuo"/></svg>
-        <span>Hailuo AI</span>
+        <span>{{ site.data.comunes.partners.hailuoAi | escape }}</span>
       </a></li>
-      <li><a href="https://go.syntx.ai/triplexsolutio" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://go.syntx.ai/triplexsolutio" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#syntx"/></svg>
-        <span>Syntx</span>
+        <span>{{ site.data.comunes.partners.syntx | escape }}</span>
       </a></li>
-      <li><svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#picsart"/></svg>Picsart</li>
-      <li><svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#aireel"/></svg>AIReel</li>
-      <li><a href="https://domoaipteltd.pxf.io/QYXxBo" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#picsart"/></svg>{{ site.data.comunes.partners.picsart | escape }}</li>
+      <li><svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#aireel"/></svg>{{ site.data.comunes.partners.aireel | escape }}</li>
+      <li><a href="https://domoaipteltd.pxf.io/QYXxBo" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#domoai"/></svg>
-        <span>DomoAI</span>
+        <span>{{ site.data.comunes.partners.domoai | escape }}</span>
       </a></li>
-      <li><a href="https://tuttifrutti.app/?ref=DSHQ5NTN" rel="sponsored noopener" target="_blank" title="Enlace de afiliado">
+      <li><a href="https://tuttifrutti.app/?ref=DSHQ5NTN" rel="sponsored noopener" target="_blank" title="{{ site.data.comunes.etiquetas.afiliado | escape }}">
         <svg class="mark" aria-hidden="true"><use href="art/plataformas.svg#tuttifrutti"/></svg>
-        <span>TuttiFrutti</span>
+        <span>{{ site.data.comunes.partners.tuttifrutti | escape }}</span>
       </a></li>
     </ul>
   </section>
 
 
 </main><footer id="pie" class="wrap">
-  <a href="#inicio" class="brand"><img src="art/triplexsolutio.webp" width="32" height="32" alt="">TriplexSolutio</a>
-  <a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="politica-cookies.html">Cookies</a>
-  <p>Todo esto lo hago como hobby porque me gusta enseñar lo que sé y echar una mano a quien lo necesite, a buen precio :)</p>
+  <a href="#inicio" class="brand"><img src="art/triplexsolutio.webp" width="32" height="32" alt="">{{ site.data.comunes.interfaz.triplexsolutio | escape }}</a>
+  <a href="aviso-legal.html">{{ site.data.comunes.pie.aviso | escape }}</a><a href="privacidad.html">{{ site.data.comunes.pie.privacidad | escape }}</a><a href="politica-cookies.html">{{ site.data.comunes.pie.cookies | escape }}</a>
+  <p>{{ site.data.comunes.pie.descripcion | escape }}</p>
 </footer>
 </body></html>

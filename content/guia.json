@@ -1,0 +1,50 @@
+{
+  "local": {
+    "aviso": "Prueba local sin envío ni registro real.",
+    "boton": "Probar envío",
+    "listo": "Correo de prueba listo",
+    "descargar": "Descargar el correo de prueba con el PDF"
+  },
+  "interfaz": {
+    "bandeja": "Revisa tu bandeja de entrada o la carpeta de spam.",
+    "verificar": "Completa la verificación de abajo",
+    "correoInvalido": "Revisa tu dirección de correo",
+    "correoVacio": "Escribe tu correo para recibir la guía",
+    "preparando": "Preparando tu guía…",
+    "enviando": "Enviando la guía…",
+    "verificacionPendiente": "Verificación pendiente",
+    "reintentar": "Pulsa para volver a intentarlo.",
+    "esperaUnosMinutos": "Espera unos minutos",
+    "vuelveAIntentarloMas": "Vuelve a intentarlo más tarde.",
+    "yaEnviada": "Ya te enviamos la guía",
+    "limite": "Un envío cada 24 h.",
+    "solicitudRecibida": "Solicitud recibida",
+    "espera": "Revisa tu correo y la carpeta de spam en unos minutos.",
+    "enviada": "¡Guía enviada!",
+    "envioSinConfirmar": "Envío sin confirmar",
+    "errorVerificacion": "No se pudo verificar la solicitud"
+  },
+  "portada": {
+    "nombre": "Guía gratuita de IA",
+    "titulo": "Aprende a crear con IA",
+    "destacado": "en 7 días.",
+    "boton": "Recibir la guía",
+    "email": "Tu correo electrónico",
+    "etiqueta": "Recibe el enlace y el PDF adjunto por email",
+    "aviso": "Guardaré tu correo solo para gestionar el envío de la guía.",
+    "altGokuEnEstiloAnime": "Goku en estilo anime, realista y CGI",
+    "altFichaDeGokuCon": "Ficha de Goku con retrato y vistas de frente, perfil y espalda",
+    "altCuatroPlanosDeLa": "Cuatro planos de la escena de Goku y la mariposa junto al lago",
+    "ariaEjemplosDeLaGuia": "Ejemplos de la guía",
+    "tresEstilos": "Tres estilos",
+    "ficha": "Ficha",
+    "guionGrafico": "Guion gráfico",
+    "dias13": "Días 1–3",
+    "disenaTuPersonajeY": "Diseña tu personaje y crea las imágenes.",
+    "dias46": "Días 4–6",
+    "pasaDelGuionAl": "Pasa del guion al vídeo animado.",
+    "dia7": "Día 7",
+    "publicaYAnalizaLos": "Publica y analiza los resultados.",
+    "descripcion": "¿Cómo sería Goku en la vida real? Te enseño a crear sus imágenes, animar una escena y preparar un carrusel y un reel para tus redes."
+  }
+}

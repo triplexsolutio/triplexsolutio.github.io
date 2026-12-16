@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {handle,route} from './envio.mjs';
+import emails from '../content/emails.json' with {type:'json'};
+import {escapeHtml} from '../ops/escape.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 const pdf=await readFile(new URL('../muestras/guia-ia.pdf',import.meta.url));
@@ -52,16 +54,17 @@ async function run({address='Ejemplo@example.org',origin=url,turnstile=true,read
     assert.equal(u,'https://api.brevo.com/v3/smtp/email');
     assert.equal(data.to[0].email,address.trim().toLowerCase());
     assert.equal(data.sender.id,1);
-    assert.equal(data.subject,'Tu guía gratuita para crear con IA en 7 días');
+    assert.equal(data.subject,emails.guia.asunto);
     assert.equal(data.attachment.length,1);
     assert.equal(data.attachment[0].name,'Guia-IA-TriplexSolutio.pdf');
     for (const body of [data.textContent,data.htmlContent]) {
-      assert(body.includes(publicPdf) && body.includes('Abrir la guía en PDF'));
-      assert(body.includes('Tu plan de 7 días') && body.includes('PDF adjunto'));
+      const format=body===data.htmlContent ? escapeHtml : value=>value;
+      assert(body.includes(publicPdf) && body.includes(format(emails.guia.abrirPdf)));
+      assert(body.includes(format(emails.guia.plan)) && body.includes(format(emails.guia.adjunto)));
       assert(body.includes('https://animeveritas.com/') && body.includes('https://www.instagram.com/triplexsolutio/'));
       assert.doesNotMatch(body,/Soy Carlos|127\.0\.0\.1|localhost/i);
       assert.equal(body.includes(publicGuide),destination===publicGuide);
-      assert.equal(body.split('Ver la guía online').length-1,destination===publicGuide?2:0);
+      assert.equal(body.split(format(emails.guia.verOnline)).length-1,destination===publicGuide?2:0);
     }
     assert.equal(data.htmlContent.split('class="day"').length-1,7);
     assert(data.htmlContent.includes(url+'/art/triplexsolutio.webp'));

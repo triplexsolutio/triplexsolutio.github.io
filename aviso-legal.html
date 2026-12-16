@@ -1,14 +1,17 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aviso legal · TriplexSolutio</title><link rel="stylesheet" href="site.css"></head>
-<body class="legal"><main><a href="index.html">← TriplexSolutio</a><h1>Aviso legal</h1>
-  <p>Titular: TriplexSolutio. Contacto: <a href="mailto:triplexsolutio@gmail.com">triplexsolutio@gmail.com</a>. Sitio web personal dedicado a desarrollo web, IA y anime.</p>
-  <h2>Propiedad intelectual</h2>
-  <p>Los contenidos propios est&aacute;n licenciados al titular. Las marcas y contenidos de terceros pertenecen a sus propietarios y se usan con fines informativos. No se permite su reproducci&oacute;n no autorizada.</p>
-  <h2>Uso permitido</h2>
-  <p>El usuario se compromete a hacer un uso l&iacute;cito, sin difundir contenido il&iacute;cito, da&ntilde;ino, difamatorio o que infrinja derechos de autor.</p>
-  <h2>Enlaces</h2>
-  <p>Los enlaces a terceros se ofrecen para conveniencia. No controlamos ni respondemos por su contenido. Evitamos enlazar a material que infrinja derechos.</p>
-  <h2>Responsabilidad</h2>
-  <p>El titular no garantiza disponibilidad continua ni ausencia de errores, aunque se intentar&aacute; mantener el servicio. El uso del sitio es bajo tu propio riesgo.</p>
+<title>{{ site.data.legales.legal.titulo | escape }}</title><link rel="stylesheet" href="site.css"></head>
+<body class="legal"><main><a href="index.html">{{ site.data.comunes.marca.volver | escape }}</a><h1>{{ site.data.comunes.pie.aviso | escape }}</h1>
+  <p>{{ site.data.legales.legal.titularTriplexsolutioContacto | escape }} <a href="mailto:{{ site.data.comunes.interfaz.correo | escape }}">{{ site.data.comunes.interfaz.correo | escape }}</a>{{ site.data.legales.legal.sitioWebPersonalDedicado | escape }}</p>
+  <h2>{{ site.data.legales.legal.propiedadIntelectual | escape }}</h2>
+  <p>{{ site.data.legales.legal.losContenidosPropiosEstan | escape }}</p>
+  <h2>{{ site.data.legales.legal.usoPermitido | escape }}</h2>
+  <p>{{ site.data.legales.legal.elUsuarioSeCompromete | escape }}</p>
+  <h2>{{ site.data.legales.legal.enlaces | escape }}</h2>
+  <p>{{ site.data.legales.legal.losEnlacesATerceros | escape }}</p>
+  <h2>{{ site.data.legales.legal.responsabilidad | escape }}</h2>
+  <p>{{ site.data.legales.legal.elTitularNoGarantiza | escape }}</p>
   </main></body></html>

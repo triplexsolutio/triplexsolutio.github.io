@@ -1,4 +1,6 @@
+'use strict';
 {
+  const ui = JSON.parse(document.querySelector('meta[name="ui-comunes"]').content);
   const audience = document.querySelector('#audiencia');
   const profiles = audience.querySelector('.profiles');
   const links = [...profiles.querySelectorAll('a')];
@@ -21,8 +23,8 @@
     audience.dataset.layout = variant;
     if (variant === 'B') {
       const anime = links.filter(a => a.href.includes('animeveritas'));
-      profiles.replaceChildren(group('TriplexSolutio',links.filter(a => !anime.includes(a))),
-        group('AnimeVeritas',anime));
+      profiles.replaceChildren(group(ui.triplexsolutio,links.filter(a => !anime.includes(a))),
+        group(ui.animeveritas,anime));
     } else {
       profiles.replaceChildren(...links);
     }

@@ -1,0 +1,16 @@
+# GitHub Pages builds the root branch with Jekyll. Cloudflare uses build.mjs.
+data_dir: content
+exclude:
+  - content
+  - ops
+  - functions
+  - guia
+  - build.mjs
+  - wrangler.jsonc
+  - README.md
+  - DESIGN.md
+  - propuestas/node_modules
+  - propuestas/preview
+  - dist
+  - work
+  - outputs

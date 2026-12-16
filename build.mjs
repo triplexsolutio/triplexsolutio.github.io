@@ -1,4 +1,5 @@
-import { mkdirSync, copyFileSync, readFileSync, statSync } from 'node:fs';
+import { mkdirSync, copyFileSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { renderPage } from './ops/contenido.mjs';
 const files = [
   'colaboraciones.html','audiencia.js','comunidad.css','comunidad.js','estudio.css','estudio.js',
   'guia.css','guia.js','interfaz.css','paleta.css','portada.css','portada.js','trabajos.css',
@@ -26,12 +27,12 @@ mkdirSync('dist/art',{recursive:true});
 mkdirSync('dist/propuestas',{recursive:true});
 for (const file of files) {
   if(file.endsWith('.html')){
-    const html = readFileSync(file,'utf8');
+    const html = renderPage(readFileSync(file,'utf8'),file);
     if(/<script(?! type="application\/ld\+json"| defer src="(?:audiencia|comunidad|estudio|guia|portada|estimate|traffic|automatizacion-redes-sociales|propuestas\/escena)\.js(?:\?v=\d+)?")/i.test(html)) throw Error('Unexpected script');
     for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if(!/^(https:|mailto:|#)/.test(url) && !files.includes(url.split(/[?#]/)[0])) throw Error(url);
     }
-  }
-  copyFileSync(file,'dist/'+file);
+    writeFileSync('dist/'+file,html);
+  } else copyFileSync(file,'dist/'+file);
 }
-console.log(files.length, 'files, bytes:',files.reduce((sum,f)=>sum+statSync(f).size,0));
+console.log(files.length, 'files, bytes:',files.reduce((sum,f)=>sum+statSync('dist/'+f).size,0));

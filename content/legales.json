@@ -1,0 +1,32 @@
+{
+  "legal": {
+    "titulo": "Aviso legal · TriplexSolutio",
+    "titularTriplexsolutioContacto": "Titular: TriplexSolutio. Contacto:",
+    "sitioWebPersonalDedicado": ". Sitio web personal dedicado a desarrollo web, IA y anime.",
+    "propiedadIntelectual": "Propiedad intelectual",
+    "losContenidosPropiosEstan": "Los contenidos propios están licenciados al titular. Las marcas y contenidos de terceros pertenecen a sus propietarios y se usan con fines informativos. No se permite su reproducción no autorizada.",
+    "usoPermitido": "Uso permitido",
+    "elUsuarioSeCompromete": "El usuario se compromete a hacer un uso lícito, sin difundir contenido ilícito, dañino, difamatorio o que infrinja derechos de autor.",
+    "enlaces": "Enlaces",
+    "losEnlacesATerceros": "Los enlaces a terceros se ofrecen para conveniencia. No controlamos ni respondemos por su contenido. Evitamos enlazar a material que infrinja derechos.",
+    "responsabilidad": "Responsabilidad",
+    "elTitularNoGarantiza": "El titular no garantiza disponibilidad continua ni ausencia de errores, aunque se intentará mantener el servicio. El uso del sitio es bajo tu propio riesgo."
+  },
+  "privacidad": {
+    "titulo": "Privacidad · TriplexSolutio",
+    "triplexsolutioEsResponsableDel": "TriplexSolutio es responsable del tratamiento de tus datos. Al visitar la web, el servicio de alojamiento recibe datos técnicos, como tu dirección IP, para mostrarte la página.",
+    "alSolicitarLaGuia": "Al solicitar la guía, das tu consentimiento para que guarde tu dirección de correo y te envíe el enlace y el PDF adjunto. La solicitud no te suscribe a ningún boletín ni a mensajes publicitarios.",
+    "losProveedoresDeAlojamiento": "Los proveedores de alojamiento, seguridad y correo electrónico procesan los datos necesarios para comprobar que la solicitud es legítima, registrarla y entregar la guía.",
+    "conservoTuDireccionSolo": "Conservo tu dirección solo mientras sea necesaria para atender tu solicitud y resolver posibles problemas de entrega.",
+    "tusDerechos": "Tus derechos",
+    "puedesRetirarTuConsentimiento": "Puedes retirar tu consentimiento o solicitar el acceso, la rectificación o la eliminación de tus datos escribiendo a",
+    "tambienPuedesPresentarUna": ". También puedes presentar una reclamación ante la",
+    "agenciaEspanolaDeProteccion": "Agencia Española de Protección de Datos",
+    "volverALaGuia": "Volver a la guía",
+    "siMeEscribesUsare": "Si me escribes, usaré tu dirección y el contenido del mensaje para responderte."
+  },
+  "cookies": {
+    "titulo": "Cookies · TriplexSolutio",
+    "estaPaginaNoInstala": "Esta página no instala cookies propias ni utiliza almacenamiento local. Las imágenes se sirven desde el propio sitio. Las redes sociales y AnimeVeritas aplican sus propias políticas cuando sigues sus enlaces."
+  }
+}
