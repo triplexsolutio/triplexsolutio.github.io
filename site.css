@@ -227,6 +227,7 @@ footer p {width:100%;font-size:12px;line-height:1.55;color:var(--muted);text-wra
 .legal a {color:var(--cyan);overflow-wrap:anywhere}
 .legal h1 {margin:36px 0;font-size:clamp(42px,6vw,66px)}
 .legal h2 {margin:28px 0 12px;font-size:24px}
+.legal p+p {margin-top:14px}
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
   * {transition:none!important}
