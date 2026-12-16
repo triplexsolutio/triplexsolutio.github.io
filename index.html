@@ -23,7 +23,7 @@
 <link rel="stylesheet" media="screen" href="propuestas/escena.css?v=1">
 <link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="estudio.css?v=7"><link rel="stylesheet" href="trabajos.css?v=4"><script defer src="traffic.js"></script><script defer src="propuestas/escena.js?v=4"></script><script defer src="audiencia.js"></script><script defer src="estudio.js?v=4"></script><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js"></script>
 <link rel="stylesheet" href="portada.css?v=2"><script defer src="portada.js?v=2"></script>
-<link rel="stylesheet" href="guia.css"><script defer src="guia.js?v=2"></script></head>
+<link rel="stylesheet" href="guia.css?v=2"><script defer src="guia.js?v=3"></script></head>
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icons">
   <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -312,11 +312,13 @@
       <label for="guia-correo">Recibe el enlace y el PDF adjunto por email</label>
       <div class="guide-fields">
         <input id="guia-correo" type="email" name="email" autocomplete="email" required maxlength="254" placeholder="Tu correo electrónico" aria-describedby="guia-info">
-        <button class="btn primary" type="submit"><svg aria-hidden="true"><use href="#email"/></svg> Recibir la guía</button>
+        <button class="btn primary" type="submit" aria-live="polite" aria-atomic="true">
+          <span class="guide-label"><svg aria-hidden="true"><use href="#email"/></svg><span>Recibir la guía</span></span>
+          <span class="guide-detail"></span>
+        </button>
       </div>
       <div id="guia-check"></div>
       <small id="guia-info">Guardaré tu correo solo para gestionar el envío de la guía. <a href="privacidad.html#guia">Privacidad</a></small>
-      <p class="guide-status" role="status"></p>
     </form>
   </div>
 </section>

@@ -13,84 +13,111 @@
   const form = section.querySelector('form');
   const send = form.querySelector('button');
   const email = form.querySelector('input');
-  const status = form.querySelector('[role=status]');
-  const api = form.action;
-  const label = send.lastChild.textContent;
-  const verifying = 'Espera a que termine la verificación y pulsa «Recibir la guía».';
-  let widget, token, ready;
-  function message(text,error = false) {
-    status.dataset.error = String(error);
-    status.textContent = text;
+  const label = send.querySelector('.guide-label span');
+  const icon = send.querySelector('use');
+  const detail = send.querySelector('.guide-detail');
+  const check = form.querySelector('#guia-check');
+  const idle = label.textContent;
+  const inbox = 'Revisa tu bandeja de entrada o la carpeta de spam.';
+  let ready;
+
+  function display(state,title,help='') {
+    send.dataset.state=state;
+    send.toggleAttribute('data-detail',!!help);
+    send.setAttribute('aria-disabled',String(state==='busy'||state==='done'));
+    icon.setAttribute('href',state==='done'?'#check':'#email');
+    label.textContent=title;
+    detail.textContent=help;
   }
+
   async function prepare() {
-    const result = await fetch(api,{signal:AbortSignal.timeout(8000)});
+    const result = await fetch(form.action,{signal:AbortSignal.timeout(8000)});
     if (!result.ok) throw Error();
     const {sitekey} = await result.json();
     if (!sitekey) throw Error();
-    await new Promise((resolve,reject) => {
+    if (!window.turnstile) await new Promise((resolve,reject) => {
       const script = document.createElement('script');
-      script.onload = resolve;
-      script.onerror = reject;
+      const timer=setTimeout(()=>{script.remove();reject(Error('timeout'))},12000);
+      script.onload=()=>{clearTimeout(timer);resolve()};
+      script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('script'))};
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       document.head.append(script);
     });
-    widget = window.turnstile.render('#guia-check',{
-      sitekey, action:'guia_ia',theme:'dark',size:'flexible',
-      callback:value=>{
-        token=value;
-        if (status.textContent===verifying) message('');
-      },
-      'expired-callback':()=>{token=null},
-      'error-callback':()=>{token=null;message('No se pudo completar la verificación. Recarga la página.',true)}
-    });
+    return sitekey;
   }
-  const warmup = () => ready ??= prepare().then(()=>true).catch(()=>{ready=null;return false});
+  const warmup = () => ready ??= prepare().catch(()=>{ready=null;return null});
+
+  // Each submit gets a fresh token. Clear the widget before showing the mail result.
+  async function verify(sitekey) {
+    let widget, timer;
+    try {
+      return await new Promise((resolve,reject)=>{
+        const fail=()=>reject(Error('verification'));
+        timer=setTimeout(fail,120000);
+        widget=window.turnstile.render(check,{
+          sitekey, action:'guia_ia',theme:'dark',size:'flexible',
+          appearance:'interaction-only', retry:'never', 'response-field':false,
+          callback:resolve,
+          'before-interactive-callback':()=>{
+            check.setAttribute('data-interactive','');
+            display('busy','Completa la verificación de abajo');
+          },
+          'expired-callback':fail,'timeout-callback':fail,
+          'error-callback':()=>{fail();return true}
+        });
+      });
+    } finally {
+      clearTimeout(timer);
+      if (widget!=null) window.turnstile.remove(widget);
+      check.removeAttribute('data-interactive');
+    }
+  }
+
   email.addEventListener('focus',warmup);
-  email.addEventListener('input',()=>message(''));
+  email.addEventListener('input',()=>{
+    if (!email.readOnly && send.dataset.state!=='idle') display('idle',idle);
+  });
+  email.addEventListener('invalid',event=>{
+    event.preventDefault();
+    display('error',email.value?'Revisa tu dirección de correo':'Escribe tu correo para recibir la guía');
+    email.focus();
+  });
   form.addEventListener('submit',async event=>{
     event.preventDefault();
-    if (send.disabled) return;
+    if (send.getAttribute('aria-disabled')==='true') return;
     const address=email.value.trim();
-    send.disabled=true;
     email.readOnly=true;
-    send.lastChild.textContent=' Preparando…';
-    message('');
-
-    let tried=false;
+    display('busy','Preparando tu guía…');
+    let sending=false;
     try {
-      if (!await warmup()) throw Error();
-      if (!token) {
-        message(verifying);
-        return;
-      }
-      tried=true;
-      const response=await fetch(api,{
+      const sitekey=await warmup();
+      if (!sitekey) throw Error();
+      const token=await verify(sitekey);
+      if (!token) throw Error();
+      sending=true;
+      display('busy','Enviando la guía…');
+      const response=await fetch(form.action,{
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({email:address,token}),signal:AbortSignal.timeout(26000)
       });
-      if (response.status===400) return message('Revisa la dirección de correo.',true);
-      if (response.status===403) return message('Vuelve a completar la verificación.',true);
-      if (response.status===429) return message('Espera unos minutos antes de volver a intentarlo.',true);
+      if (response.status===400) return display('error','Revisa tu dirección de correo');
+      if (response.status===403) return display('error','Verificación pendiente','Pulsa para volver a intentarlo.');
+      if (response.status===429) return display('error','Espera unos minutos','Vuelve a intentarlo más tarde.');
       if (!response.ok) throw Error();
       const data=await response.json();
       if (data.alreadySent) {
-        message('Ya te hemos enviado la guía en las últimas 24 horas. Revisa tu bandeja de entrada o la carpeta de spam.');
-        return;
+        return display('done','Ya te enviamos la guía',inbox+' Un envío cada 24 h.');
       }
       if (data.pending) {
-        message('Ya hemos recibido tu solicitud. Revisa tu bandeja de entrada o la carpeta de spam en unos minutos.');
-        return;
+        return display('done','Solicitud recibida','Revisa tu correo y la carpeta de spam en unos minutos.');
       }
       if (!data.accepted) throw Error();
-      message('¡Listo! Revisa tu bandeja de entrada y la carpeta de spam.');
       form.reset();
+      display('done','¡Guía enviada!',inbox);
     } catch {
-      message('No se ha podido confirmar el envío. Inténtalo más tarde o escríbeme a triplexsolutio@gmail.com.',true);
+      display('error',sending?'Envío sin confirmar':'No se pudo verificar la solicitud','Pulsa para volver a intentarlo.');
     } finally {
-      send.disabled=false;
       email.readOnly=false;
-      send.lastChild.textContent=label;
-      if (tried && widget!=null) {token=null;window.turnstile.reset(widget)}
     }
   });
 }
