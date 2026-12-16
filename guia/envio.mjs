@@ -1,5 +1,6 @@
 // Shared by the Pages Function and the offline mail preview.
 import {guideEmail} from './correo.mjs';
+import {reserve} from './limite.mjs';
 
 export const route = '/api/guia-gratuita-ia';
 const guideUrl = 'https://animeveritas.com/guide-to-using-ai';
@@ -37,10 +38,10 @@ async function verify(request,env,token,transport) {
   return data.success===true && data.action==='guia_ia' && data.hostname===new URL(request.url).hostname;
 }
 
-export async function handle({request,env}, transport=fetch) {
+export async function handle({request,env}, transport=fetch, now=Date.now) {
   const url = new URL(request.url);
   const preview = url.origin==='http://127.0.0.1:8078' && env.LOCAL_MAIL_PREVIEW===true;
-  if (!preview && (!env.BREVO_API_KEY || !env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY ||
+  if (!preview && (!env.GUIDE_DB || !env.BREVO_API_KEY || !env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY ||
       ![guideUrl,publicPdf].includes(env.GUIDE_PUBLIC_URL) || url.protocol!=='https:')) return json(503);
   if (request.method==='GET') return json(200,{sitekey:env.TURNSTILE_SITE_KEY});
   if (request.method!=='POST') return json(405);
@@ -56,8 +57,15 @@ export async function handle({request,env}, transport=fetch) {
   } catch {return json(400)}
   const email=typeof input?.email==='string'?input.email.trim().toLowerCase():'';
   if (!email || email.length>254 || !/^[^\s@<>(),;:"\\]+@(?:[a-z0-9-]+\.)+[a-z]{2,63}$/i.test(email)) return json(400);
+  let reservation, release=false;
   try {
-    if (!preview && !await verify(request,env,input.token,transport)) return json(403);
+    if (!preview) {
+      if (!await verify(request,env,input.token,transport)) return json(403);
+      reservation=await reserve(env.GUIDE_DB,email,now);
+      if (reservation.state==='sent') return json(200,{alreadySent:true});
+      if (reservation.state!=='reserved') return json(200,{pending:true});
+      release=true;
+    }
     const pdf=await env.ASSETS.fetch(new URL(pdfPath,url));
     if (!pdf.ok) throw Error('pdf');
     const payload=mail(email,preview?'http://127.0.0.1:3027/guide-to-using-ai':env.GUIDE_PUBLIC_URL,encodePdf(new Uint8Array(await pdf.arrayBuffer())));
@@ -68,9 +76,18 @@ export async function handle({request,env}, transport=fetch) {
     });
     const contact=await post('contacts',{email,listIds:[10],updateEnabled:true});
     if (!contact.ok) return json(contact.status===429?429:502);
+    await reservation.dispatch();
+    release=false;
     const result=await post('smtp/email',payload);
-    if (!result.ok) return json(result.status===429?429:502);
+    if (!result.ok) {
+      release=true;
+      return json(result.status===429?429:502);
+    }
     if (!(await result.json()).messageId) return json(502);
+    await reservation.confirm();
     return json(202,{accepted:true});
   } catch {return json(502)}
+  finally {
+    if (release) await reservation.release().catch(()=>console.error('Guide reservation cleanup failed'));
+  }
 }

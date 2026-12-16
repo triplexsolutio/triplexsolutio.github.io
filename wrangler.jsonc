@@ -4,6 +4,13 @@
   "pages_build_output_dir": "./dist",
   "env": {
     "production": {
+      "d1_databases": [
+        {
+          "binding": "GUIDE_DB",
+          "database_name": "triplexsolutio-guia",
+          "database_id": "01765095-fd29-489d-8f21-dd19c322ff15"
+        }
+      ],
       "vars": {
         "TURNSTILE_SITE_KEY": "0x4AAAAAAGykVFSKEd1OxPa9",
         "GUIDE_PUBLIC_URL": "https://triplexsolutio.pages.dev/muestras/guia-ia.pdf"

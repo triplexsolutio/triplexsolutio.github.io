@@ -22,4 +22,6 @@ La compilación habitual usa el módulo local ya generado en `art/globo.js`. Si 
 
 ## Guía de IA
 
-La sección `#guia-gratuita-ia` registra solicitudes en la lista 10 de Brevo. Cada solicitud válida recibe un correo transaccional del remitente 1 y el archivo `muestras/guia-ia.pdf`. Una vez publicada la versión interactiva, cambia `GUIDE_PUBLIC_URL` a `https://animeveritas.com/guide-to-using-ai`. Comprueba los dos destinos y los casos de error con `node --test guia/envio.test.mjs`.
+La sección `#guia-gratuita-ia` registra solicitudes en la lista 10 de Brevo. El remitente 1 envía `muestras/guia-ia.pdf` una vez por dirección cada 24 horas desde la aceptación del mensaje. Una vez publicada la versión interactiva, cambia `GUIDE_PUBLIC_URL` a `https://animeveritas.com/guide-to-using-ai`.
+
+La función usa el enlace D1 `GUIDE_DB` de producción. En una instalación nueva, ejecuta `guia/limite.sql` antes de desplegar. La tabla almacena una huella SHA-256 de la dirección normalizada, el identificador del intento, su estado y el vencimiento. Cada solicitud verificada limpia los registros caducados. Los rechazos explícitos liberan la reserva. Si se pierde la respuesta del envío, se conserva la reserva para evitar duplicados. Las pruebas locales se ejecutan con Node 24 y `node --test guia/envio.test.mjs`.

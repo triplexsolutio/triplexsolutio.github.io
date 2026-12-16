@@ -73,6 +73,14 @@
       if (response.status===429) return message('Espera unos minutos antes de volver a intentarlo.',true);
       if (!response.ok) throw Error();
       const data=await response.json();
+      if (data.alreadySent) {
+        message('Ya te hemos enviado la guía en las últimas 24 horas. Revisa tu bandeja de entrada o la carpeta de spam.');
+        return;
+      }
+      if (data.pending) {
+        message('Ya hemos recibido tu solicitud. Revisa tu bandeja de entrada o la carpeta de spam en unos minutos.');
+        return;
+      }
       if (!data.accepted) throw Error();
       message('¡Listo! Revisa tu bandeja de entrada y la carpeta de spam.');
       form.reset();
