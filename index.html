@@ -220,6 +220,8 @@ layout: null
  <div class="players">
  <div class="film" id="film-freezer" >
  <video controls playsinline preload="none" poster="muestras/freezer.jpg" src="muestras/freezer.mp4" aria-label="{{ site.data.home.videos.ariaFreezer | escape }}"></video>
+ </div><div class="film" id="film-hermanos" hidden>
+ <video controls playsinline preload="none" poster="muestras/hermanos.jpg" src="muestras/hermanos.mp4" aria-label="{{ site.data.home.videos.dosContraUno | escape }}"></video>
  </div><div class="film" id="film-nito" hidden>
  <video controls playsinline preload="none" poster="muestras/nito.jpg" src="muestras/nito.mp4" aria-label="{{ site.data.home.videos.ariaPunchYElPinguino | escape }}"></video>
  </div><div class="film" id="film-jardinero" hidden>
@@ -229,9 +231,15 @@ layout: null
  </div>
  <div class="film-info">
  <div class="micro">{{ site.data.home.videos.videosConIa | escape }}</div>
- <div class="synopsis" data-synopsis="freezer" ><h3>{{ site.data.home.videos.ariaFreezer | escape }}</h3><p>{{ site.data.home.videos.descripcionFreezer | escape }}</p></div><div class="synopsis" data-synopsis="nito" hidden><h3>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</h3><p>{{ site.data.home.videos.descripcionPunch | escape }}</p></div><div class="synopsis" data-synopsis="jardinero" hidden><h3>{{ site.data.home.videos.elJardineroRobot | escape }}</h3><p>{{ site.data.home.videos.descripcionJardinero | escape }}</p></div>
+ <div class="synopsis" data-synopsis="freezer"><h3>{{ site.data.home.videos.ariaFreezer | escape }}</h3><p>{{ site.data.home.videos.descripcionFreezer | escape }}</p></div>
+ <div class="synopsis" data-synopsis="hermanos" hidden><h3>{{ site.data.home.videos.dosContraUno | escape }}</h3><p>{{ site.data.home.videos.descripcionHermanos | escape }}</p></div>
+ <div class="synopsis" data-synopsis="nito" hidden><h3>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</h3><p>{{ site.data.home.videos.descripcionPunch | escape }}</p></div>
+ <div class="synopsis" data-synopsis="jardinero" hidden><h3>{{ site.data.home.videos.elJardineroRobot | escape }}</h3><p>{{ site.data.home.videos.descripcionJardinero | escape }}</p></div>
  <div class="playlist" role="group" aria-label="{{ site.data.home.videos.ariaSeleccionarVideo | escape }}">
- <button data-film="freezer" aria-controls="film-freezer" aria-pressed="true"><img src="muestras/freezer.jpg" alt=""><span><b>{{ site.data.home.videos.ariaFreezer | escape }}</b><small>{{ site.data.home.videos.accion30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button><button data-film="nito" aria-controls="film-nito" aria-pressed="false"><img src="muestras/nito.jpg" alt=""><span><b>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</b><small>{{ site.data.home.videos.cortometraje30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button><button data-film="jardinero" aria-controls="film-jardinero" aria-pressed="false"><img src="muestras/horizontal.jpg" alt=""><span><b>{{ site.data.home.videos.elJardineroRobot | escape }}</b><small>{{ site.data.home.videos.deHorizontalAVertical | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="freezer" aria-controls="film-freezer" aria-pressed="true"><img src="muestras/freezer.jpg" alt=""><span><b>{{ site.data.home.videos.ariaFreezer | escape }}</b><small>{{ site.data.home.videos.accion30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="hermanos" aria-controls="film-hermanos" aria-pressed="false"><img src="muestras/hermanos-miniatura.jpg" alt=""><span><b>{{ site.data.home.videos.dosContraUno | escape }}</b><small>{{ site.data.home.videos.combateAnime45S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="nito" aria-controls="film-nito" aria-pressed="false"><img src="muestras/nito.jpg" alt=""><span><b>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</b><small>{{ site.data.home.videos.cortometraje30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="jardinero" aria-controls="film-jardinero" aria-pressed="false"><img src="muestras/horizontal.jpg" alt=""><span><b>{{ site.data.home.videos.elJardineroRobot | escape }}</b><small>{{ site.data.home.videos.deHorizontalAVertical | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
  </div>
  <div class="more"><a id="film-service" data-service="3" href="#servicios">{{ site.data.servicios.video.nombre | escape }}</a><a href="https://animeveritas.com/skills/video-horizontal-to-vertical" id="explicacion" hidden>{{ site.data.home.videos.verElProceso | escape }}</a></div>
  </div>

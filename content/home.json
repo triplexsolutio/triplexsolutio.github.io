@@ -89,6 +89,7 @@
   },
   "videos": {
     "ariaFreezer": "Freezer",
+    "dosContraUno": "Dos contra uno",
     "ariaPunchYElPinguino": "Punch y el pingüino solitario",
     "ariaElJardineroRobotEn": "El jardinero robot en horizontal",
     "planoOriginal": "Plano original",
@@ -99,10 +100,12 @@
     "elJardineroRobot": "El jardinero robot",
     "ariaSeleccionarVideo": "Seleccionar vídeo",
     "accion30S": "Acción · 30 s",
+    "combateAnime45S": "Combate anime · 45 s",
     "cortometraje30S": "Cortometraje · 30 s",
     "deHorizontalAVertical": "De horizontal a vertical · 10 s",
     "verElProceso": "Ver el proceso",
     "descripcionFreezer": "Una pelea bajo la lluvia. El montaje alterna planos generales y primeros planos para que puedas seguir la acción incluso en los cortes más rápidos.",
+    "descripcionHermanos": "He usado Kling 4.5 Preview para crear este vídeo en el que dos hermanos luchan juntos contra un mismo rival. Me parece increíble la naturalidad que consigue el modelo en cada gesto y cada golpe. El combate parece sacado de un anime dibujado a mano por un equipo de animadores.",
     "descripcionPunch": "Punch, el pequeño macaco japonés que abrazaba a su peluche, falleció el 11 de diciembre de 2026. Como homenaje, he imaginado que se une al pingüino que se alejó de su colonia para caminar solo hacia las montañas.",
     "descripcionJardinero": "He conservado el vídeo horizontal original en el centro y he ampliado la escena con IA para adaptarla al formato vertical. Fíjate en la parte superior e inferior del vídeo. La imagen continúa sin cortes visibles."
   },
