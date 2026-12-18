@@ -1,0 +1,66 @@
+name: Deploy triplexsolutio.dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      revision:
+        description: Commit pushed to main by the portfolio workflow
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.repository == 'triplexsolutio/triplexsolutio.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: cloudflare-production
+      url: https://triplexsolutio.dev
+    concurrency:
+      group: triplexsolutio-dev-production
+      cancel-in-progress: false
+    env:
+      REVISION: ${{ inputs.revision || github.sha }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Build and test a clean copy for triplexsolutio.dev
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          SITE="$RUNNER_TEMP/triplexsolutio-dev"
+          mkdir "$SITE"
+          git archive HEAD -- . ':(exclude)wrangler.jsonc' ':(exclude).github' | tar -xf - -C "$SITE"
+          bash .github/cloudflare/build.sh "$SITE"
+          npm ci --prefix .github/cloudflare --ignore-scripts --no-audit --no-fund
+      - name: Skip a superseded commit
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$latest" == "$REVISION" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping $REVISION because main is now at $latest"
+          fi
+      - name: Deploy Pages and verify the production revision
+        if: steps.head.outputs.current == 'true'
+        env:
+          SITE: ${{ runner.temp }}/triplexsolutio-dev
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node .github/cloudflare/deploy.mjs

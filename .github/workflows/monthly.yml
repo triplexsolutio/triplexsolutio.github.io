@@ -28,6 +28,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      revision: ${{ steps.push.outputs.revision }}
     env:
       PREVIEW: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
       WEEKLY: ${{ github.event.schedule == '17 11,18 * * 1' || inputs.weekly == true }}
@@ -89,6 +91,7 @@ jobs:
           mv "$RUNNER_TEMP/kit.pdf" TriplexSolutio-Media-Kit.pdf
           node build.mjs
       - name: Publish one atomic update to main
+        id: push
         if: steps.edition.outputs.render == 'true' && env.PREVIEW == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -99,4 +102,14 @@ jobs:
           git add -- ops/current.json index.html colaboraciones.html TriplexSolutio-Media-Kit.pdf
           git commit -m "Update verified portfolio totals and media kit"
           git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Check the GitHub Pages mirror"
+  # A push authenticated with GITHUB_TOKEN does not fire another push workflow.
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.revision != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/cloudflare.yml
+    with:
+      revision: ${{ needs.publish.outputs.revision }}
