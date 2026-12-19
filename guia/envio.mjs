@@ -5,7 +5,7 @@ import {reserve} from './limite.mjs';
 export const route = '/api/guia-gratuita-ia';
 const guideUrl = 'https://animeveritas.com/guide-to-using-ai';
 const pdfPath = '/muestras/guia-ia.pdf';
-const publicSite = 'https://triplexsolutio.pages.dev';
+const publicSite = 'https://triplexsolutio.dev';
 const publicPdf = publicSite+pdfPath;
 const endpoint = 'https://api.brevo.com/v3/';
 const json = (status, data={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
@@ -61,7 +61,7 @@ export async function handle({request,env}, transport=fetch, now=Date.now) {
   try {
     if (!preview) {
       if (!await verify(request,env,input.token,transport)) return json(403);
-      reservation=await reserve(env.GUIDE_DB,email,now);
+      reservation=env.GUIDE_DB.reserve ? await env.GUIDE_DB.reserve(email,now) : await reserve(env.GUIDE_DB,email,now);
       if (reservation.state==='sent') return json(200,{alreadySent:true});
       if (reservation.state!=='reserved') return json(200,{pending:true});
       release=true;

@@ -8,7 +8,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 const pdf=await readFile(new URL('../muestras/guia-ia.pdf',import.meta.url));
 const {emails}=datos;
-const url='https://triplexsolutio.pages.dev';
+const url='https://triplexsolutio.dev';
 const publicPdf=url+'/muestras/guia-ia.pdf';
 const publicGuide='https://animeveritas.com/guide-to-using-ai';
 
@@ -45,7 +45,7 @@ async function run({address='Ejemplo@example.org',origin=url,turnstile=true,read
   const calls=[];
   const response=await handle({request,env},async (u,opts)=>{
     calls.push(u);
-    if(u.endsWith('/siteverify'))return Response.json({success:turnstile,action:'guia_ia',hostname:'triplexsolutio.pages.dev'});
+    if(u.endsWith('/siteverify'))return Response.json({success:turnstile,action:'guia_ia',hostname:'triplexsolutio.dev'});
     const data=JSON.parse(opts.body);
     assert.equal(opts.headers['api-key'],'fake');
     if(u.endsWith('/contacts')){

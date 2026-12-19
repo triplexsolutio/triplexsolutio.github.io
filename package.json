@@ -1,0 +1,15 @@
+{
+  "name": "triplexsolutio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test guia/*.test.mjs ops/*.test.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
+  }
+}

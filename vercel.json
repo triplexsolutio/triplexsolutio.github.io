@@ -1,0 +1,20 @@
+{
+  "buildCommand": "npm test && node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "regions": [
+    "cdg1"
+  ],
+  "functions": {
+    "api/guia-gratuita-ia.js": {
+      "includeFiles": "muestras/guia-ia.pdf",
+      "maxDuration": 60
+    }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "metrics": false,
+      "traffic": false
+    }
+  }
+}

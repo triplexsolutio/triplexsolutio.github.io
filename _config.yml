@@ -3,6 +3,11 @@ data_dir: content
 exclude:
   - content
   - ops
+  - api
+  - package.json
+  - package-lock.json
+  - vercel.json
+  - node_modules
   - functions
   - guia
   - build.mjs

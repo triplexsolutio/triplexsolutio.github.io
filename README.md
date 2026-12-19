@@ -24,13 +24,9 @@ Ejecuta `node build.mjs` después de editar. Para ver el sitio y descargar una m
 
 ## Publicación
 
-Con Node.js 20 o posterior, ejecuta `node build.mjs` en una copia limpia. Comprueba los enlaces internos y copia los recursos públicos en dist. Para revisar el resultado localmente ejecuta `python -m http.server 8076 --bind 127.0.0.1 --directory dist`.
+Vercel publica [triplexsolutio.dev](https://triplexsolutio.dev/) desde la rama `main` de GitHub, incluidos los cambios de estadísticas. El proyecto `triplexsolutio` usa Node 24, ejecuta `npm test && node build.mjs` y publica `dist` y la función `api/guia-gratuita-ia.js`. Para probar en local ejecuta `npm ci`, `npm test` y `npm run build`. GitHub Pages conserva el espejo estático sin API. El despliegue antiguo de Cloudflare Pages queda disponible solo por ejecución manual.
 
-Cada push a `main` publica [triplexsolutio.dev](https://triplexsolutio.dev/) mediante [GitHub Actions](.github/workflows/cloudflare.yml) y Wrangler. El proceso de estadísticas llama al mismo workflow cuando publica un commit. Para repetir el despliegue, abre Actions → Deploy triplexsolutio.dev → Run workflow y selecciona `main`. El workflow comprueba que la revisión siga siendo la última de la rama.
-
-El proyecto `triplexsolutio2` utiliza Direct Upload. En una copia temporal, [build.sh](.github/cloudflare/build.sh) adapta las referencias al dominio, ejecuta las pruebas y compila `dist`. Wrangler incluye `functions/` desde esa copia. El archivo `wrangler.jsonc` de la raíz pertenece al sitio anterior y se excluye de este despliegue. GitHub Pages conserva el espejo estático mediante Jekyll y `_config.yml`, sin la función de envío.
-
-En GitHub, el entorno `cloudflare-production` solo acepta la rama `main`. Contiene la variable `CLOUDFLARE_ACCOUNT_ID` y el secreto `CLOUDFLARE_API_TOKEN`. Para rotar la credencial, crea un token de cuenta de TriplexSolutio con permiso de edición de Cloudflare Pages, sustituye el secreto del entorno, verifica un despliegue y retira el token anterior. Los secretos `BREVO_API_KEY` y `TURNSTILE_SECRET_KEY`, las variables `TURNSTILE_SITE_KEY` y `GUIDE_PUBLIC_URL` y el enlace D1 `GUIDE_DB` se gestionan en la configuración de producción del proyecto de Pages.
+En producción configura `BREVO_API_KEY` y `TURNSTILE_SECRET_KEY` como secretos. Configura `TURNSTILE_SITE_KEY`, `GUIDE_PUBLIC_URL` con el valor `https://triplexsolutio.dev/muestras/guia-ia.pdf` y vincula el almacén privado `triplexsolutio-guia` en París para obtener `BLOB_READ_WRITE_TOKEN`. Tras rotar una clave, vuelve a desplegar y comprueba la API. Turnstile valida el dominio real.
 
 ## Mantenimiento
 
@@ -48,4 +44,4 @@ La compilación habitual usa el módulo local ya generado en `art/globo.js`. Si 
 
 La sección `#guia-gratuita-ia` registra solicitudes en la lista 10 de Brevo. El remitente 1 envía `muestras/guia-ia.pdf` una vez por dirección cada 24 horas desde la aceptación del mensaje. Si cambia `GUIDE_PUBLIC_URL`, revisa también la validación del destino en `guia/envio.mjs` y `.github/cloudflare/deploy.mjs`.
 
-La función usa el enlace D1 `GUIDE_DB` de producción. En una instalación nueva, ejecuta `guia/limite.sql` antes de desplegar. La tabla almacena una huella SHA-256 de la dirección normalizada, el identificador del intento, su estado y el vencimiento. Cada solicitud verificada limpia los registros caducados. Los rechazos explícitos liberan la reserva. Si se pierde la respuesta del envío, se conserva la reserva para evitar duplicados. Las pruebas locales se ejecutan con Node 24 y `node --test guia/envio.test.mjs`.
+La reserva en Vercel Blob usa una huella SHA-256 de la dirección normalizada y escrituras condicionales por ETag. Nunca almacena la dirección en claro. La reserva inicial vence en 90 segundos. Antes de contactar con el servicio de envío se reserva un día, y se actualiza al recibir la aceptación. Los rechazos explícitos liberan la reserva. El almacenamiento borra automáticamente los objetos tras dos días. D1 se conserva únicamente para la versión antigua de Cloudflare Pages.

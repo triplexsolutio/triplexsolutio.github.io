@@ -1,6 +1,6 @@
 const day = 24 * 60 * 60 * 1000;
 
-async function fingerprint(email) {
+export async function fingerprint(email) {
   const data = new TextEncoder().encode('triplexsolutio:guia:v1:' + email);
   const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
   return Array.from(bytes, b=>b.toString(16).padStart(2,'0')).join('');
