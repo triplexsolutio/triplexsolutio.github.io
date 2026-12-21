@@ -19,38 +19,10 @@
     "comments": 343
   },
   "vercel": {
-    "end": "2026-12-13",
-    "visitors": 31615,
-    "pageviews": 43909,
+    "end": "2026-12-20",
+    "pageviews": 50894,
+    "visitors": 37039,
     "daily": [
-      [
-        493,
-        753
-      ],
-      [
-        597,
-        959
-      ],
-      [
-        584,
-        951
-      ],
-      [
-        553,
-        806
-      ],
-      [
-        470,
-        789
-      ],
-      [
-        454,
-        715
-      ],
-      [
-        554,
-        909
-      ],
       [
         521,
         751
@@ -142,15 +114,43 @@
       [
         2350,
         3124
+      ],
+      [
+        1238,
+        1801
+      ],
+      [
+        1026,
+        1535
+      ],
+      [
+        1276,
+        1792
+      ],
+      [
+        1199,
+        1649
+      ],
+      [
+        1430,
+        1918
+      ],
+      [
+        1596,
+        2096
+      ],
+      [
+        1364,
+        2076
       ]
     ],
     "refs": {
-      "google.com": 17910,
-      "search.brave.com": 318,
-      "l.instagram.com": 167,
-      "com.google.android.googlequicksearchbox": 135,
+      "google.com": 21238,
+      "search.brave.com": 352,
+      "com.google.android.googlequicksearchbox": 142,
+      "l.instagram.com": 134,
       "com.pinterest": 125,
-      "pinterest.com": 60
+      "pinterest.com": 56
     }
   },
   "google": {
