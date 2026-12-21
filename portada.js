@@ -8,6 +8,7 @@
   const views = bars.map(button => document.getElementById(button.getAttribute('aria-controls')));
   const globe = stage.querySelector('.world');
   const film = stage.querySelector('video');
+  const filmIndex = views.findIndex(view => view.contains(film));
   const frame = stage.querySelector('.stage-frame');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const main = stage.closest('main');
@@ -26,11 +27,11 @@
     }
     globe.dispatchEvent(new CustomEvent('previewmotion',{detail:active && index === 0}));
 
-    // Warm up the silent preview during the montage, without loading the full player.
-    if (active && index === 1 && mode === 'auto' && !navigator.connection?.saveData) {
+    // Warm up the silent preview on the preceding slide.
+    if (active && (index + 1) % views.length === filmIndex && mode === 'auto' && !navigator.connection?.saveData) {
       film.preload = 'metadata';
     }
-    const play = active && index === 2;
+    const play = active && index === filmIndex;
     if (play && !wasPlaying) {
       film.play().catch(() => { /* The poster remains a working link if autoplay is blocked. */ });
     } else if (!play && wasPlaying) {
@@ -42,7 +43,7 @@
   function show(next, nextMode) {
     progress?.cancel();
     progress = null;
-    if (index !== next && index === 2 && film.readyState) film.currentTime = 0;
+    if (index !== next && index === filmIndex && film.readyState) film.currentTime = 0;
     index = next;
     mode = nextMode;
     const auto = mode === 'auto';

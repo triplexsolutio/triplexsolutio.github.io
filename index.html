@@ -24,8 +24,8 @@ layout: null
 <link rel="preload" href="art/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=31">
 <link rel="stylesheet" media="screen" href="propuestas/escena.css?v=1">
-<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="estudio.css?v=7"><link rel="stylesheet" href="trabajos.css?v=4"><script defer src="traffic.js"></script><script defer src="propuestas/escena.js?v=101"></script><script defer src="audiencia.js?v=101"></script><script defer src="estudio.js?v=101"></script><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js?v=101"></script>
-<link rel="stylesheet" href="portada.css?v=2"><script defer src="portada.js?v=101"></script>
+<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="estudio.css?v=9"><link rel="stylesheet" href="trabajos.css?v=5"><script defer src="traffic.js"></script><script defer src="propuestas/escena.js?v=101"></script><script defer src="audiencia.js?v=101"></script><script defer src="estudio.js?v=102"></script><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js?v=101"></script>
+<link rel="stylesheet" href="portada.css?v=2"><script defer src="portada.js?v=102"></script>
 <link rel="stylesheet" href="guia.css?v=2"><script defer src="guia.js?v=101"></script>
 <meta name="ui-comunes" content="{{ site.data.comunes.interfaz | jsonify | escape }}">
 <meta name="ui-guia" content="{{ site.data.guia.interfaz | jsonify | escape }}">
@@ -78,7 +78,9 @@ layout: null
 </div>
 <div class="stage" role="region" aria-roledescription="carrusel" aria-label="{{ site.data.home.portada.ariaProyectosDestacados | escape }}">
 <div class="stage-controls" role="group" aria-label="{{ site.data.home.portada.ariaElegirYFijarUna | escape }}" hidden>
-<button type="button" class="stage-bar" aria-pressed="true" aria-controls="vista-audiencia" aria-label="{{ site.data.home.portada.ariaFijar1De3 | escape }}" title="{{ site.data.comunes.audiencia.titulo | escape }}"><span><i></i></span></button><button type="button" class="stage-bar" aria-pressed="false" aria-controls="vista-proyectos" aria-label="{{ site.data.home.portada.ariaFijar2De3 | escape }}" title="{{ site.data.home.portada.ayudaWebVideoYCarrusel | escape }}"><span><i></i></span></button><button type="button" class="stage-bar" aria-pressed="false" aria-controls="vista-freezer" aria-label="{{ site.data.home.portada.ariaFijar3De3 | escape }}" title="{{ site.data.home.portada.ayudaFreezerVideoConIa | escape }}"><span><i></i></span></button>
+<button type="button" class="stage-bar" aria-pressed="true" aria-controls="vista-audiencia" aria-label="{{ site.data.home.portada.ariaFijar1De3 | escape }}" title="{{ site.data.comunes.audiencia.titulo | escape }}"><span><i></i></span></button>
+<button type="button" class="stage-bar" aria-pressed="false" aria-controls="vista-doraemon" aria-label="{{ site.data.home.portada.ariaFijar2De3 | escape }}" title="{{ site.data.home.portada.ayudaDoraemon | escape }}"><span><i></i></span></button>
+<button type="button" class="stage-bar" aria-pressed="false" aria-controls="vista-proyectos" aria-label="{{ site.data.home.portada.ariaFijar3De3 | escape }}" title="{{ site.data.home.portada.ayudaWebVideoYCarrusel | escape }}"><span><i></i></span></button>
 <button type="button" class="stage-toggle" aria-label="{{ site.data.home.interfaz.pausarCarrusel | escape }}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
 </div>
 <div class="stage-frame">
@@ -90,15 +92,15 @@ layout: null
       <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="{{ site.data.comunes.audiencia.ariaPinterestDeAnimeveritas | escape }}"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
       <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaThreadsDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#threads"/></svg></a>
     </div></div>
+<a class="stage-film" id="vista-doraemon" href="#trabajos" data-case="video" data-preview="doraemon" aria-label="{{ site.data.home.portada.ariaVerDoraemon | escape }}" inert>
+  <video muted playsinline loop preload="none" poster="muestras/saitama-doraemon.jpg" src="muestras/saitama-doraemon-preview.mp4" width="768" height="432" aria-hidden="true"></video>
+  <span><svg aria-hidden="true"><use href="#reproducir"/></svg> {{ site.data.home.trabajos.video | escape }}</span>
+</a>
 <div class="scene" id="vista-proyectos" inert>
 <a class="webcard" href="#trabajos" data-case="web" aria-label="{{ site.data.home.portada.ariaVerElCasoDe | escape }}"><img src="muestras/av-desk.jpg" alt="{{ site.data.home.portada.altPortadaDeAnimeveritas | escape }}"></a>
 <a class="postcard" href="#trabajos" data-case="redes" aria-label="{{ site.data.home.portada.ariaLos10MandamientosPara | escape }}"><img src="muestras/instagram-triplex.jpg" alt="{{ site.data.home.portada.altGokuEnLaPortada | escape }}"></a>
-<a class="filmcard" href="#trabajos" data-case="video" data-preview="nito" aria-label="{{ site.data.home.portada.ariaVerPunchYEl | escape }}"><img src="muestras/nito.jpg" alt="{{ site.data.home.portada.altPunchYElPinguino | escape }}"><span><svg aria-hidden="true"><use href="#reproducir"/></svg> 00:30</span></a>
+<a class="filmcard" href="#trabajos" data-case="video" data-preview="deku" aria-label="{{ site.data.home.portada.ariaVerDeku | escape }}"><img src="muestras/deku-ulquiorra.jpg" alt="{{ site.data.home.portada.altDeku | escape }}"><span><svg aria-hidden="true"><use href="#reproducir"/></svg> 00:45</span></a>
 </div>
-<a class="stage-film" id="vista-freezer" href="#trabajos" data-case="video" data-preview="freezer" aria-label="{{ site.data.home.portada.ariaVerFreezerEnProyectos | escape }}" inert>
-  <video muted playsinline loop preload="none" poster="muestras/freezer.jpg" src="muestras/freezer-preview.mp4" width="768" height="432" aria-hidden="true"></video>
-  <span><svg aria-hidden="true"><use href="#reproducir"/></svg> {{ site.data.home.trabajos.video | escape }}</span>
-</a>
 </div></div>
 </section>
 <div class="wrap brands"><section id="plataformas" aria-labelledby="platforms-title">
@@ -218,30 +220,37 @@ layout: null
  </article>
  <article class="case" id="caso-video" hidden>
  <div class="players">
- <div class="film" id="film-freezer" >
- <video controls playsinline preload="none" poster="muestras/freezer.jpg" src="muestras/freezer.mp4" aria-label="{{ site.data.home.videos.ariaFreezer | escape }}"></video>
- </div><div class="film" id="film-hermanos" hidden>
- <video controls playsinline preload="none" poster="muestras/hermanos.jpg" src="muestras/hermanos.mp4" aria-label="{{ site.data.home.videos.dosContraUno | escape }}"></video>
- </div><div class="film" id="film-nito" hidden>
+ <div class="film" id="film-deku">
+ <video controls playsinline preload="none" poster="muestras/deku-ulquiorra.jpg" src="muestras/deku-ulquiorra.mp4" aria-label="{{ site.data.home.videos.deku | escape }}"></video>
+ </div>
+ <div class="film" id="film-doraemon" hidden>
+ <video controls playsinline preload="none" poster="muestras/saitama-doraemon.jpg" src="muestras/saitama-doraemon.mp4" aria-label="{{ site.data.home.videos.doraemon | escape }}"></video>
+ </div>
+ <div class="film" id="film-nito" hidden>
  <video controls playsinline preload="none" poster="muestras/nito.jpg" src="muestras/nito.mp4" aria-label="{{ site.data.home.videos.ariaPunchYElPinguino | escape }}"></video>
- </div><div class="film" id="film-jardinero" hidden>
- <div class="comparison"><figure><video playsinline muted preload="none" poster="muestras/horizontal.jpg" src="muestras/horizontal.mp4" aria-label="{{ site.data.home.videos.ariaElJardineroRobotEn | escape }}"></video><figcaption>{{ site.data.home.videos.planoOriginal | escape }} <span>{{ site.data.comunes.etiquetas.horizontal | escape }}</span></figcaption></figure><figure><video playsinline muted preload="none" poster="muestras/vertical.jpg" src="muestras/vertical.mp4" aria-label="{{ site.data.home.videos.ariaElJardineroRobotEn2 | escape }}"></video><figcaption>{{ site.data.home.videos.versionParaReels | escape }} <span>{{ site.data.comunes.etiquetas.vertical | escape }}</span></figcaption></figure></div>
- <button class="playboth btn muted"><svg aria-hidden="true"><use href="#reproducir"/></svg><span>{{ site.data.home.interfaz.reproducirComparacion | escape }}</span><small>{{ site.data.home.videos.n10S | escape }}</small></button><span class="status" role="status"></span>
+ </div>
+ <div class="film" id="film-freezer" hidden>
+ <video controls playsinline preload="none" poster="muestras/freezer.jpg" src="muestras/freezer.mp4" aria-label="{{ site.data.home.videos.ariaFreezer | escape }}"></video>
+ </div>
+ <div class="film" id="film-ichigo" hidden>
+ <video controls playsinline preload="none" poster="muestras/ichigo-saitama.jpg" src="muestras/ichigo-saitama.mp4" aria-label="{{ site.data.home.videos.ichigo | escape }}"></video>
  </div>
  </div>
  <div class="film-info">
  <div class="micro">{{ site.data.home.videos.videosConIa | escape }}</div>
- <div class="synopsis" data-synopsis="freezer"><h3>{{ site.data.home.videos.ariaFreezer | escape }}</h3><p>{{ site.data.home.videos.descripcionFreezer | escape }}</p></div>
- <div class="synopsis" data-synopsis="hermanos" hidden><h3>{{ site.data.home.videos.dosContraUno | escape }}</h3><p>{{ site.data.home.videos.descripcionHermanos | escape }}</p></div>
+ <div class="synopsis" data-synopsis="deku"><h3>{{ site.data.home.videos.deku | escape }}</h3><p>{{ site.data.home.videos.descripcionDeku | escape }}</p></div>
+ <div class="synopsis" data-synopsis="doraemon" hidden><h3>{{ site.data.home.videos.doraemon | escape }}</h3><p>{{ site.data.home.videos.descripcionDoraemon | escape }}</p></div>
  <div class="synopsis" data-synopsis="nito" hidden><h3>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</h3><p>{{ site.data.home.videos.descripcionPunch | escape }}</p></div>
- <div class="synopsis" data-synopsis="jardinero" hidden><h3>{{ site.data.home.videos.elJardineroRobot | escape }}</h3><p>{{ site.data.home.videos.descripcionJardinero | escape }}</p></div>
+ <div class="synopsis" data-synopsis="freezer" hidden><h3>{{ site.data.home.videos.ariaFreezer | escape }}</h3><p>{{ site.data.home.videos.descripcionFreezer | escape }}</p></div>
+ <div class="synopsis" data-synopsis="ichigo" hidden><h3>{{ site.data.home.videos.ichigo | escape }}</h3><p>{{ site.data.home.videos.descripcionIchigo | escape }}</p></div>
  <div class="playlist" role="group" aria-label="{{ site.data.home.videos.ariaSeleccionarVideo | escape }}">
- <button data-film="freezer" aria-controls="film-freezer" aria-pressed="true"><img src="muestras/freezer.jpg" alt=""><span><b>{{ site.data.home.videos.ariaFreezer | escape }}</b><small>{{ site.data.home.videos.accion30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
- <button data-film="hermanos" aria-controls="film-hermanos" aria-pressed="false"><img src="muestras/hermanos-miniatura.jpg" alt=""><span><b>{{ site.data.home.videos.dosContraUno | escape }}</b><small>{{ site.data.home.videos.combateAnime45S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="deku" aria-controls="film-deku" aria-pressed="true"><img src="muestras/deku-ulquiorra.jpg" alt=""><span><b>{{ site.data.home.videos.deku | escape }}</b><small>{{ site.data.home.videos.combateAnime45S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="doraemon" aria-controls="film-doraemon" aria-pressed="false"><img src="muestras/saitama-doraemon.jpg" alt=""><span><b>{{ site.data.home.videos.doraemon | escape }}</b><small>{{ site.data.home.videos.combateAnime32S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
  <button data-film="nito" aria-controls="film-nito" aria-pressed="false"><img src="muestras/nito.jpg" alt=""><span><b>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</b><small>{{ site.data.home.videos.cortometraje30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
- <button data-film="jardinero" aria-controls="film-jardinero" aria-pressed="false"><img src="muestras/horizontal.jpg" alt=""><span><b>{{ site.data.home.videos.elJardineroRobot | escape }}</b><small>{{ site.data.home.videos.deHorizontalAVertical | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="freezer" aria-controls="film-freezer" aria-pressed="false"><img src="muestras/freezer.jpg" alt=""><span><b>{{ site.data.home.videos.ariaFreezer | escape }}</b><small>{{ site.data.home.videos.accion30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="ichigo" aria-controls="film-ichigo" aria-pressed="false"><img src="muestras/ichigo-saitama.jpg" alt=""><span><b>{{ site.data.home.videos.ichigo | escape }}</b><small>{{ site.data.home.videos.combateAnime45S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
  </div>
- <div class="more"><a id="film-service" data-service="3" href="#servicios">{{ site.data.servicios.video.nombre | escape }}</a><a href="https://animeveritas.com/skills/video-horizontal-to-vertical" id="explicacion" hidden>{{ site.data.home.videos.verElProceso | escape }}</a></div>
+ <div class="more"><a id="film-service" data-service="3" href="#servicios">{{ site.data.servicios.video.nombre | escape }}</a></div>
  </div>
  </article>
  <article class="case" id="caso-demo" hidden>

@@ -33,21 +33,6 @@ const mark=new IntersectionObserver(entries=>{
  }
 },{rootMargin:'-18% 0px -65% 0px'});
 all('.hero,main>section[id]').forEach(s=>mark.observe(s));
-const videos=all('.comparison video'), play=one('.playboth');
-function pause(){videos.forEach(v=>v.pause());play.querySelector('span').textContent=videos[0].currentTime?uiHome.home.continuarComparacion:uiHome.home.reproducirComparacion}
-function rewind(){videos.forEach(v=>{if(v.readyState)v.currentTime=0});pause();play.querySelector('span').textContent=uiHome.home.reproducirComparacion}
-play.onclick=async()=>{
- if(!videos[0].paused)return pause();
- one('.status').textContent='';
- try {
-  videos[1].currentTime=videos[0].currentTime;
-  await Promise.all(videos.map(v=>v.play()));
-  play.querySelector('span').textContent=uiHome.home.pausarComparacion;
- } catch {pause();one('.status').textContent=uiHome.home.errorVideo}
-};
-videos[0].ontimeupdate=()=>{if(!videos[0].paused&&Math.abs(videos[0].currentTime-videos[1].currentTime)>.18)videos[1].currentTime=videos[0].currentTime};
-videos[0].onended=rewind;
-new IntersectionObserver(es=>{if(!es[0].isIntersecting)pause()}).observe(one('.comparison'));
 const clips=all('.film>video');
 const playerObserver=new IntersectionObserver(entries=>{
  for(const entry of entries) if(!entry.isIntersecting)entry.target.pause();
@@ -72,7 +57,6 @@ clips.forEach(clip=>{
  };
 });
 function stopFilms(){
- pause();
  clips.forEach(clip=>clip.pause());
 }
 function showFilm(key){
@@ -80,10 +64,6 @@ function showFilm(key){
  all('.film').forEach(el=>el.hidden=el.id!=='film-'+key);
  all('[data-film]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.film===key));
  all('[data-synopsis]').forEach(el=>el.hidden=el.dataset.synopsis!==key);
- const lesson=key==='jardinero';
- one('#film-service').dataset.service=lesson?'4':'3';
- one('#film-service').textContent=fields.tipo.querySelector(lesson?'[value="4"]':'[value="3"]').textContent;
- one('#explicacion').hidden=!lesson;
 }
 all('[data-film]').forEach(el=>el.onclick=()=>{
  showFilm(el.dataset.film);

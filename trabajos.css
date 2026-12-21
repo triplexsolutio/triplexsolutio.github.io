@@ -60,10 +60,6 @@ body{background:radial-gradient(ellipse 75% 760px at 72% 5%,#0a1c35,transparent 
 .playlist button[aria-pressed=true]{background:rgba(34,211,238,.10);border-color:#22d3ee69}
 .playlist button[aria-pressed=true] :is(b,svg),.playlist button:hover b{color:var(--cyan)}
 .playlist button:hover{border-color:#bae6fd66}
-.film .comparison{width:100%;grid-template-columns:62% 30%;gap:8%}
-.comparison video{border-radius:10px;box-shadow:0 0 0 1px #bae6fd30}
-.comparison figcaption span{color:var(--cyan)}
-.film .playboth{margin:23px auto 0}
 .film-info .more{margin-top:8px}
 #caso-demo{grid-template-columns:44% 49%;gap:7%;min-height:337px}
 #caso-demo:has(details[open]){align-items:start}

@@ -6,18 +6,13 @@ const files = [
   'muestras/av-desk.jpg',
   'muestras/instagram-triplex.jpg',
   'muestras/nito.jpg',
+  'muestras/deku-ulquiorra.jpg','muestras/deku-ulquiorra.mp4',
+  'muestras/saitama-doraemon.jpg','muestras/saitama-doraemon.mp4','muestras/saitama-doraemon-preview.mp4',
+  'muestras/ichigo-saitama.jpg','muestras/ichigo-saitama.mp4',
   'muestras/freezer.jpg',
-  'muestras/freezer-preview.mp4',
   'muestras/av-premium-m.jpg',
   'muestras/freezer.mp4',
-  'muestras/hermanos.jpg',
-  'muestras/hermanos-miniatura.jpg',
-  'muestras/hermanos.mp4',
   'muestras/nito.mp4',
-  'muestras/horizontal.jpg',
-  'muestras/horizontal.mp4',
-  'muestras/vertical.jpg',
-  'muestras/vertical.mp4',
   'muestras/guia-estilos.webp',
   'muestras/guia-ficha.webp',
   'muestras/guia-planos.webp',
@@ -28,6 +23,12 @@ const files = [
 mkdirSync('dist/muestras',{recursive:true});
 mkdirSync('dist/art',{recursive:true});
 mkdirSync('dist/propuestas',{recursive:true});
+// Only Vercel deployments serve /_vercel/insights.
+const vercelAnalytics = process.env.VERCEL === '1';
+if (vercelAnalytics) {
+  files.push('analytics.js');
+  copyFileSync(new URL(import.meta.resolve('@vercel/analytics')), 'dist/vercel-analytics.js');
+}
 for (const file of files) {
   if(file.endsWith('.html')){
     const html = renderPage(readFileSync(file,'utf8'),file);
@@ -35,7 +36,10 @@ for (const file of files) {
     for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if(!/^(https:|mailto:|#)/.test(url) && !files.includes(url.split(/[?#]/)[0])) throw Error(url);
     }
-    writeFileSync('dist/'+file,html);
+    const page = vercelAnalytics
+      ? html.replace('</head>', '<script type="module" src="/analytics.js"></script>\n</head>')
+      : html;
+    writeFileSync('dist/'+file,page);
   } else copyFileSync(file,'dist/'+file);
 }
 console.log(files.length, 'files, bytes:',files.reduce((sum,f)=>sum+statSync('dist/'+f).size,0));
