@@ -2,6 +2,10 @@
   "buildCommand": "npm test && node build.mjs",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/guia", "destination": "/guia-gratuita-de-ia", "permanent": false },
+    { "source": "/skills", "destination": "/guia-gratuita-de-ia#pack", "permanent": false }
+  ],
   "regions": [
     "cdg1"
   ],

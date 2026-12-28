@@ -47,3 +47,21 @@ En Edge se probaron 23 anchos entre 320 y 2048 px. El control de detalle se expa
 ## Portada Three.js
 
 La portada integra la variante Three.js del [comparador](propuestas/DESIGN.md). Mantiene el texto y enlaces en HTML y carga el módulo al entrar en pantalla. El globo se gira arrastrando y se pausa pulsando su centro. Los periodos se consultan con ratón, teclado o toque. El PDF conserva la imagen y muestra los periodos en la cabecera de la comunidad. El gráfico de visitantes se calcula a partir de la serie incluida en la página.
+
+## Guía de creación y Creator Pack
+
+La guía está en `/guia-gratuita-de-ia`. El pack se abre en esa misma página, en `#pack`. Los accesos anteriores redirigen a la nueva ubicación. La sección de la home presenta los siete pasos y permite abrir la guía o recibir el PDF por email. El acceso móvil Guía baja a esa sección en la home y al selector de proyectos dentro de la guía.
+
+Los accesos Imágenes, Vídeo y Publicación y análisis abren los pasos 1, 4 y 7. Cada paso muestra un solo prompt para el asistente. En el paso 2 se puede crear la ficha con o sin imágenes adjuntas. El paso 3 cambia el ejemplo y el prompt según se quiera crear un carrusel, una imagen para vídeo o un fondo de pantalla. Los nombres con `$` enlazan directamente a `#pack`, donde se muestran el precio, la compra y las 14 skills del ZIP. El paso 6 incluye un fragmento del prompt original de Kling separado de la petición al asistente. El paso 7 usa Top Scenes Covers para crear la portada y Windsor.ai para comparar publicaciones. La adaptación vertical es opcional.
+
+La guía reutiliza la cabecera y el pie de la home. `ops/aula.mjs` resuelve los enlaces a sus secciones y `build.mjs` separa los estilos de navegación y del contenido de la guía.
+
+### Vídeos y ejemplos
+
+En `content/aula.json`, la lista `featured` controla los destacados. El orden de la lista decide cuál se ve primero. Cada entrada de YouTube necesita un `title` y una URL `youtube` del vídeo. Se pueden indicar una portada local `poster`, una duración `duration` y una descripción `caption`. Al pulsar reproducir se carga el reproductor de YouTube en la propia página. El enlace externo abre otra pestaña. Sin URL de YouTube se usa la combinación local `video` y `poster`. Los vídeos de `examples` enlazan a Instagram y muestran el total de cada reel en Instagram y Facebook según Meta Business Suite.
+
+### Revisión local
+
+El método de la web y el PDF comparten `content/aula.json`. Ejecuta `python ops/guia-pdf.py` para regenerar el PDF de pruebas con enlaces locales. `node ops/preview.mjs` prepara el sitio en el puerto 8077 y simula las entregas. Solo ese proceso habilita la descarga de prueba de `outputs/privado`. El generador privado `python ops/pack-local.py --test` depende de las fuentes locales del autor y queda fuera de la compilación web.
+
+La simulación no registra direcciones ni envía mensajes. El precio es provisional. La página compilada mantiene la venta desactivada. Tras validar el contenido localmente, la preparación para producción incluirá definir la licencia y el cobro, validar los pagos en servidor, generar el PDF con `python ops/guia-pdf.py --public-links` y configurar `GUIDE_PUBLIC_URL=https://triplexsolutio.dev/guia-gratuita-de-ia` para la entrega electrónica.

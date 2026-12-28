@@ -3,9 +3,11 @@ import {guideEmail} from './correo.mjs';
 import {reserve} from './limite.mjs';
 
 export const route = '/api/guia-gratuita-ia';
-const guideUrl = 'https://animeveritas.com/guide-to-using-ai';
+const legacyGuide = 'https://animeveritas.com/guide-to-using-ai';
 const pdfPath = '/muestras/guia-ia.pdf';
 const publicSite = 'https://triplexsolutio.dev';
+const guidePath = '/guia-gratuita-de-ia';
+const guideUrl = publicSite+guidePath;
 const publicPdf = publicSite+pdfPath;
 const endpoint = 'https://api.brevo.com/v3/';
 const json = (status, data={})=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
@@ -18,12 +20,12 @@ function encodePdf(bytes) {
   return btoa(binary);
 }
 
-function mail(email,url,content) {
+function mail(email,url,content,base=publicSite) {
   const online=url===publicPdf?'':url;
   return {
     sender:{id:1}, to:[{email}], tags:['ts-guia-ia'],
     attachment:[{name:'Guia-IA-TriplexSolutio.pdf',content}],
-    ...guideEmail({base:publicSite,pdf:publicPdf,online})
+    ...guideEmail({base,pdf:base+pdfPath,online})
   };
 }
 
@@ -42,7 +44,7 @@ export async function handle({request,env}, transport=fetch, now=Date.now) {
   const url = new URL(request.url);
   const preview = url.origin==='http://127.0.0.1:8078' && env.LOCAL_MAIL_PREVIEW===true;
   if (!preview && (!env.GUIDE_DB || !env.BREVO_API_KEY || !env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY ||
-      ![guideUrl,publicPdf].includes(env.GUIDE_PUBLIC_URL) || url.protocol!=='https:')) return json(503);
+      ![guideUrl,legacyGuide,publicPdf].includes(env.GUIDE_PUBLIC_URL) || url.protocol!=='https:')) return json(503);
   if (request.method==='GET') return json(200,{sitekey:env.TURNSTILE_SITE_KEY});
   if (request.method!=='POST') return json(405);
   const origin=request.headers.get('Origin');
@@ -68,8 +70,10 @@ export async function handle({request,env}, transport=fetch, now=Date.now) {
     }
     const pdf=await env.ASSETS.fetch(new URL(pdfPath,url));
     if (!pdf.ok) throw Error('pdf');
-    const payload=mail(email,env.GUIDE_PUBLIC_URL || publicPdf,encodePdf(new Uint8Array(await pdf.arrayBuffer())));
-    if (preview) return env.preview(payload);
+    const attachment=encodePdf(new Uint8Array(await pdf.arrayBuffer()));
+    // The local .eml must open the files being reviewed, even before publication.
+    if (preview) return env.preview(mail(email,origin+guidePath,attachment,origin));
+    const payload=mail(email,env.GUIDE_PUBLIC_URL,attachment);
     const post=(path,data)=>transport(endpoint+path,{
       method:'POST',headers:{'api-key':env.BREVO_API_KEY,'Content-Type':'application/json'},
       body:JSON.stringify(data),signal:AbortSignal.timeout(8000)

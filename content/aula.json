@@ -1,0 +1,233 @@
+{
+  "higgsfield": "https://higgsfield.ai?fpr=triplex-475437",
+  "windsor": "https://windsor.ai?fpr=triplexsolutio-89a67e",
+  "featured": [
+    {
+      "title": "Escanor vs. All Might",
+      "caption": "The Seven Deadly Sins × My Hero Academia",
+      "youtube": "https://www.youtube.com/watch?v=-LlVJBrkvuY",
+      "duration": "01:22",
+      "poster": "/muestras/aula/escanor-portada.webp"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Idea e investigación",
+      "intro": "Antes de crear una escena, investigo cómo son los protagonistas, qué habilidades tienen y cómo las usan en el anime.",
+      "prompt": "Quiero crear [idea] con [personajes]. Investiga en internet cómo son físicamente, cómo piensan y qué hacen en [serie y etapa]. Busca referencias visuales para entender cómo se mueven, qué capacidades tienen, cómo usan sus poderes y qué limitaciones tienen. Si encuentras un vídeo que nos ayude a entenderlo, usa $extract-best-video-frames para extraer los fotogramas que mejor lo muestren.",
+      "skills": [
+        "extract-best-video-frames"
+      ],
+      "image": "/muestras/aula/espada.webp",
+      "alt": "Ichigo con su máscara y su espada frente a Saitama con el guante rojo."
+    },
+    {
+      "title": "Referencias y ficha de personaje",
+      "intro": "Creo una ficha de cada personaje de anime para mantener sus rasgos, proporciones y vestuario en todas las imágenes y vídeos.",
+      "prompt": "Usa $character-sheet para crear una ficha de cada personaje a partir de las imágenes que adjunto. Muéstralo de cuerpo entero, de perfil y de espaldas, a la misma escala y sobre un fondo liso. Respeta sus rasgos, su ropa y sus proporciones. Dibuja las armas y los accesorios por separado.",
+      "skills": [
+        "character-sheet"
+      ],
+      "image": "/muestras/aula/ficha-heracles.webp",
+      "alt": "Ficha de Berserker con el hacha de piedra y dos vistas de cuerpo entero.",
+      "label": "Con imágenes",
+      "options": [
+        {
+          "label": "Sin imágenes",
+          "prompt": "Usa $character-sheet para crear en Codex una ficha de [personaje] en [serie y etapa], sin imágenes adjuntas. Utiliza lo que hemos investigado sobre su aspecto, proporciones y vestuario. Muéstralo de cuerpo entero, de perfil y de espaldas, a la misma escala y sobre un fondo liso. Incluye sus armas y accesorios por separado."
+        }
+      ]
+    },
+    {
+      "title": "Imágenes finales",
+      "intro": "",
+      "prompt": "Crea tres imágenes de [personaje] para un carrusel en formato 4:5. Usa mi ficha y mantén el mismo encuadre de pecho hacia arriba en las tres. Genera la primera en anime con $anime-style, la segunda en estilo fotorrealista con $photo-style y la tercera en CGI 3D con $cgi-style. Entrega cada imagen por separado. Si alguna pierde nitidez, usa $media-quality-repair para recuperar el detalle.",
+      "skills": [
+        "anime-style",
+        "photo-style",
+        "cgi-style",
+        "media-quality-repair"
+      ],
+      "image": "/muestras/guia-estilos.webp",
+      "alt": "Tres versiones de Goku en anime, fotorrealismo y CGI 3D.",
+      "label": "Carrusel",
+      "options": [
+        {
+          "label": "Para un vídeo",
+          "prompt": "Usa $anime-style y las fichas de [personaje A] y [personaje B] para crear una imagen vertical 9:16 que usaré como primer fotograma. Están sentados frente a frente entre los escombros. Uno sostiene un pastel de crema y el otro se inclina para darle un mordisco. Encuadra las dos caras y el pastel a la altura de los ojos.",
+          "image": "/muestras/aula/referencia-duelo.webp",
+          "alt": "Saitama sostiene un pastel de crema mientras su rival se inclina hacia él."
+        },
+        {
+          "label": "Fondo de pantalla",
+          "prompt": "Usa $anime-style para crear un fondo de pantalla 9:16 con [personaje A] y [personaje B]. Colócalos de perfil, frente a frente, en la mitad inferior. Detrás de cada uno, dibuja a su criatura a gran escala. Ilumina un lado en naranja y el otro en azul oscuro. Sin texto ni logotipos.",
+          "image": "/muestras/aula/fondo-anime.webp",
+          "alt": "Naruto y Yuta frente a frente, con sus dos criaturas sobre ellos."
+        }
+      ]
+    },
+    {
+      "title": "Guion y planos",
+      "intro": "Antes de generar el vídeo, piensa qué quieres que pase de principio a fin. A partir de esa idea, la IA puede construir el guion.",
+      "prompt": "Usa $anime-combat-director para convertir esta idea en un guion de 32 segundos. Un rival dispara armas desde lo alto de un desfiladero. El otro aprovecha las que se clavan en la roca para subir hasta él. Divide la escena en planos y respeta las habilidades de cada personaje. Cuando tengamos el prompt de vídeo del siguiente paso, usa $storyboard para mostrarme en viñetas cómo quedaría antes de generarlo.",
+      "skills": [
+        "anime-combat-director",
+        "storyboard"
+      ],
+      "image": "/muestras/aula/cruce.webp",
+      "alt": "Berserker avanza entre las armas que dispara Gilgamesh."
+    },
+    {
+      "title": "Cámara y prompt",
+      "intro": "Combino distintos planos y perspectivas según lo que quiero mostrar en cada momento.",
+      "prompt": "Convierte el guion en un prompt en inglés para Kling 4.5. Usa $anime-combat-director para enlazar cada ataque con la respuesta del rival. Con $cinematography alterna las perspectivas según la acción. Abre con un plano general para mostrar la distancia entre ambos. Pasa al contrapicado para destacar la fuerza del atacante. Muestra el impacto en un plano detalle y corta a un primer plano del rival para ver cómo le afecta el golpe. Indica en qué segundo cambia cada plano.",
+      "skills": [
+        "anime-combat-director",
+        "cinematography"
+      ],
+      "image": "/muestras/aula/angulo.webp",
+      "alt": "Cámara a ras de suelo con el rival al fondo."
+    },
+    {
+      "title": "Genera y termina el vídeo",
+      "intro": "",
+      "prompt": "Revisa el prompt con $prompt-review antes de que lo pegue en Kling 4.5 en Higgsfield. Cuando te pase los clips generados, usa $video-edit-workflow para montar las tomas. Al final, usa $sound-design y Sound de Codex para crear y sincronizar el ambiente, los movimientos y los impactos. Con el vídeo ya terminado, usa $media-quality-repair si hay ruido o falta de nitidez. Conserva el audio y la duración.",
+      "excerpt": "Rocket vertically up the wet cliff past hundreds of meters of bare rock to Gilgamesh's slight smile. A fan of golden portals ignites behind his shoulders. He lowers one finger. Dive back down riding the spine of the leading spear. Successive weapons overtake the camera with tremendous Doppler cracks. Berserker shrinks to a dark speck below, then his red eye fills the gap above the spearhead.",
+      "skills": [
+        "prompt-review",
+        "video-edit-workflow",
+        "sound-design",
+        "media-quality-repair"
+      ],
+      "image": "/muestras/aula/lluvia.webp",
+      "alt": "La cámara sigue las armas hacia el fondo del desfiladero."
+    },
+    {
+      "title": "Publicación y análisis",
+      "intro": "Uso Windsor.ai para reunir las estadísticas de mis redes y comparar el rendimiento de cada reel. Me fijo en el alcance, las visualizaciones, los comentarios, los guardados y los compartidos.",
+      "prompt": "Usa $top-scenes-covers para crear la portada del reel. Con $anime-style, ilustra a los dos rivales y coloca el choque de sus ataques en el centro.\n\nCuando te pase los datos de Windsor.ai, compara este reel con los cinco anteriores de la misma red durante los primeros 7 días de cada uno. ¿Cuál llegó a más personas? ¿Cuál se compartió más por cada 1.000 cuentas alcanzadas? Propón un cambio para el próximo reel.\n\n(Opcional) Genera una versión vertical 9:16 del vídeo con $video-horizontal-to-vertical. Mantén a los protagonistas y la acción dentro del encuadre en cada plano.",
+      "skills": [
+        "top-scenes-covers",
+        "anime-style",
+        "video-horizontal-to-vertical"
+      ],
+      "image": "/muestras/aula/rayo-horizontal.webp",
+      "alt": "Saitama detiene el ataque de Ichigo en el vídeo horizontal."
+    }
+  ],
+  "skills": [
+    {
+      "id": "character-sheet",
+      "name": "Character Sheet",
+      "detail": "Crea una ficha del personaje con varias vistas, su ropa y sus accesorios.",
+      "group": "Imagen"
+    },
+    {
+      "id": "anime-style",
+      "name": "Anime Style",
+      "detail": "Crea imágenes de estilo anime.",
+      "group": "Imagen"
+    },
+    {
+      "id": "photo-style",
+      "name": "Photo Style",
+      "detail": "Crea imágenes fotorrealistas.",
+      "group": "Imagen"
+    },
+    {
+      "id": "cgi-style",
+      "name": "CGI Style",
+      "detail": "Crea imágenes en 3D con estilo CGI.",
+      "group": "Imagen"
+    },
+    {
+      "id": "media-quality-repair",
+      "name": "Media Quality Repair",
+      "detail": "Reduce el ruido y mejora la nitidez de imágenes y vídeos sin cambiar su tamaño.",
+      "group": "Imagen"
+    },
+    {
+      "id": "cinematography",
+      "name": "Cinematography",
+      "detail": "Elige el plano, la perspectiva y el movimiento de cámara.",
+      "group": "Dirección"
+    },
+    {
+      "id": "storyboard",
+      "name": "Storyboard",
+      "detail": "Convierte el guion en viñetas para ver cómo quedará cada plano.",
+      "group": "Dirección"
+    },
+    {
+      "id": "anime-combat-director",
+      "name": "Anime Combat Director",
+      "detail": "Diseña combates según los poderes de cada rival, sus ataques y sus reacciones.",
+      "group": "Dirección"
+    },
+    {
+      "id": "prompt-review",
+      "name": "Prompt Review",
+      "detail": "Revisa el prompt y detecta instrucciones que se contradicen.",
+      "group": "Dirección"
+    },
+    {
+      "id": "extract-best-video-frames",
+      "name": "Extract Best Video Frames",
+      "detail": "Extrae los mejores fotogramas de un vídeo.",
+      "group": "Imagen"
+    },
+    {
+      "id": "video-edit-workflow",
+      "name": "Video Edit Workflow",
+      "detail": "Corta y une tus clips para montar el vídeo final.",
+      "group": "Montaje y publicación"
+    },
+    {
+      "id": "sound-design",
+      "name": "Sound Design",
+      "detail": "Sincroniza los efectos de sonido con la acción.",
+      "group": "Montaje y publicación"
+    },
+    {
+      "id": "video-horizontal-to-vertical",
+      "name": "Video Horizontal to Vertical",
+      "detail": "Adapta un vídeo horizontal a Reels y Shorts.",
+      "group": "Montaje y publicación"
+    },
+    {
+      "id": "top-scenes-covers",
+      "name": "Top Scenes Covers",
+      "detail": "Crea portadas para tus reels y carruseles.",
+      "group": "Montaje y publicación"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Gilgamesh vs. Berserker",
+      "poster": "/muestras/aula/duelo.webp",
+      "video": "/muestras/aula/gilgamesh.mp4",
+      "duration": "00:32",
+      "metric": "913.080 visualizaciones",
+      "text": "¿Cómo hago que un rival alcance al otro? En el guion, las armas que se clavan en la pared se convierten en peldaños. Así el propio ataque le abre el camino al rival.",
+      "instagram": "https://www.instagram.com/reel/DhYlgPKpJIU/"
+    },
+    {
+      "title": "Ichigo vs. Saitama",
+      "poster": "/muestras/aula/ascenso.webp",
+      "video": "/muestras/aula/ichigo-reel.mp4",
+      "duration": "00:43",
+      "metric": "218.229 visualizaciones",
+      "text": "Usé una referencia por personaje. En el prompt indiqué quién lleva la espada y quién puede lanzar el rayo rojo. Así el modelo sabe a quién pertenece cada ataque.",
+      "instagram": "https://www.instagram.com/reel/DhIbULZI3uN/"
+    },
+    {
+      "title": "El primo de Mashle vs. Saitama",
+      "poster": "/muestras/aula/rapido.webp",
+      "video": "/muestras/aula/mashle.mp4",
+      "duration": "00:32",
+      "metric": "842.556 visualizaciones",
+      "text": "Fíjate en el segundo 26. Primero se ven los dos puños de cerca. Después, desde arriba, se ve el cráter. El cambio de plano enseña la fuerza del golpe.",
+      "instagram": "https://www.instagram.com/reel/DhOSFFSgZkR/"
+    }
+  ]
+}

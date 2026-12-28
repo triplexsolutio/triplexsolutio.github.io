@@ -36,13 +36,35 @@ test('one service name updates the tab and the contact selector',()=>{
   assert.match(page,/<option value="3">Test 123<\/option>/);
 });
 
-test('the web and both email formats share the guide title',()=>{
-  const mail=guideEmail({base:'https://example.org',pdf:'https://example.org/guide.pdf',online:''});
+test('homepage gives direct access to the seven-step guide and keeps PDF delivery separate',()=>{
+  const home=renderPage(source('index'),'index');
   const title=content.guia.portada.titulo+' '+content.guia.portada.destacado;
+  assert.ok(home.replace(/<[^>]+>/g,'').includes(title));
+  assert.match(title,/en 7 pasos/);
+  assert.doesNotMatch(home,/(?:7|siete) días|Días 1–3|Día 7|Guion gráfico|Tres estilos/i);
+  assert.match(home,/href="#guia-gratuita-ia" class="btn guide-shortcut"[^>]*>Guía<\/a>\s*<a href="#contacto"/);
+  const section=home.split('<section id="guia-gratuita-ia"')[1].split('</section>')[0];
+  assert.match(section,/Pasos 1–3[\s\S]+Pasos 4–6[\s\S]+Paso 7/);
+  assert.match(home,/class="guide-nav" href="#guia-gratuita-ia">Guía gratuita de IA<\/a>/);
+  assert.match(section,/href="\/guia-gratuita-de-ia">Abrir guía/);
+  assert.match(section,/placeholder="Tu email para recibir la guía en PDF"/);
+  assert.match(section,/También puedes recibir la guía en PDF por email/);
+  assert.match(section,/type="submit" aria-label="Enviar la guía en PDF"[^>]*>\s*<svg[^>]*><use href="#send"/);
+  assert.match(section,/id="guia-estado" role="status"/);
+  assert.match(section,/<form id="guia-form" method="post" action="\/api\/guia-gratuita-ia">/);
+  assert.deepEqual([...section.matchAll(/aria-controls="guia-ejemplo" aria-pressed="(\w+)">([^<]+)/g)].map(m=>m.slice(1)),
+    [['true','Imágenes'],['false','Vídeo'],['false','Portada del vídeo']]);
+  assert.match(section,/Paso 7<\/b> Crea la portada y analiza el rendimiento del reel/);
+  assert.match(section,/<video controls playsinline preload="none"[^>]*gilgamesh\.mp4/);
+  assert.match(section,/portada-ichigo\.webp/);
+});
+
+test('both email formats use the seven-step guide title independently of the homepage',()=>{
+  const mail=guideEmail({base:'https://example.org',pdf:'https://example.org/guide.pdf',online:''});
+  const title=content.emails.guia.titulo+' '+content.emails.guia.destacado;
+  assert.match(title,/7 pasos/);
   assert.ok(mail.textContent.startsWith(title));
-  for (const html of [mail.htmlContent,renderPage(source('index'),'index')]){
-    assert.ok(html.replace(/<[^>]+>/g,'').includes(title));
-  }
+  assert.ok(mail.htmlContent.replace(/<[^>]+>/g,'').includes(title));
 });
 
 test('every dynamic label read from the catalogs exists',()=>{

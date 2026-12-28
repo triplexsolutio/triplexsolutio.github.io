@@ -3,11 +3,13 @@
   const ui = JSON.parse(document.querySelector('meta[name="ui-guia"]').content);
   const section = document.querySelector('#guia-gratuita-ia');
   const tabs = section.querySelectorAll('.guide-tabs button');
-  const images = section.querySelectorAll('figure img');
+  const examples = section.querySelectorAll('#guia-ejemplo > *');
   tabs.forEach((button,index) => button.addEventListener('click', () => {
     tabs.forEach((tab,i) => {
       tab.setAttribute('aria-pressed',String(i === index));
-      images[i].hidden = i !== index;
+      const example = examples[i];
+      if (i !== index && example instanceof HTMLVideoElement) example.pause();
+      example.hidden = i !== index;
     });
   }));
 
@@ -16,9 +18,11 @@
   const email = form.querySelector('input');
   const label = send.querySelector('.guide-label span');
   const icon = send.querySelector('use');
+  const idleIcon = icon.getAttribute('href');
+  const status = form.querySelector('#guia-estado');
   const detail = send.querySelector('.guide-detail');
   const check = form.querySelector('#guia-check');
-  const idle = label.textContent;
+  const idle = label?.textContent ?? '';
   const sample = ['localhost','127.0.0.1'].includes(location.hostname) && form.querySelector('.guide-eml');
   const inbox = ui.bandeja;
   let ready;
@@ -27,7 +31,12 @@
     send.dataset.state=state;
     send.toggleAttribute('data-detail',!!help);
     send.setAttribute('aria-disabled',String(state==='busy'||state==='done'));
-    icon.setAttribute('href',state==='done'?'#check':'#email');
+    icon.setAttribute('href',state==='done'?'#check':idleIcon);
+    if (status) {
+      status.textContent=[title,help].filter(Boolean).join(' ');
+      email.setAttribute('aria-invalid',String(state==='error' && !email.validity.valid));
+      return;
+    }
     label.textContent=title;
     detail.textContent=help;
   }

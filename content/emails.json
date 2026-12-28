@@ -1,48 +1,49 @@
 {
   "guia": {
-    "asunto": "Tu guía gratuita para crear con IA en 7 días",
+    "asunto": "Tu guía gratuita para crear imágenes y vídeos con IA en 7 pasos",
     "etiqueta": "GUÍA GRATUITA",
-    "introduccion": "En una semana pasarás de elegir referencias a publicar tu primer reel.",
+    "titulo": "Crea imágenes y vídeos con IA",
+    "destacado": "en 7 pasos.",
+    "introduccion": "Genero todo mi contenido en Higgsfield. En el PDF te enseño cómo preparo las imágenes y los vídeos con mis skills. Pulsa cualquier nombre con $ para ver el pack completo.",
     "descarga": "Descarga el",
     "adjunto": "PDF adjunto",
     "finalidad": "para tener todos los ejercicios a mano.",
     "abrirPdf": "Abrir la guía en PDF",
-    "verOnline": "Ver la guía online",
-    "imagen": "Goku en tres estilos. Anime, realista y CGI.",
-    "plan": "Tu plan de 7 días",
-    "dia": "Día",
+    "verOnline": "Abrir la guía online",
+    "imagen": "Gilgamesh y Berserker se enfrentan en el desfiladero.",
+    "plan": "Cómo creo imágenes y vídeos con IA",
+    "paso": "Paso",
     "ejercicios": [
       {
-        "titulo": "Busca referencias",
-        "descripcion": "Elige imágenes del personaje desde varios ángulos."
+        "titulo": "Idea e investigación",
+        "descripcion": "Investiga cómo son los protagonistas, cómo piensan y qué habilidades tienen."
       },
       {
-        "titulo": "Crea la ficha del personaje",
-        "descripcion": "Compara su aspecto en anime, realismo y CGI."
+        "titulo": "Referencias y ficha de personaje",
+        "descripcion": "Crea una ficha con o sin imágenes adjuntas para mantener los rasgos del personaje en cada escena."
       },
       {
-        "titulo": "Explora distintos encuadres",
-        "descripcion": "Pasa de un plano general a un primer plano sin cambiar los rasgos."
+        "titulo": "Imágenes finales",
+        "descripcion": "Crea imágenes en estilo anime, fotorrealista o CGI 3D para un carrusel, un vídeo o un fondo de pantalla."
       },
       {
-        "titulo": "Dibuja el guion gráfico",
-        "descripcion": "Cuenta una historia de ocho segundos en cuatro viñetas."
+        "titulo": "Guion y planos",
+        "descripcion": "Cuéntale a la IA qué quieres que pase de principio a fin para que prepare el guion."
       },
       {
-        "titulo": "Anima cada plano",
-        "descripcion": "Decide qué se mueve en cada imagen y genera los clips."
+        "titulo": "Cámara y prompt",
+        "descripcion": "Combina planos y perspectivas en el prompt. Usa el storyboard para ver cómo quedaría la escena."
       },
       {
-        "titulo": "Monta el vídeo",
-        "descripcion": "Une los clips y adapta la escena al formato vertical de un reel."
+        "titulo": "Genera y termina el vídeo",
+        "descripcion": "Genera las tomas en Kling 4.5 en Higgsfield. Móntalas, añade el sonido y revisa la calidad del vídeo final."
       },
       {
-        "titulo": "Publica en Instagram",
-        "descripcion": "Escribe los textos del carrusel y del reel y compara sus resultados."
+        "titulo": "Publicación y análisis",
+        "descripcion": "Crea la portada del reel y usa Windsor.ai para comparar el alcance, los guardados y los compartidos de tus publicaciones."
       }
     ],
     "redes": "Sigue a TriplexSolutio",
-    "colecciones": "Explora las colecciones en",
     "motivo": "Recibes este correo porque has solicitado la guía gratuita de IA en"
   }
 }

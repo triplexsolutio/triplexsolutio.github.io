@@ -10,7 +10,8 @@ const pdf=await readFile(new URL('../muestras/guia-ia.pdf',import.meta.url));
 const {emails}=datos;
 const url='https://triplexsolutio.dev';
 const publicPdf=url+'/muestras/guia-ia.pdf';
-const publicGuide='https://animeveritas.com/guide-to-using-ai';
+const publicGuide=url+'/guia-gratuita-de-ia';
+const legacyGuide='https://animeveritas.com/guide-to-using-ai';
 
 function database() {
   const db=new DatabaseSync(':memory:');
@@ -62,14 +63,21 @@ async function run({address='Ejemplo@example.org',origin=url,turnstile=true,read
       const format=body===data.htmlContent ? escapeHtml : value=>value;
       assert(body.includes(publicPdf) && body.includes(format(emails.guia.abrirPdf)));
       assert(body.includes(format(emails.guia.plan)) && body.includes(format(emails.guia.adjunto)));
-      assert(body.includes('https://animeveritas.com/') && body.includes('https://www.instagram.com/triplexsolutio/'));
-      assert.doesNotMatch(body,/Soy Carlos|127\.0\.0\.1|localhost/i);
+      assert(body.includes('https://www.instagram.com/triplexsolutio/'));
+      assert.doesNotMatch(body,/Soy Carlos|127\.0\.0\.1|localhost|7 días|una semana/i);
       assert.equal(body.includes(publicGuide),destination===publicGuide);
-      assert.equal(body.split(format(emails.guia.verOnline)).length-1,destination===publicGuide?2:0);
+      assert.equal(body.includes(legacyGuide),destination===legacyGuide);
+      if(destination!==legacyGuide)assert.doesNotMatch(body,/animeveritas/i);
+      assert.equal(body.split(format(emails.guia.verOnline)).length-1,destination===publicPdf?0:2);
+      for (const step of emails.guia.ejercicios) {
+        assert(body.includes(format(step.titulo)) && body.replace(/<[^>]+>/g,'').includes(format(step.descripcion)));
+      }
     }
-    assert.equal(data.htmlContent.split('class="day"').length-1,7);
+    assert.equal(data.htmlContent.split('class="step"').length-1,7);
+    assert.match(data.htmlContent,/href="https:\/\/windsor\.ai\?fpr=triplexsolutio-89a67e"[^>]*>Windsor\.ai<\/a>/);
+    assert.equal(data.textContent.match(/^Paso [1-7] · /gm)?.length,7);
     assert(data.htmlContent.includes(url+'/art/triplexsolutio.webp'));
-    assert(data.htmlContent.includes(url+'/muestras/guia-estilos.webp'));
+    assert(data.htmlContent.includes(url+'/muestras/aula/choque.webp'));
     assert.deepEqual(Buffer.from(data.attachment[0].content,'base64'),pdf);
     await onSend();
     return Response.json({messageId:'test'},{status:send});
@@ -80,9 +88,27 @@ async function run({address='Ejemplo@example.org',origin=url,turnstile=true,read
 test('new and returning visitors receive one transactional PDF',async()=>{
  for(const contact of [201,204])assert.deepEqual(await run({contact}),{status:202,calls:3});
 });
-test('only allow the published guide or the official PDF link',async()=>{
- assert.deepEqual(await run({destination:publicGuide}),{status:202,calls:3});
- assert.deepEqual(await run({destination:'https://example.org/guia'}),{status:503,calls:0});
+test('only allow the TriplexSolutio guide, the legacy guide or the official PDF link',async()=>{
+ for(const destination of [publicGuide,legacyGuide,publicPdf])
+   assert.deepEqual(await run({destination}),{status:202,calls:3});
+ for(const destination of ['https://example.org/guia',publicGuide+'?redirect=example.org',url+'/skills'])
+   assert.deepEqual(await run({destination}),{status:503,calls:0});
+});
+test('local preview renders the seven-step guide and PDF without making a network request',async()=>{
+  const request=new Request('http://127.0.0.1:8078'+route,{method:'POST',
+    headers:{origin:'http://127.0.0.1:8077','content-type':'application/json'},
+    body:JSON.stringify({email:'preview@example.org'})});
+  let message,calls=0;
+  const env={LOCAL_MAIL_PREVIEW:true,ASSETS:{fetch:async()=>new Response(pdf)},
+    preview(payload){message=payload;return new Response('preview')}};
+  const response=await handle({request,env},()=>{calls++; throw Error('Offline preview')});
+  assert.equal(response.status,200);
+  assert.equal(calls,0);
+  assert.match(message.subject,/7 pasos/);
+  assert.ok(message.htmlContent.includes('href="http://127.0.0.1:8077/guia-gratuita-de-ia"'));
+  assert.ok(message.textContent.includes('http://127.0.0.1:8077/muestras/guia-ia.pdf'));
+  assert.doesNotMatch(message.htmlContent,/triplexsolutio\.dev|animeveritas\.com/);
+  assert.deepEqual(Buffer.from(message.attachment[0].content,'base64'),pdf);
 });
 test('refuse invalid submissions without calling Brevo',async()=>{
  for(const opts of [{address:'foo'},{address:'a@example.org\r\nBcc:spam'},{origin:'https://example.org'},{token:''},{ready:false}])
