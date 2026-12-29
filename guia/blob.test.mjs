@@ -6,11 +6,15 @@ function memory(){
   let file=null;
   return {
     async get(path,opts){
+      assert.equal(opts.access,'private');
       assert.equal(opts.useCache,false);
       return file && {blob:{etag:file.etag},stream:new Response(file.data).body};
     },
     async put(path,data,opts){
       assert.equal(opts.access,'private');
+      assert.equal(opts.ttlDays,2);
+      assert.deepEqual(Object.keys(JSON.parse(data)).sort(),['attempt','expires','state']);
+      assert.doesNotMatch(data,/@example\.invalid/);
       assert.match(path,/^guide\/v1\/[a-f0-9]{64}\.json$/);
       if (file && (!opts.allowOverwrite || opts.ifMatch!==file.etag)) throw Error('conflict');
       file={data,etag:crypto.randomUUID()};

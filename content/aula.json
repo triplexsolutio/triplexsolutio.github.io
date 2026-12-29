@@ -41,12 +41,13 @@
     {
       "title": "Imágenes finales",
       "intro": "",
-      "prompt": "Crea tres imágenes de [personaje] para un carrusel en formato 4:5. Usa mi ficha y mantén el mismo encuadre de pecho hacia arriba en las tres. Genera la primera en anime con $anime-style, la segunda en estilo fotorrealista con $photo-style y la tercera en CGI 3D con $cgi-style. Entrega cada imagen por separado. Si alguna pierde nitidez, usa $media-quality-repair para recuperar el detalle.",
+      "prompt": "Crea tres imágenes de [personaje] para un carrusel en formato 4:5. Usa mi ficha y mantén el mismo encuadre de pecho hacia arriba en las tres. Genera la primera en anime con $anime-style, la segunda en estilo fotorrealista con $photo-style y la tercera en CGI 3D con $cgi-style. Entrega cada imagen por separado. Si alguna pierde nitidez, usa $media-quality-repair para recuperar el detalle. Si también las voy a publicar en la web, crea copias ligeras con $compress-img-to-webp y conserva los originales.",
       "skills": [
         "anime-style",
         "photo-style",
         "cgi-style",
-        "media-quality-repair"
+        "media-quality-repair",
+        "compress-img-to-webp"
       ],
       "image": "/muestras/guia-estilos.webp",
       "alt": "Tres versiones de Goku en anime, fotorrealismo y CGI 3D.",
@@ -80,10 +81,11 @@
     {
       "title": "Cámara y prompt",
       "intro": "Combino distintos planos y perspectivas según lo que quiero mostrar en cada momento.",
-      "prompt": "Convierte el guion en un prompt en inglés para Kling 4.5. Usa $anime-combat-director para enlazar cada ataque con la respuesta del rival. Con $cinematography alterna las perspectivas según la acción. Abre con un plano general para mostrar la distancia entre ambos. Pasa al contrapicado para destacar la fuerza del atacante. Muestra el impacto en un plano detalle y corta a un primer plano del rival para ver cómo le afecta el golpe. Indica en qué segundo cambia cada plano.",
+      "prompt": "Convierte el guion en un prompt en inglés para Kling 4.5. Usa $anime-combat-director para enlazar cada ataque con la respuesta del rival. Elige los encuadres con $imgs-shots-34 y usa $cinematography para mover la cámara con la acción. Abre con un plano general para mostrar la distancia entre ambos. Pasa al contrapicado para destacar la fuerza del atacante. Muestra el impacto en un plano detalle y corta a un primer plano del rival para ver cómo le afecta el golpe. Indica en qué segundo cambia cada plano.",
       "skills": [
         "anime-combat-director",
-        "cinematography"
+        "cinematography",
+        "imgs-shots-34"
       ],
       "image": "/muestras/aula/angulo.webp",
       "alt": "Cámara a ras de suelo con el rival al fondo."
@@ -153,6 +155,12 @@
       "group": "Dirección"
     },
     {
+      "id": "imgs-shots-34",
+      "name": "Imgs Shots 34",
+      "detail": "Elige entre 34 planos y ángulos de cámara para encuadrar la escena.",
+      "group": "Dirección"
+    },
+    {
       "id": "storyboard",
       "name": "Storyboard",
       "detail": "Convierte el guion en viñetas para ver cómo quedará cada plano.",
@@ -198,6 +206,12 @@
       "id": "top-scenes-covers",
       "name": "Top Scenes Covers",
       "detail": "Crea portadas para tus reels y carruseles.",
+      "group": "Montaje y publicación"
+    },
+    {
+      "id": "compress-img-to-webp",
+      "name": "Compress Img to WebP",
+      "detail": "Convierte tus imágenes a WebP y reduce su peso para la web.",
       "group": "Montaje y publicación"
     }
   ],

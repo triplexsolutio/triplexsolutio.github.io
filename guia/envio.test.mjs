@@ -34,8 +34,9 @@ function database() {
 }
 
 async function run({address='Ejemplo@example.org',origin=url,turnstile=true,ready=true,
+    action='guia_ia',hostname='triplexsolutio.dev',
     db=database(),now=Date.now,onSend=()=>{},
-    bytes=pdf,contact=204,send=201, token='test', destination=publicPdf}={}) {
+    bytes=pdf,contact=204,send=201, token='test', destination=publicGuide}={}) {
   const request=new Request(url+route,{method:'POST',headers:{Origin:origin,'Content-type':'application/json'},
     body:JSON.stringify({email:address,token})});
   const env={GUIDE_DB:db,BREVO_API_KEY:'fake',TURNSTILE_SECRET_KEY:'test',TURNSTILE_SITE_KEY:'test',
@@ -46,7 +47,7 @@ async function run({address='Ejemplo@example.org',origin=url,turnstile=true,read
   const calls=[];
   const response=await handle({request,env},async (u,opts)=>{
     calls.push(u);
-    if(u.endsWith('/siteverify'))return Response.json({success:turnstile,action:'guia_ia',hostname:'triplexsolutio.dev'});
+    if(u.endsWith('/siteverify'))return Response.json({success:turnstile,action,hostname});
     const data=JSON.parse(opts.body);
     assert.equal(opts.headers['api-key'],'fake');
     if(u.endsWith('/contacts')){
@@ -65,15 +66,17 @@ async function run({address='Ejemplo@example.org',origin=url,turnstile=true,read
       assert(body.includes(format(emails.guia.plan)) && body.includes(format(emails.guia.adjunto)));
       assert(body.includes('https://www.instagram.com/triplexsolutio/'));
       assert.doesNotMatch(body,/Soy Carlos|127\.0\.0\.1|localhost|7 días|una semana/i);
-      assert.equal(body.includes(publicGuide),destination===publicGuide);
-      assert.equal(body.includes(legacyGuide),destination===legacyGuide);
-      if(destination!==legacyGuide)assert.doesNotMatch(body,/animeveritas/i);
-      assert.equal(body.split(format(emails.guia.verOnline)).length-1,destination===publicPdf?0:2);
+      assert(body.includes(publicGuide));
+      assert.doesNotMatch(body,/animeveritas/i);
+      assert.equal(body.split(format(emails.guia.verOnline)).length-1,2);
       for (const step of emails.guia.ejercicios) {
         assert(body.includes(format(step.titulo)) && body.replace(/<[^>]+>/g,'').includes(format(step.descripcion)));
       }
     }
     assert.equal(data.htmlContent.split('class="step"').length-1,7);
+    assert.ok(data.htmlContent.includes('href="'+publicGuide+'#pack"'));
+    assert.ok(data.htmlContent.includes('href="'+datos.higgsfield+'"'));
+    assert.match(data.subject,/7 pasos/);
     assert.match(data.htmlContent,/href="https:\/\/windsor\.ai\?fpr=triplexsolutio-89a67e"[^>]*>Windsor\.ai<\/a>/);
     assert.equal(data.textContent.match(/^Paso [1-7] · /gm)?.length,7);
     assert(data.htmlContent.includes(url+'/art/triplexsolutio.webp'));
@@ -88,10 +91,18 @@ async function run({address='Ejemplo@example.org',origin=url,turnstile=true,read
 test('new and returning visitors receive one transactional PDF',async()=>{
  for(const contact of [201,204])assert.deepEqual(await run({contact}),{status:202,calls:3});
 });
-test('only allow the TriplexSolutio guide, the legacy guide or the official PDF link',async()=>{
- for(const destination of [publicGuide,legacyGuide,publicPdf])
+test('the published PDF contains the public guide, pack and affiliate links only',()=>{
+  const {higgsfield,windsor}=JSON.parse(readFileSync(new URL('../content/aula.json',import.meta.url),'utf8'));
+  // ReportLab stores the clickable URI annotations as uncompressed literal strings.
+  const links=Array.from(pdf.toString('latin1').matchAll(/\/URI\s+\(([^)]*)\)/g),m=>m[1]);
+  assert.deepEqual(new Set(links),new Set([publicGuide,publicGuide+'#pack',higgsfield,windsor]));
+  const sitemap=readFileSync(new URL('../sitemap.xml',import.meta.url),'utf8');
+  assert.ok(sitemap.includes('<loc>'+publicGuide+'</loc>'));
+});
+test('send both TriplexSolutio links even under the previous PDF-only setting',async()=>{
+ for(const destination of [publicGuide,publicPdf])
    assert.deepEqual(await run({destination}),{status:202,calls:3});
- for(const destination of ['https://example.org/guia',publicGuide+'?redirect=example.org',url+'/skills'])
+ for(const destination of [legacyGuide,'https://example.org/guia',publicGuide+'?redirect=example.org',url+'/skills'])
    assert.deepEqual(await run({destination}),{status:503,calls:0});
 });
 test('local preview renders the seven-step guide and PDF without making a network request',async()=>{
@@ -111,10 +122,19 @@ test('local preview renders the seven-step guide and PDF without making a networ
   assert.deepEqual(Buffer.from(message.attachment[0].content,'base64'),pdf);
 });
 test('refuse invalid submissions without calling Brevo',async()=>{
- for(const opts of [{address:'foo'},{address:'a@example.org\r\nBcc:spam'},{origin:'https://example.org'},{token:''},{ready:false}])
+ for(const address of ['foo','a@example.org\r\nBcc:spam','a\0b@example.org','a..b@example.org','a@-example.org','a@b@example.org','@example.org'])
+  assert.deepEqual(await run({address}),{status:400,calls:0});
+ for(const opts of [{origin:'https://example.org'},{token:''},{ready:false}])
   assert.equal((await run(opts)).calls,0);
- assert.deepEqual(await run({turnstile:false}),{status:403,calls:1});
+ for(const opts of [{turnstile:false},{hostname:'other.example.org'},{action:'contact'}])
+  assert.deepEqual(await run(opts),{status:403,calls:1});
  assert.deepEqual(await run({bytes:'<html>404'}),{status:502,calls:1});
+});
+test('a truncated PDF never reaches Brevo or blocks a retry with a complete attachment',async()=>{
+  const db=database();
+  const address='ejemplo+pdf@example.org';
+  assert.deepEqual(await run({db,address,bytes:pdf.subarray(0,-20)}),{status:502,calls:1});
+  assert.deepEqual(await run({db,address}),{status:202,calls:3});
 });
 test('no false success or sending before saving',async()=>{
  assert.deepEqual(await run({contact:429}),{status:429,calls:2});

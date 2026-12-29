@@ -35,7 +35,7 @@ async function getProject() {
   requireCondition(config.d1_databases?.GUIDE_DB?.id === database &&
     vars?.BREVO_API_KEY?.type === 'secret_text' && vars?.TURNSTILE_SECRET_KEY?.type === 'secret_text' &&
     vars?.TURNSTILE_SITE_KEY?.type === 'plain_text' &&
-    vars?.GUIDE_PUBLIC_URL?.value === 'https://' + domain + '/muestras/guia-ia.pdf',
+    vars?.GUIDE_PUBLIC_URL?.value === 'https://' + domain + '/guia-gratuita-de-ia',
     'Unexpected production bindings for the guide');
   return p.canonical_deployment;
 }

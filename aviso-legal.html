@@ -5,13 +5,24 @@ layout: null
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ site.data.legales.legal.titulo | escape }}</title><link rel="stylesheet" href="site.css"></head>
 <body class="legal"><main><a href="index.html">{{ site.data.comunes.marca.volver | escape }}</a><h1>{{ site.data.comunes.pie.aviso | escape }}</h1>
-  <p>{{ site.data.legales.legal.titularTriplexsolutioContacto | escape }} <a href="mailto:{{ site.data.comunes.interfaz.correo | escape }}">{{ site.data.comunes.interfaz.correo | escape }}</a>{{ site.data.legales.legal.sitioWebPersonalDedicado | escape }}</p>
+  <p>{{ site.data.legales.legal.titularTriplexsolutioContacto | escape }} <a href="mailto:{{ site.data.comunes.interfaz.correo | escape }}">{{ site.data.comunes.interfaz.correo | escape }}</a>.</p>
+  <section aria-labelledby="compra">
+  <h2 id="compra">{{ site.data.legales.compra.titulo | escape }}</h2>
+  <p>{{ site.data.legales.compra.producto | escape }}</p>
+  <p><strong>{{ site.data.legales.compra.precio | escape }}</strong></p>
+  <p>{{ site.data.legales.compra.entrega | escape }}</p>
+  <p>{{ site.data.legales.compra.licencia | escape }}</p>
+  <p>{{ site.data.legales.compra.requisitos | escape }}</p>
+  <p>{{ site.data.legales.compra.desistimiento | escape }}</p>
+  <p>{{ site.data.legales.compra.garantia | escape }}</p>
+  <p>{{ site.data.legales.compra.reclamaciones | escape }} <a href="mailto:{{ site.data.comunes.interfaz.correo | escape }}">{{ site.data.comunes.interfaz.correo | escape }}</a></p>
+  <p>{{ site.data.legales.compra.formulario | escape }}</p>
+  <p><a href="privacidad.html#pedidos">{{ site.data.comunes.pie.privacidad | escape }}</a> · <a href="/guia-gratuita-de-ia#pack">{{ site.data.legales.legal.volverAlPack | escape }}</a></p>
+  </section>
   <h2>{{ site.data.legales.legal.propiedadIntelectual | escape }}</h2>
   <p>{{ site.data.legales.legal.losContenidosPropiosEstan | escape }}</p>
   <h2>{{ site.data.legales.legal.usoPermitido | escape }}</h2>
   <p>{{ site.data.legales.legal.elUsuarioSeCompromete | escape }}</p>
   <h2>{{ site.data.legales.legal.enlaces | escape }}</h2>
   <p>{{ site.data.legales.legal.losEnlacesATerceros | escape }}</p>
-  <h2>{{ site.data.legales.legal.responsabilidad | escape }}</h2>
-  <p>{{ site.data.legales.legal.elTitularNoGarantiza | escape }}</p>
   </main></body></html>

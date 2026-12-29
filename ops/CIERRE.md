@@ -1,5 +1,13 @@
 # Actualizaciones de TriplexSolutio
 
+## Pausa temporal desde el 28 de diciembre de 2026
+
+Se ha desactivado [TriplexSolutio portfolio updates](https://github.com/triplexsolutio/triplexsolutio.github.io/actions/workflows/monthly.yml) en GitHub Actions mientras se recupera AnimeVeritas. Queda en pausa la publicación automática tanto de tráfico como de redes. El último corte publicado de Vercel termina el 20 de diciembre de 2026. Search Console y Adsterra conservan noviembre de 2026.
+
+Para actualizar solo seguidores durante la pausa, usa el último día común a los seis perfiles y entrega únicamente el bloque `followers` a `ops/monthly.py --preview`. Comprueba que se mantienen los bloques `vercel`, `google` y `ads` de `ops/current.json` y regenera el media kit. Antes de reactivar el flujo, revisa los periodos recopilados durante la incidencia en las ramas `traffic` y `metrics`.
+
+## Funcionamiento habitual
+
 GitHub Actions recoge los datos y publica el HTML y el media kit. La web es estática. Las visitas no generan consultas a las fuentes.
 
 ## Calendario en hora de Madrid

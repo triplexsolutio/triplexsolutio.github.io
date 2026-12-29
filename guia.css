@@ -1,4 +1,6 @@
 .bar .mast .guide-shortcut{display:none}
+.bar #menu .guide-nav,.bar .mast .guide-shortcut{gap:6px}
+.bar :is(.guide-nav,.guide-shortcut) span{line-height:1}
 @media screen and (min-width:871px){
   #menu .guide-nav{
     min-height:42px;padding-inline:clamp(10px,1.15vw,18px);border-radius:7px;
@@ -20,9 +22,14 @@
     min-height:40px;padding-inline:clamp(10px,3vw,16px);font-size:13px;flex:none
   }
 }
-@media screen and (max-width:360px){
+@media screen and (max-width:370px){
   .bar .mast .hello{margin:0 2px 0 6px}
+  .bar .mast .guide-shortcut{gap:3px}
   .bar .mast :is(.guide-shortcut,.hello){font-size:12px;padding-inline:8px}
+}
+@media screen and (max-width:340px){
+  .bar .mast :is(.guide-shortcut,.hello){padding-inline:6px}
+  .bar .mast .burger{flex:0 0 34px}
 }
 #guia-gratuita-ia{
   display:grid;grid-template-columns:max-content minmax(0,1fr) 5% 47%;

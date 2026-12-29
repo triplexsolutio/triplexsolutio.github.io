@@ -1,32 +1,55 @@
 {
   "legal": {
-    "titulo": "Aviso legal · TriplexSolutio",
-    "titularTriplexsolutioContacto": "Titular: TriplexSolutio. Contacto:",
-    "sitioWebPersonalDedicado": ". Sitio web personal dedicado a desarrollo web, IA y anime.",
+    "titulo": "Aviso legal y condiciones de compra · TriplexSolutio",
+    "titularTriplexsolutioContacto": "TriplexSolutio ofrece formación y recursos para crear imágenes y vídeos con IA, servicios de redes sociales y desarrollo web. Puedes escribirme a",
     "propiedadIntelectual": "Propiedad intelectual",
-    "losContenidosPropiosEstan": "Los contenidos propios están licenciados al titular. Las marcas y contenidos de terceros pertenecen a sus propietarios y se usan con fines informativos. No se permite su reproducción no autorizada.",
+    "losContenidosPropiosEstan": "Los ejemplos de la guía muestran el proceso creativo. La compra del pack no incluye los vídeos, personajes ni obras de terceros que aparecen en la web. Sus derechos corresponden a sus respectivos titulares.",
     "usoPermitido": "Uso permitido",
     "elUsuarioSeCompromete": "El usuario se compromete a hacer un uso lícito, sin difundir contenido ilícito, dañino, difamatorio o que infrinja derechos de autor.",
-    "enlaces": "Enlaces",
-    "losEnlacesATerceros": "Los enlaces a terceros se ofrecen para conveniencia. No controlamos ni respondemos por su contenido. Evitamos enlazar a material que infrinja derechos.",
-    "responsabilidad": "Responsabilidad",
-    "elTitularNoGarantiza": "El titular no garantiza disponibilidad continua ni ausencia de errores, aunque se intentará mantener el servicio. El uso del sitio es bajo tu propio riesgo."
+    "enlaces": "Enlaces a otras plataformas",
+    "losEnlacesATerceros": "Algunos enlaces a Higgsfield y Windsor.ai son de afiliación. Si contratas un servicio desde ellos, puedo recibir una comisión. Cada plataforma aplica sus propias condiciones y su política de privacidad.",
+    "volverAlPack": "Volver al Creator Pack"
+  },
+  "compra": {
+    "titulo": "Condiciones de compra del Creator Pack 1.0",
+    "producto": "En un solo ZIP recibes 16 skills para crear imágenes y vídeos con IA, una guía de instalación en español y una plantilla de continuidad. La guía web de siete pasos es gratuita.",
+    "precio": "El precio total es de 29,99 €, con los impuestos aplicables incluidos. Es un pago único, sin suscripción. Antes de pagar, puedes revisar y corregir tus datos en Stripe Checkout, elegir uno de los medios de pago disponibles o cancelar el proceso.",
+    "entrega": "La compra se tramita en español. Tras confirmar el pago, podrás descargar el ZIP en la web y recibirás la confirmación por correo con un enlace privado válido durante 72 horas. Guarda el archivo y el correo. Si el enlace caduca o no te llega, escribe con la referencia del pedido.",
+    "licencia": "La licencia es individual. Puedes instalar esta edición en tus equipos, adaptar las instrucciones y entregar las imágenes y vídeos que crees en proyectos propios o comerciales. No puedes compartir, revender ni redistribuir las skills o sus adaptaciones. Comprueba los permisos sobre los materiales que uses y las condiciones de las herramientas externas.",
+    "requisitos": "Necesitas un asistente compatible, como Codex. Las instrucciones de las skills están en inglés y puedes hacer tus peticiones en español. Algunas tareas requieren Python, FFmpeg, Node.js u otras dependencias que se detallan en el ZIP. La compra no incluye programas, servicios de generación, créditos, consultoría ni ediciones futuras. Se mantienen las actualizaciones que exija la ley.",
+    "desistimiento": "Si compras como consumidor, tienes 14 días naturales desde la contratación para desistir sin indicar el motivo. Si solicitas expresamente la entrega inmediata y reconoces que perderás ese derecho, el desistimiento dejará de aplicarse cuando comience el suministro del contenido digital y recibas la confirmación del acuerdo en un soporte duradero.",
+    "garantia": "Si el contenido presenta una falta de conformidad existente al entregarlo que se manifiesta en los dos años siguientes, en España puedes solicitar su corrección gratuita y, cuando proceda, una reducción del precio o la resolución del contrato. La entrega inmediata no limita estos derechos ni las demás garantías legales aplicables.",
+    "reclamaciones": "Para comunicar una incidencia, reclamar o ejercer el desistimiento cuando corresponda, escribe al correo de contacto. Si desistes, te devolveré el importe por el mismo medio de pago, salvo acuerdo distinto, en un máximo de 14 días naturales desde tu comunicación.",
+    "formulario": "Puedes usar este modelo o cualquier declaración inequívoca. «A la atención de TriplexSolutio. Comunico que desisto de la compra del Creator Pack realizada el [fecha]. Nombre y apellidos [nombre], domicilio [dirección], fecha [fecha] y firma si se envía en papel»."
   },
   "privacidad": {
     "titulo": "Privacidad · TriplexSolutio",
-    "triplexsolutioEsResponsableDel": "TriplexSolutio es responsable del tratamiento de tus datos. Al visitar la web, el servicio de alojamiento recibe datos técnicos, como tu dirección IP, para mostrarte la página.",
+    "triplexsolutioEsResponsableDel": "El titular de TriplexSolutio es responsable del tratamiento de tus datos. Puedes consultar los datos de contacto en el",
     "alSolicitarLaGuia": "Al solicitar la guía, das tu consentimiento para que guarde tu dirección de correo y te envíe el enlace y el PDF adjunto. La solicitud no te suscribe a ningún boletín ni a mensajes publicitarios.",
-    "losProveedoresDeAlojamiento": "Los proveedores de alojamiento, seguridad y correo electrónico procesan los datos necesarios para comprobar que la solicitud es legítima, registrarla y entregar la guía.",
-    "conservoTuDireccionSolo": "Conservo tu dirección solo mientras sea necesaria para atender tu solicitud y resolver posibles problemas de entrega.",
+    "losProveedoresDeAlojamiento": "Brevo registra la solicitud y envía la guía. Para evitar abusos, Cloudflare Turnstile verifica el formulario y Vercel Blob guarda durante un máximo de dos días una huella de tu dirección para limitar los envíos.",
+    "conservoTuDireccionSolo": "Conservo tu correo mientras sea necesario para atender la solicitud y resolver los problemas de entrega. También puedes abrir la guía web sin facilitar tu email.",
+    "pedidos": "Compras y descargas",
+    "pago": "Para tramitar el contrato necesito tu email, los datos necesarios para el pago y la referencia del pedido. Stripe procesa el pago en su página segura. TriplexSolutio no recibe el número completo de tu tarjeta. Sin los datos obligatorios no podré completar la compra.",
+    "registro": "Registro la compra y la aceptación de las condiciones para entregar el ZIP, atender incidencias y gestionar devoluciones. Uso almacenamiento privado de Vercel Blob y Brevo para el correo de confirmación. La compra no te suscribe a publicidad.",
+    "plazos": "Conservo los datos del pedido para cumplir el contrato y atender reclamaciones y, por obligación legal, los justificantes que exija la normativa fiscal y contable durante los plazos aplicables. La caducidad del enlace de descarga no elimina el registro de compra.",
+    "visitas": "Alojamiento y estadísticas",
+    "analitica": "Vercel recibe datos técnicos, incluida la dirección IP, para servir y proteger la web. Por interés legítimo en mantenerla segura y entender qué recursos resultan útiles, uso estadísticas de visitas y acciones como abrir la guía o comprar el pack. Los eventos de analítica no incluyen tu correo, los datos de pago ni la referencia del pedido.",
+    "transferencias": "Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo. Cuando corresponda, las transferencias deben contar con una decisión de adecuación o garantías como las cláusulas contractuales tipo de la Comisión Europea. Puedes pedirme información sobre estas garantías.",
     "tusDerechos": "Tus derechos",
-    "puedesRetirarTuConsentimiento": "Puedes retirar tu consentimiento o solicitar el acceso, la rectificación o la eliminación de tus datos escribiendo a",
+    "puedesRetirarTuConsentimiento": "Puedes retirar tu consentimiento sin afectar al tratamiento anterior. Para acceder a tus datos, rectificarlos, suprimirlos, solicitar su portabilidad, limitar el tratamiento u oponerte cuando corresponda, escribe a",
     "tambienPuedesPresentarUna": ". También puedes presentar una reclamación ante la",
     "agenciaEspanolaDeProteccion": "Agencia Española de Protección de Datos",
     "volverALaGuia": "Volver a la guía",
-    "siMeEscribesUsare": "Si me escribes, usaré tu dirección y el contenido del mensaje para responderte."
+    "siMeEscribesUsare": "Si me consultas sobre un proyecto o un presupuesto, usaré tus datos de contacto y tu mensaje para atender las gestiones previas al contrato. Si no seguimos adelante, los conservaré solo mientras sea necesario para resolver la consulta."
   },
   "cookies": {
     "titulo": "Cookies · TriplexSolutio",
-    "estaPaginaNoInstala": "Esta página no instala cookies propias ni utiliza almacenamiento local. Las imágenes se sirven desde el propio sitio. Las redes sociales y AnimeVeritas aplican sus propias políticas cuando sigues sus enlaces."
+    "estaPaginaNoInstala": "TriplexSolutio no utiliza cookies publicitarias propias. Vercel Web Analytics mide las visitas y las acciones en la web sin cookies de terceros.",
+    "preferencias": "Almacenamiento en tu navegador",
+    "compra": "Al iniciar una compra, guardo una cookie técnica durante 72 horas para reconocer el navegador desde el que abriste Stripe y proteger la descarga al volver a la web. Si la borras, puedes usar el enlace del correo de confirmación.",
+    "demo": "La demostración de automatización guarda en este dispositivo el tema que eliges y las reglas de ejemplo que editas. Puedes eliminarlos borrando los datos del sitio en tu navegador.",
+    "externos": "Servicios externos",
+    "servicios": "Cloudflare Turnstile comprueba el formulario de la guía para evitar envíos automatizados. Al reproducir un vídeo incrustado, se carga el reproductor de YouTube en modo de privacidad mejorada. Al pasar al pago, Stripe puede utilizar cookies de seguridad y prevención del fraude en su página.",
+    "terceros": "Si sigues enlaces a redes sociales, Higgsfield o Windsor.ai, cada plataforma aplica sus políticas. Algunos enlaces incluyen un código que permite atribuir una contratación a TriplexSolutio."
   }
 }

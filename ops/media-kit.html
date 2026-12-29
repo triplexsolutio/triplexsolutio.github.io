@@ -16,13 +16,13 @@
 <meta name="twitter:title" content="{{ site.data.kit.seo.titulo | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="art/space.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=31">
+<link rel="stylesheet" href="site.css?v=32">
 <link rel="stylesheet" media="screen" href="propuestas/escena.css?v=1">
 <script defer src="traffic.js?v=101"></script>
 <script defer src="audiencia.js?v=101"></script><script defer src="estimate.js?v=101"></script>
-<script defer src="propuestas/escena.js?v=101"></script>
+<script defer src="propuestas/escena.js?v=102"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","url":"https://triplexsolutio.dev/","mainEntity":{"@type":"Person","name":{{ site.data.comunes.marca.autor | jsonify | replace: '<', '\u003c' }},"alternateName":{{ site.data.comunes.interfaz.triplexsolutio | jsonify | replace: '<', '\u003c' }},"jobTitle":{{ site.data.comunes.marca.cargo | jsonify | replace: '<', '\u003c' }},"knowsAbout":[{{ site.data.comunes.marca.conocimientos | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.marketing | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.ia | jsonify | replace: '<', '\u003c' }}],"sameAs":["https://www.instagram.com/triplexsolutio/","https://www.threads.com/@triplexsolutio","https://www.tiktok.com/@triplexsolutio","https://es.pinterest.com/animeveritas/","https://www.facebook.com/triplexsolutio","https://github.com/triplexsolutio"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://triplexsolutio.dev/","mainEntity":{"@type":"Person","name":{{ site.data.comunes.marca.autor | jsonify | replace: '<', '\u003c' }},"alternateName":{{ site.data.comunes.interfaz.triplexsolutio | jsonify | replace: '<', '\u003c' }},"jobTitle":{{ site.data.comunes.marca.cargo | jsonify | replace: '<', '\u003c' }},"knowsAbout":[{{ site.data.comunes.marca.conocimientos | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.marketing | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.ia | jsonify | replace: '<', '\u003c' }}],"sameAs":["https://www.instagram.com/triplexsolutio/","https://www.threads.com/@triplexsolutio","https://www.tiktok.com/@triplexsolutio","https://www.facebook.com/triplexsolutio","https://es.pinterest.com/animeveritas/","https://github.com/triplexsolutio"]}}
 </script>
 <meta name="ui-colaboraciones" content="{{ site.data.colaboraciones.interfaz | jsonify | escape }}">
 <meta name="ui-comunes" content="{{ site.data.comunes.interfaz | jsonify | escape }}">
@@ -54,7 +54,7 @@
 <header class="wrap mast">
   <a class="brand" href="#inicio"><img src="art/triplexsolutio.webp" width="44" height="44" alt=""><span>{{ site.data.comunes.marca.primeraParte | escape }}<span>{{ site.data.comunes.marca.segundaParte | escape }}</span></span></a>
   <div class="top-actions">
-    <a class="kit" href="TriplexSolutio-Media-Kit.pdf?v=2a167acbc6" download><svg aria-hidden="true"><use href="#download"/></svg>{{ site.data.comunes.navegacion.mediaKit | escape }}</a>
+    <a class="kit" href="TriplexSolutio-Media-Kit.pdf?v=aeea4cc92b" download><svg aria-hidden="true"><use href="#download"/></svg>{{ site.data.comunes.navegacion.mediaKit | escape }}</a>
     <a class="btn muted contact" aria-label="{{ site.data.kit.portada.ariaContactoPorCorreo | escape }}" href="mailto:{{ site.data.comunes.interfaz.correo | escape }}"><svg aria-hidden="true"><use href="#email"/></svg>{{ site.data.comunes.navegacion.contacto | escape }}</a>
   </div>
   <span class="print-only">{{ site.data.comunes.navegacion.mediaKit | escape }} · <!--m:kit-->Diciembre de 2026<!--/m--></span>
@@ -80,30 +80,30 @@
       <div class="reach"><span>{{ site.data.comunes.audiencia.titulo | escape }}</span><strong aria-label="{{ site.data.comunes.audiencia.cantidadAccesible | escape }}">{{ site.data.comunes.audiencia.cantidad | escape }}</strong><p>{{ site.data.comunes.audiencia.vistas | escape }}<br>{{ site.data.kit.portada.deLosUltimos30 | escape }}</p><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div>
       <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="{{ site.data.comunes.audiencia.ariaInstagramDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#ig"/></svg></a>
       <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaTiktokDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#tt"/></svg></a>
-      <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="{{ site.data.comunes.audiencia.ariaPinterestDeAnimeveritas | escape }}"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
+      <a class="satellite fb" href="https://www.facebook.com/triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaFacebookDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#fb"/></svg></a>
       <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaThreadsDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#threads"/></svg></a>
     </div>
   </section>
 
   <section id="audiencia" aria-label="{{ site.data.comunes.audiencia.titulo | escape }}">
     <div class="highlights">
-      <div><i><svg aria-hidden="true"><use href="#people"/></svg></i><div><b><!--m:followers-->131.593<!--/m--></b><span>{{ site.data.comunes.audiencia.seguidores | escape }}</span><small><!--m:followersDate-->14 dic 2026<!--/m--></small></div></div>
+      <div><i><svg aria-hidden="true"><use href="#people"/></svg></i><div><b><!--m:followers-->140.227<!--/m--></b><span>{{ site.data.comunes.audiencia.seguidores | escape }}</span><small><!--m:followersDate-->28 dic 2026<!--/m--></small></div></div>
       <div><i><svg aria-hidden="true"><use href="#heart"/></svg></i><div><b><!--m:interactions-->59.739<!--/m--></b><span>{{ site.data.comunes.audiencia.interacciones | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
       <div><i><svg aria-hidden="true"><use href="#activity"/></svg></i><div><b><!--m:engagement-->7,56 %<!--/m--></b><span>{{ site.data.comunes.audiencia.engagement | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
     </div>
-    <div class="subhead"><h2>{{ site.data.kit.portada.miComunidad | escape }}</h2><button class="breakdown" type="button" aria-expanded="false" aria-controls="fuentes" hidden>{{ site.data.comunes.interfaz.detalleInstagram | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button><span class="print-only"><!--m:caption-->{{ site.data.comunes.audiencia.instagram | escape }} · 14 nov – 13 dic 2026 / {{ site.data.comunes.interfaz.seguidores | escape }} · 14 dic 2026<!--/m--></span></div>
+    <div class="subhead"><h2>{{ site.data.kit.portada.miComunidad | escape }}</h2><button class="breakdown" type="button" aria-expanded="false" aria-controls="fuentes" hidden>{{ site.data.comunes.interfaz.detalleInstagram | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button><span class="print-only"><!--m:caption-->{{ site.data.comunes.audiencia.instagram | escape }} · 14 nov – 13 dic 2026 / {{ site.data.comunes.interfaz.seguidores | escape }} · 28 dic 2026<!--/m--></span></div>
     <div class="profiles">
-      <a href="https://www.instagram.com/triplexsolutio/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:ig-->70.120<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.instagram.com/triplexsolutio/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:ig-->69.786<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
       <a href="https://www.tiktok.com/@triplexsolutio"><svg aria-hidden="true"><use href="#tt"/></svg><span>{{ site.data.comunes.audiencia.tiktok | escape }}<b><!--m:tt-->25.300<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
-      <a href="https://www.instagram.com/animeveritas.official/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:av-->23.490<!--/m--></b><small>{{ site.data.comunes.marca.instagramAnime | escape }}</small></span></a>
-      <a href="https://www.threads.com/@triplexsolutio"><svg aria-hidden="true"><use href="#threads"/></svg><span>{{ site.data.comunes.audiencia.threads | escape }}<b><!--m:threads-->11.832<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
-      <a href="https://es.pinterest.com/animeveritas/"><svg aria-hidden="true"><use href="#pinterest"/></svg><span>{{ site.data.comunes.audiencia.pinterest | escape }}<b><!--m:pin-->671<!--/m--></b><small>{{ site.data.comunes.marca.pinterestAnime | escape }}</small></span></a>
-      <a href="https://www.facebook.com/triplexsolutio"><svg aria-hidden="true"><use href="#fb"/></svg><span>{{ site.data.comunes.audiencia.facebook | escape }}<b><!--m:fb-->180<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.instagram.com/animeveritas.official/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:av-->23.361<!--/m--></b><small>{{ site.data.comunes.marca.instagramAnime | escape }}</small></span></a>
+      <a href="https://www.threads.com/@triplexsolutio"><svg aria-hidden="true"><use href="#threads"/></svg><span>{{ site.data.comunes.audiencia.threads | escape }}<b><!--m:threads-->11.988<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.facebook.com/triplexsolutio"><svg aria-hidden="true"><use href="#fb"/></svg><span>{{ site.data.comunes.audiencia.facebook | escape }}<b><!--m:fb-->9.085<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://es.pinterest.com/animeveritas/"><svg aria-hidden="true"><use href="#pinterest"/></svg><span>{{ site.data.comunes.audiencia.pinterest | escape }}<b><!--m:pin-->707<!--/m--></b><small>{{ site.data.comunes.marca.pinterestAnime | escape }}</small></span></a>
     </div>
     <div id="fuentes">
       <div><h3>{{ site.data.comunes.etiquetas.redes | escape }}</h3>
         <p>{{ site.data.comunes.audiencia.el | escape }} <!--m:engagement-->7,56 %<!--/m--> {{ site.data.comunes.audiencia.mideLasInteraccionesPor | escape }} <!--m:interactions-->59.739<!--/m--> {{ site.data.comunes.audiencia.interaccionesHubo | escape }} <!--m:likes-->42.155<!--/m--> {{ site.data.comunes.audiencia.meGusta | escape }} <!--m:saves-->9.963<!--/m--> {{ site.data.comunes.audiencia.guardados | escape }} <!--m:shares-->4.460<!--/m--> {{ site.data.comunes.audiencia.compartidosY | escape }} <!--m:comments-->343<!--/m--> {{ site.data.comunes.audiencia.comentarios | escape }}</p>
-        <p>{{ site.data.comunes.audiencia.fuenteInstagramVia | escape }} <a class="partner" href="https://windsor.ai?fpr=triplexsolutio-89a67e" rel="sponsored" title="{{ site.data.comunes.audiencia.ayudaEnlaceDeAfiliadoDe | escape }}">{{ site.data.comunes.audiencia.fuente | escape }}<svg aria-hidden="true"><use href="#out"/></svg></a>{{ site.data.comunes.audiencia.del | escape }} <!--m:period-->14 nov al 13 dic 2026<!--/m-->{{ site.data.comunes.audiencia.seguidoresAcumuladosEnSeis | escape }} <!--m:followersDate-->14 dic 2026<!--/m-->.</p>
+        <p>{{ site.data.comunes.audiencia.fuenteInstagramVia | escape }} <a class="partner" href="https://windsor.ai?fpr=triplexsolutio-89a67e" rel="sponsored" title="{{ site.data.comunes.audiencia.ayudaEnlaceDeAfiliadoDe | escape }}">{{ site.data.comunes.audiencia.fuente | escape }}<svg aria-hidden="true"><use href="#out"/></svg></a>{{ site.data.comunes.audiencia.del | escape }} <!--m:period-->14 nov al 13 dic 2026<!--/m-->{{ site.data.comunes.audiencia.seguidoresAcumuladosEnSeis | escape }} <!--m:followersDate-->28 dic 2026<!--/m-->.</p>
       </div>
     </div>
   </section>
@@ -122,13 +122,13 @@
     </div>
     <div class="report" id="resultados">
       <div class="report-title"><h3>{{ site.data.comunes.trafico.titulo | escape }}</h3></div>
-      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#web"/></svg><button class="traffic-toggle" aria-expanded="false" aria-controls="trafico" disabled>{{ site.data.comunes.trafico.vercel | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button></h4><small><!--m:vercelDate--><time datetime="2026-11-14">14 nov</time> – <time datetime="2026-12-13">13 dic 2026</time><!--/m--></small></div><span><b><!--m:pageviews-->43.909<!--/m--></b>{{ site.data.comunes.trafico.paginas | escape }}</span><span><b><!--m:visitors-->31.615<!--/m--></b>{{ site.data.comunes.trafico.visitas | escape }}</span></div>
+      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#web"/></svg><button class="traffic-toggle" aria-expanded="false" aria-controls="trafico" disabled>{{ site.data.comunes.trafico.vercel | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button></h4><small><!--m:vercelDate--><time datetime="2026-11-21">21 nov</time> – <time datetime="2026-12-20">20 dic 2026</time><!--/m--></small></div><span><b><!--m:pageviews-->50.894<!--/m--></b>{{ site.data.comunes.trafico.paginas | escape }}</span><span><b><!--m:visitors-->37.039<!--/m--></b>{{ site.data.comunes.trafico.visitas | escape }}</span></div>
       <section id="trafico" aria-label="{{ site.data.home.web.ariaTraficoDeAnimeveritasCom | escape }}" hidden>
         <div class="traffic-tabs" role="group" aria-label="{{ site.data.home.web.ariaMetricaDiaria | escape }}">
           <button aria-pressed="true">{{ site.data.comunes.trafico.visitas | escape }}</button>
           <button aria-pressed="false">{{ site.data.comunes.trafico.paginas | escape }}</button>
         </div>
-        <template><!--m:series-->[[493,753],[597,959],[584,951],[553,806],[470,789],[454,715],[554,909],[521,751],[609,874],[908,1188],[651,956],[641,933],[778,1163],[840,1114],[752,1053],[1261,1610],[1521,1970],[684,1025],[914,1294],[1147,1473],[661,1066],[893,1257],[1455,2125],[1499,1978],[2298,2930],[2439,3178],[1840,2557],[1967,2582],[1282,1826],[2350,3124]]<!--/m--></template>
+        <template><!--m:series-->[[521,751],[609,874],[908,1188],[651,956],[641,933],[778,1163],[840,1114],[752,1053],[1261,1610],[1521,1970],[684,1025],[914,1294],[1147,1473],[661,1066],[893,1257],[1455,2125],[1499,1978],[2298,2930],[2439,3178],[1840,2557],[1967,2582],[1282,1826],[2350,3124],[1238,1801],[1026,1535],[1276,1792],[1199,1649],[1430,1918],[1596,2096],[1364,2076]]<!--/m--></template>
         <div class="traffic-plot">
           <div class="traffic-axis" aria-hidden="true"></div>
           <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
@@ -140,7 +140,7 @@
           <div class="traffic-dates" aria-hidden="true"></div>
         </div>
         <div class="traffic-head"><strong>{{ site.data.home.web.principalesFuentes | escape }}</strong><span>{{ site.data.comunes.trafico.visitas | escape }}</span></div>
-        <ol><!--m:referrers--><li style="--share:100.00%"><span>google.com</span><b>17.910</b></li><li style="--share:1.78%"><span>{{ site.data.comunes.trafico.brave | escape }}</span><b>318</b></li><li style="--share:0.93%"><span>{{ site.data.comunes.audiencia.instagram | escape }}</span><b>167</b></li><li style="--share:0.75%"><span>{{ site.data.comunes.trafico.googleAndroid | escape }}</span><b>135</b></li><li style="--share:0.70%"><span>{{ site.data.comunes.trafico.pinterestApp | escape }}</span><b>125</b></li><li style="--share:0.34%"><span>pinterest.com</span><b>60</b></li><!--/m--></ol>
+        <ol><!--m:referrers--><li style="--share:100.00%"><span>google.com</span><b>21.238</b></li><li style="--share:1.66%"><span>{{ site.data.comunes.trafico.brave | escape }}</span><b>352</b></li><li style="--share:0.67%"><span>{{ site.data.comunes.trafico.googleAndroid | escape }}</span><b>142</b></li><li style="--share:0.63%"><span>{{ site.data.comunes.audiencia.instagram | escape }}</span><b>134</b></li><li style="--share:0.59%"><span>{{ site.data.comunes.trafico.pinterestApp | escape }}</span><b>125</b></li><li style="--share:0.26%"><span>pinterest.com</span><b>56</b></li><!--/m--></ol>
         <small>{{ site.data.home.web.vercelWebAnalyticsAnimeveritas | escape }}</small>
       </section>
       <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#search"/></svg>{{ site.data.comunes.trafico.busqueda | escape }}</h4><small><!--m:googleDate--><time datetime="2026-11-30">Noviembre de 2026</time><!--/m--></small></div><span><b><!--m:searchViews-->235.826<!--/m--></b>{{ site.data.comunes.trafico.impresiones | escape }}</span><span><b><!--m:searchClicks-->11.071<!--/m--></b>{{ site.data.comunes.trafico.clics | escape }}</span></div>

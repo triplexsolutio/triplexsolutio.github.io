@@ -19,12 +19,12 @@ layout: null
 <meta name="twitter:title" content="{{ site.data.home.seo.titulo | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","url":"https://triplexsolutio.dev/","mainEntity":{"@type":"Person","name":{{ site.data.comunes.marca.autor | jsonify | replace: '<', '\u003c' }},"alternateName":{{ site.data.comunes.interfaz.triplexsolutio | jsonify | replace: '<', '\u003c' }},"jobTitle":{{ site.data.comunes.marca.cargo | jsonify | replace: '<', '\u003c' }},"knowsAbout":[{{ site.data.comunes.marca.conocimientos | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.marketing | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.ia | jsonify | replace: '<', '\u003c' }}],"sameAs":["https://www.instagram.com/triplexsolutio/","https://www.threads.com/@triplexsolutio","https://www.tiktok.com/@triplexsolutio","https://es.pinterest.com/animeveritas/","https://www.facebook.com/triplexsolutio","https://github.com/triplexsolutio"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://triplexsolutio.dev/","mainEntity":{"@type":"Person","name":{{ site.data.comunes.marca.autor | jsonify | replace: '<', '\u003c' }},"alternateName":{{ site.data.comunes.interfaz.triplexsolutio | jsonify | replace: '<', '\u003c' }},"jobTitle":{{ site.data.comunes.marca.cargo | jsonify | replace: '<', '\u003c' }},"knowsAbout":[{{ site.data.comunes.marca.conocimientos | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.marketing | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.ia | jsonify | replace: '<', '\u003c' }}],"sameAs":["https://www.instagram.com/triplexsolutio/","https://www.threads.com/@triplexsolutio","https://www.tiktok.com/@triplexsolutio","https://www.facebook.com/triplexsolutio","https://es.pinterest.com/animeveritas/","https://github.com/triplexsolutio"]}}
 </script>
 <link rel="preload" href="art/space.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=31">
+<link rel="stylesheet" href="site.css?v=32">
 <link rel="stylesheet" media="screen" href="propuestas/escena.css?v=1">
-<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="estudio.css?v=9"><link rel="stylesheet" href="trabajos.css?v=5"><script defer src="traffic.js"></script><script defer src="propuestas/escena.js?v=101"></script><script defer src="audiencia.js?v=101"></script><script defer src="estudio.js?v=102"></script><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js?v=101"></script>
+<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="estudio.css?v=9"><link rel="stylesheet" href="trabajos.css?v=5"><script defer src="traffic.js"></script><script defer src="propuestas/escena.js?v=102"></script><script defer src="audiencia.js?v=101"></script><script defer src="estudio.js?v=103"></script><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js?v=101"></script>
 <link rel="stylesheet" href="portada.css?v=2"><script defer src="portada.js?v=102"></script>
 <link rel="stylesheet" href="guia.css?v=6"><script defer src="guia.js?v=103"></script>
 <meta name="ui-comunes" content="{{ site.data.comunes.interfaz | jsonify | escape }}">
@@ -58,8 +58,8 @@ layout: null
 
 <header class="bar"><div class="wrap mast"><span class="print-only">{{ site.data.comunes.navegacion.mediaKit | escape }} · <!--m:kit-->Diciembre de 2026<!--/m--></span><a class="brand" href="#inicio"><img src="art/triplexsolutio.webp" width="44" height="44" alt=""><span>{{ site.data.comunes.marca.primeraParte | escape }}<span>{{ site.data.comunes.marca.segundaParte | escape }}</span></span></a>
 
-<nav id="menu" aria-label="{{ site.data.comunes.navegacion.ariaNavegacionPrincipal | escape }}"><a href="#trabajos">{{ site.data.comunes.navegacion.trabajos | escape }}</a><a href="#servicios">{{ site.data.comunes.navegacion.servicios | escape }}</a><a class="guide-nav" href="#guia-gratuita-ia">{{ site.data.guia.portada.nombre | escape }}</a><a href="#proceso">{{ site.data.comunes.navegacion.proceso | escape }}</a><a href="colaboraciones.html">{{ site.data.comunes.navegacion.colaboraciones | escape }}</a></nav>
-<a href="#guia-gratuita-ia" class="btn guide-shortcut" aria-label="{{ site.data.guia.portada.nombre | escape }}">{{ site.data.guia.portada.accesoMovil | escape }}</a>
+<nav id="menu" aria-label="{{ site.data.comunes.navegacion.ariaNavegacionPrincipal | escape }}"><a class="guide-nav" href="#guia-gratuita-ia"><span aria-hidden="true">🎁</span> {{ site.data.guia.portada.nombre | escape }}</a><a href="#trabajos">{{ site.data.comunes.navegacion.trabajos | escape }}</a><a href="#servicios">{{ site.data.comunes.navegacion.servicios | escape }}</a><a href="#proceso">{{ site.data.comunes.navegacion.proceso | escape }}</a><a href="colaboraciones.html">{{ site.data.comunes.navegacion.colaboraciones | escape }}</a></nav>
+<a href="#guia-gratuita-ia" class="btn guide-shortcut" aria-label="{{ site.data.guia.portada.nombre | escape }}"><span aria-hidden="true">🎁</span> {{ site.data.guia.portada.accesoMovil | escape }}</a>
 <a href="#contacto" class="btn primary hello">{{ site.data.comunes.navegacion.hablemos | escape }} <svg aria-hidden="true"><use href="#down"/></svg></a><button type="button" class="burger" aria-controls="menu" aria-expanded="false" aria-label="{{ site.data.home.interfaz.menu | escape }}"><span></span><span></span></button>
 </div></header>
 <div class="menu-shade" aria-hidden="true"></div>
@@ -68,15 +68,11 @@ layout: null
 <div class="introcopy">
 <a class="sig" href="colaboraciones.html"><span aria-hidden="true"></span>{{ site.data.comunes.navegacion.disponible | escape }}</a>
 <h1>{{ site.data.home.portada.titulo | escape }}<br><em>{{ site.data.home.portada.destacado | escape }}</em></h1>
-<p class="summary">{{ site.data.home.portada.presentacion | escape }} <strong>{{ site.data.comunes.marca.autor | escape }}</strong>{{ site.data.home.portada.cargo | escape }} {{ site.data.comunes.marca.formacion | escape }} <a class="domain" href="#trabajos" data-case="web">{{ site.data.comunes.interfaz.animeveritas | escape }}</a> {{ site.data.home.portada.ejemplo | escape }}</p>
+<p class="summary">{{ site.data.home.portada.presentacion | escape }} <strong>{{ site.data.comunes.marca.autor | escape }}</strong>{{ site.data.home.portada.biografia | escape }}</p>
 <div class="actions">
-        <a class="btn primary" href="#contacto">{{ site.data.comunes.navegacion.juntos | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
-        <a class="btn muted" href="#resultados" data-case="web"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v17h18M8 15v-4m5 4V7m5 8V4"/></svg>{{ site.data.comunes.navegacion.resultados | escape }}</a>
-      </div>
-      <a class="skills-link" href="{{ site.data.comunes.enlaces.skills | escape }}">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4c1.2 6.1 2.4 7.5 8 9-5.6 1.5-6.8 2.9-8 9-1.2-6.1-2.4-7.5-8-9 5.6-1.5 6.8-2.9 8-9ZM19 2v6m-3-3h6"/></svg>
-        {{ site.data.comunes.navegacion.skills | escape }}
-      </a>
+  <a class="btn primary" href="/guia-gratuita-de-ia">{{ site.data.home.portada.abrirGuia | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
+  <a class="btn muted" href="/guia-gratuita-de-ia#pack"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4c1.2 6.1 2.4 7.5 8 9-5.6 1.5-6.8 2.9-8 9-1.2-6.1-2.4-7.5-8-9 5.6-1.5 6.8-2.9 8-9ZM19 2v6m-3-3h6"/></svg> {{ site.data.home.portada.verSkills | escape }}</a>
+</div>
 </div>
 <div class="stage" role="region" aria-roledescription="carrusel" aria-label="{{ site.data.home.portada.ariaProyectosDestacados | escape }}">
 <div class="stage-controls" role="group" aria-label="{{ site.data.home.portada.ariaElegirYFijarUna | escape }}" hidden>
@@ -91,7 +87,7 @@ layout: null
       <a class="globe-center" href="#trabajos" data-case="redes" aria-label="{{ site.data.home.portada.ariaVerMiContenidoEn | escape }}"></a><div class="reach"><span>{{ site.data.comunes.audiencia.titulo | escape }}</span><strong aria-label="{{ site.data.comunes.audiencia.cantidadAccesible | escape }}">{{ site.data.comunes.audiencia.cantidad | escape }}</strong><p>{{ site.data.comunes.audiencia.vistas | escape }}<br>{{ site.data.comunes.audiencia.canales | escape }}</p><small>{{ site.data.comunes.audiencia.promedio | escape }}</small></div>
       <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="{{ site.data.comunes.audiencia.ariaInstagramDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#ig"/></svg></a>
       <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaTiktokDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#tt"/></svg></a>
-      <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="{{ site.data.comunes.audiencia.ariaPinterestDeAnimeveritas | escape }}"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
+      <a class="satellite fb" href="https://www.facebook.com/triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaFacebookDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#fb"/></svg></a>
       <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaThreadsDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#threads"/></svg></a>
     </div></div>
 <a class="stage-film" id="vista-doraemon" href="#trabajos" data-case="video" data-preview="doraemon" aria-label="{{ site.data.home.portada.ariaVerDoraemon | escape }}" inert>
@@ -101,7 +97,7 @@ layout: null
 <div class="scene" id="vista-proyectos" inert>
 <a class="webcard" href="#trabajos" data-case="web" aria-label="{{ site.data.home.portada.ariaVerElCasoDe | escape }}"><img src="muestras/av-desk.jpg" alt="{{ site.data.home.portada.altPortadaDeAnimeveritas | escape }}"></a>
 <a class="postcard" href="#trabajos" data-case="redes" aria-label="{{ site.data.home.portada.ariaLos10MandamientosPara | escape }}"><img src="muestras/instagram-triplex.jpg" alt="{{ site.data.home.portada.altGokuEnLaPortada | escape }}"></a>
-<a class="filmcard" href="#trabajos" data-case="video" data-preview="deku" aria-label="{{ site.data.home.portada.ariaVerDeku | escape }}"><img src="muestras/deku-ulquiorra.jpg" alt="{{ site.data.home.portada.altDeku | escape }}"><span><svg aria-hidden="true"><use href="#reproducir"/></svg> 00:45</span></a>
+<a class="filmcard" href="#trabajos" data-case="video" data-preview="encore" aria-label="{{ site.data.home.portada.ariaVerEncore | escape }}"><img src="muestras/aula/encore.webp" alt="{{ site.data.home.portada.altEncore | escape }}"><span><svg aria-hidden="true"><use href="#reproducir"/></svg> 02:07</span></a>
 </div>
 </div></div>
 </section>
@@ -138,180 +134,6 @@ layout: null
   </section>
 
   </div>
-<section id="trabajos" class="block wrap">
-<div class="kicker"><span></span> {{ site.data.comunes.navegacion.trabajos | escape }}</div>
-<div class="workhead"><h2>{{ site.data.home.trabajos.titulo | escape }}<span>.</span></h2>
-<div class="choose" role="group" aria-label="{{ site.data.home.trabajos.ariaElegirUnTrabajo | escape }}"><button aria-pressed="true" data-case="web" aria-controls="caso-web">{{ site.data.home.trabajos.web | escape }}</button><button aria-pressed="false" data-case="redes" aria-controls="caso-redes">{{ site.data.home.trabajos.redes | escape }}</button><button aria-pressed="false" data-case="video" aria-controls="caso-video">{{ site.data.home.trabajos.video | escape }}</button><button aria-pressed="false" data-case="demo" aria-controls="caso-demo">{{ site.data.home.trabajos.demo | escape }}</button></div></div>
-<article id="caso-web" class="case">
- <div class="sitework">
- <h3><a class="domain" href="https://animeveritas.com/">{{ site.data.comunes.marca.web | escape }}</a></h3>
- <p>{{ site.data.home.web.descripcion | escape }}</p>
- <a class="devices" href="https://animeveritas.com/" aria-label="{{ site.data.home.web.ariaVisitarAnimeveritas | escape }}"><img class="screen" src="muestras/av-desk.jpg" alt="{{ site.data.home.web.altBuscadorYColeccionesDe | escape }}"><img class="phone" src="muestras/av-premium-m.jpg" alt="{{ site.data.home.web.altInicioDeAnimeveritasEn | escape }}"></a>
- </div>
- <div class="results-column"><div class="report" id="resultados">
-      <div class="report-title"><h3>{{ site.data.comunes.trafico.titulo | escape }}</h3></div>
-      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#web"/></svg><button class="traffic-toggle" aria-expanded="false" aria-controls="trafico" disabled>{{ site.data.comunes.trafico.vercel | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button></h4><small><!--m:vercelDate--><time datetime="2026-11-14">14 nov</time> – <time datetime="2026-12-13">13 dic 2026</time><!--/m--></small></div><span><b><!--m:pageviews-->43.909<!--/m--></b>{{ site.data.comunes.trafico.paginas | escape }}</span><span><b><!--m:visitors-->31.615<!--/m--></b>{{ site.data.comunes.trafico.visitas | escape }}</span></div>
-      <section id="trafico" aria-label="{{ site.data.home.web.ariaTraficoDeAnimeveritasCom | escape }}" hidden>
-        <div class="traffic-tabs" role="group" aria-label="{{ site.data.home.web.ariaMetricaDiaria | escape }}">
-          <button aria-pressed="true">{{ site.data.comunes.trafico.visitas | escape }}</button>
-          <button aria-pressed="false">{{ site.data.comunes.trafico.paginas | escape }}</button>
-        </div>
-        <template><!--m:series-->[[493,753],[597,959],[584,951],[553,806],[470,789],[454,715],[554,909],[521,751],[609,874],[908,1188],[651,956],[641,933],[778,1163],[840,1114],[752,1053],[1261,1610],[1521,1970],[684,1025],[914,1294],[1147,1473],[661,1066],[893,1257],[1455,2125],[1499,1978],[2298,2930],[2439,3178],[1840,2557],[1967,2582],[1282,1826],[2350,3124]]<!--/m--></template>
-        <div class="traffic-plot">
-          <div class="traffic-axis" aria-hidden="true"></div>
-          <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs>
-            <path fill="url(#area)" stroke="none"/><path vector-effect="non-scaling-stroke"/>
-          </svg>
-          <i hidden></i><span class="traffic-tip" aria-hidden="true" hidden></span>
-          <input type="range" min="0" max="29" value="29" aria-label="{{ site.data.home.web.ariaConsultarTraficoDeCada | escape }}">
-          <div class="traffic-dates" aria-hidden="true"></div>
-        </div>
-        <div class="traffic-head"><strong>{{ site.data.home.web.principalesFuentes | escape }}</strong><span>{{ site.data.comunes.trafico.visitas | escape }}</span></div>
-        <ol><!--m:referrers--><li style="--share:100.00%"><span>google.com</span><b>17.910</b></li><li style="--share:1.78%"><span>{{ site.data.comunes.trafico.brave | escape }}</span><b>318</b></li><li style="--share:0.93%"><span>{{ site.data.comunes.audiencia.instagram | escape }}</span><b>167</b></li><li style="--share:0.75%"><span>{{ site.data.comunes.trafico.googleAndroid | escape }}</span><b>135</b></li><li style="--share:0.70%"><span>{{ site.data.comunes.trafico.pinterestApp | escape }}</span><b>125</b></li><li style="--share:0.34%"><span>pinterest.com</span><b>60</b></li><!--/m--></ol>
-        <small>{{ site.data.home.web.vercelWebAnalyticsAnimeveritas | escape }}</small>
-      </section>
-      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#search"/></svg>{{ site.data.comunes.trafico.busqueda | escape }}</h4><small><!--m:googleDate--><time datetime="2026-11-30">Noviembre de 2026</time><!--/m--></small></div><span><b><!--m:searchViews-->235.826<!--/m--></b>{{ site.data.comunes.trafico.impresiones | escape }}</span><span><b><!--m:searchClicks-->11.071<!--/m--></b>{{ site.data.comunes.trafico.clics | escape }}</span></div>
-      <div class="data-row">
-        <div class="ad-origin">
-          <div class="data-source"><h4><svg aria-hidden="true"><use href="#ads"/></svg><a class="partner" href="https://beta.publishers.adsterra.com/referral/bw6CxuuBpx" rel="sponsored" title="{{ site.data.home.web.ayudaEnlaceDeAfiliadoDe | escape }}">{{ site.data.comunes.trafico.anuncios | escape }}</a></h4><small><!--m:adsDate--><time datetime="2026-11-30">Noviembre de 2026</time><!--/m--></small></div>
-          <!--m:adRevenue--><span class="ad-revenue"><b>+10,70 $</b><span>{{ site.data.comunes.trafico.ingresos | escape }}</span></span><!--/m-->
-        </div>
-        <span><b><!--m:adViews-->38.180<!--/m--></b>{{ site.data.comunes.trafico.impresiones | escape }}</span><span><b><!--m:adClicks-->2.296<!--/m--></b>{{ site.data.comunes.trafico.clics | escape }}</span>
-      </div>
-    </div><div class="more"><a href="#servicios" data-service="0">{{ site.data.home.web.desarrolloWeb | escape }}</a><a href="#servicios" data-service="1">{{ site.data.servicios.seo.nombre | escape }}</a></div></div>
- </article>
- <article id="caso-redes" class="case" hidden>
- <div class="social-intro"><div class="globe-view"><div class="world" data-mode="globo">
-      <img src="art/network.webp" width="1290" height="990" alt="" fetchpriority="high">
-      <div class="reach"><span>{{ site.data.comunes.audiencia.titulo | escape }}</span><strong aria-label="{{ site.data.comunes.audiencia.cantidadAccesible | escape }}">{{ site.data.comunes.audiencia.cantidad | escape }}</strong><p>{{ site.data.comunes.audiencia.vistas | escape }}<br>{{ site.data.comunes.audiencia.canales | escape }}</p><small>{{ site.data.comunes.audiencia.promedio | escape }}</small></div>
-      <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="{{ site.data.comunes.audiencia.ariaInstagramDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#ig"/></svg></a>
-      <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaTiktokDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#tt"/></svg></a>
-      <a class="satellite pin" href="https://es.pinterest.com/animeveritas/" aria-label="{{ site.data.comunes.audiencia.ariaPinterestDeAnimeveritas | escape }}"><svg aria-hidden="true"><use href="#pinterest"/></svg></a>
-      <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaThreadsDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#threads"/></svg></a>
-    </div></div>
- <div class="social-copy"><h3>{{ site.data.home.redes.titulo | escape }}</h3>
- <p>{{ site.data.home.redes.en | escape }} <a href="https://www.instagram.com/triplexsolutio/">{{ site.data.comunes.marca.usuario | escape }}</a> {{ site.data.home.redes.teEnsenoADesarrollar | escape }}</p>
- <p>{{ site.data.home.redes.en | escape }} <a class="domain" href="https://animeveritas.com/">{{ site.data.comunes.marca.web | escape }}</a> {{ site.data.home.redes.hePuestoEnPractica | escape }} <a href="https://www.instagram.com/animeveritas.official/">{{ site.data.comunes.marca.instagramAnime | escape }}</a>{{ site.data.home.redes.unaComunidadDe | escape }} <!--m:avRounded-->más de 23 mil<!--/m--> {{ site.data.home.redes.seguidores | escape }}</p>
- <a class="igshot" href="https://www.instagram.com/triplexsolutio/"><img loading="lazy" src="muestras/instagram-triplex.jpg" alt="{{ site.data.home.redes.altLasTresPublicacionesFijadas | escape }}"></a>
- <div class="more"><a href="colaboraciones.html">{{ site.data.home.redes.colaborarEnMisPerfiles | escape }}</a><a href="#servicios" data-service="2">{{ site.data.home.redes.gestionDeTusRedes | escape }}</a></div>
- </div></div>
- <section id="audiencia" aria-label="{{ site.data.comunes.audiencia.titulo | escape }}">
-    <div class="highlights">
-      <div><i><svg aria-hidden="true"><use href="#people"/></svg></i><div><b><!--m:followers-->131.593<!--/m--></b><span>{{ site.data.comunes.audiencia.seguidores | escape }}</span><small><!--m:followersDate-->14 dic 2026<!--/m--></small></div></div>
-      <div><i><svg aria-hidden="true"><use href="#heart"/></svg></i><div><b><!--m:interactions-->59.739<!--/m--></b><span>{{ site.data.comunes.audiencia.interacciones | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
-      <div><i><svg aria-hidden="true"><use href="#activity"/></svg></i><div><b><!--m:engagement-->7,56 %<!--/m--></b><span>{{ site.data.comunes.audiencia.engagement | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
-    </div>
-    <span class="print-only"><!--m:caption-->{{ site.data.comunes.audiencia.instagram | escape }} · 14 nov – 13 dic 2026 / {{ site.data.comunes.interfaz.seguidores | escape }} · 14 dic 2026<!--/m--></span><div class="profiles">
-      <a href="https://www.instagram.com/triplexsolutio/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:ig-->70.120<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
-      <a href="https://www.tiktok.com/@triplexsolutio"><svg aria-hidden="true"><use href="#tt"/></svg><span>{{ site.data.comunes.audiencia.tiktok | escape }}<b><!--m:tt-->25.300<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
-      <a href="https://www.instagram.com/animeveritas.official/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:av-->23.490<!--/m--></b><small>{{ site.data.comunes.marca.instagramAnime | escape }}</small></span></a>
-      <a href="https://www.threads.com/@triplexsolutio"><svg aria-hidden="true"><use href="#threads"/></svg><span>{{ site.data.comunes.audiencia.threads | escape }}<b><!--m:threads-->11.832<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
-      <a href="https://es.pinterest.com/animeveritas/"><svg aria-hidden="true"><use href="#pinterest"/></svg><span>{{ site.data.comunes.audiencia.pinterest | escape }}<b><!--m:pin-->671<!--/m--></b><small>{{ site.data.comunes.marca.pinterestAnime | escape }}</small></span></a>
-      <a href="https://www.facebook.com/triplexsolutio"><svg aria-hidden="true"><use href="#fb"/></svg><span>{{ site.data.comunes.audiencia.facebook | escape }}<b><!--m:fb-->180<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
-    </div>
-    <button class="breakdown" type="button" aria-expanded="false" aria-controls="fuentes" hidden>{{ site.data.comunes.interfaz.detalleInstagram | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button><div id="fuentes">
-      <div><h3>{{ site.data.comunes.etiquetas.redes | escape }}</h3>
-        <p>{{ site.data.comunes.audiencia.el | escape }} <!--m:engagement-->7,56 %<!--/m--> {{ site.data.comunes.audiencia.mideLasInteraccionesPor | escape }} <!--m:interactions-->59.739<!--/m--> {{ site.data.comunes.audiencia.interaccionesHubo | escape }} <!--m:likes-->42.155<!--/m--> {{ site.data.comunes.audiencia.meGusta | escape }} <!--m:saves-->9.963<!--/m--> {{ site.data.comunes.audiencia.guardados | escape }} <!--m:shares-->4.460<!--/m--> {{ site.data.comunes.audiencia.compartidosY | escape }} <!--m:comments-->343<!--/m--> {{ site.data.comunes.audiencia.comentarios | escape }}</p>
-        <p>{{ site.data.comunes.audiencia.fuenteInstagramVia | escape }} <a class="partner" href="https://windsor.ai?fpr=triplexsolutio-89a67e" rel="sponsored" title="{{ site.data.comunes.audiencia.ayudaEnlaceDeAfiliadoDe | escape }}">{{ site.data.comunes.audiencia.fuente | escape }}</a>{{ site.data.comunes.audiencia.del | escape }} <!--m:period-->14 nov al 13 dic 2026<!--/m-->{{ site.data.comunes.audiencia.seguidoresAcumuladosEnSeis | escape }} <!--m:followersDate-->14 dic 2026<!--/m-->.</p>
-      </div>
-    </div>
-  </section>
-
-
- </article>
- <article class="case" id="caso-video" hidden>
- <div class="players">
- <div class="film" id="film-deku">
- <video controls playsinline preload="none" poster="muestras/deku-ulquiorra.jpg" src="muestras/deku-ulquiorra.mp4" aria-label="{{ site.data.home.videos.deku | escape }}"></video>
- </div>
- <div class="film" id="film-doraemon" hidden>
- <video controls playsinline preload="none" poster="muestras/saitama-doraemon.jpg" src="muestras/saitama-doraemon.mp4" aria-label="{{ site.data.home.videos.doraemon | escape }}"></video>
- </div>
- <div class="film" id="film-nito" hidden>
- <video controls playsinline preload="none" poster="muestras/nito.jpg" src="muestras/nito.mp4" aria-label="{{ site.data.home.videos.ariaPunchYElPinguino | escape }}"></video>
- </div>
- <div class="film" id="film-freezer" hidden>
- <video controls playsinline preload="none" poster="muestras/freezer.jpg" src="muestras/freezer.mp4" aria-label="{{ site.data.home.videos.ariaFreezer | escape }}"></video>
- </div>
- <div class="film" id="film-ichigo" hidden>
- <video controls playsinline preload="none" poster="muestras/ichigo-saitama.jpg" src="muestras/ichigo-saitama.mp4" aria-label="{{ site.data.home.videos.ichigo | escape }}"></video>
- </div>
- </div>
- <div class="film-info">
- <div class="micro">{{ site.data.home.videos.videosConIa | escape }}</div>
- <div class="synopsis" data-synopsis="deku"><h3>{{ site.data.home.videos.deku | escape }}</h3><p>{{ site.data.home.videos.descripcionDeku | escape }}</p></div>
- <div class="synopsis" data-synopsis="doraemon" hidden><h3>{{ site.data.home.videos.doraemon | escape }}</h3><p>{{ site.data.home.videos.descripcionDoraemon | escape }}</p></div>
- <div class="synopsis" data-synopsis="nito" hidden><h3>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</h3><p>{{ site.data.home.videos.descripcionPunch | escape }}</p></div>
- <div class="synopsis" data-synopsis="freezer" hidden><h3>{{ site.data.home.videos.ariaFreezer | escape }}</h3><p>{{ site.data.home.videos.descripcionFreezer | escape }}</p></div>
- <div class="synopsis" data-synopsis="ichigo" hidden><h3>{{ site.data.home.videos.ichigo | escape }}</h3><p>{{ site.data.home.videos.descripcionIchigo | escape }}</p></div>
- <div class="playlist" role="group" aria-label="{{ site.data.home.videos.ariaSeleccionarVideo | escape }}">
- <button data-film="deku" aria-controls="film-deku" aria-pressed="true"><img src="muestras/deku-ulquiorra.jpg" alt=""><span><b>{{ site.data.home.videos.deku | escape }}</b><small>{{ site.data.home.videos.combateAnime45S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
- <button data-film="doraemon" aria-controls="film-doraemon" aria-pressed="false"><img src="muestras/saitama-doraemon.jpg" alt=""><span><b>{{ site.data.home.videos.doraemon | escape }}</b><small>{{ site.data.home.videos.combateAnime32S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
- <button data-film="nito" aria-controls="film-nito" aria-pressed="false"><img src="muestras/nito.jpg" alt=""><span><b>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</b><small>{{ site.data.home.videos.cortometraje30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
- <button data-film="freezer" aria-controls="film-freezer" aria-pressed="false"><img src="muestras/freezer.jpg" alt=""><span><b>{{ site.data.home.videos.ariaFreezer | escape }}</b><small>{{ site.data.home.videos.accion30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
- <button data-film="ichigo" aria-controls="film-ichigo" aria-pressed="false"><img src="muestras/ichigo-saitama.jpg" alt=""><span><b>{{ site.data.home.videos.ichigo | escape }}</b><small>{{ site.data.home.videos.combateAnime45S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
- </div>
- <div class="more"><a id="film-service" data-service="3" href="#servicios">{{ site.data.servicios.video.nombre | escape }}</a></div>
- </div>
- </article>
- <article class="case" id="caso-demo" hidden>
- <div class="description"><div class="micro">{{ site.data.home.automatizacion.automatizacionDeInstagram | escape }}</div><h3>{{ site.data.home.automatizacion.delComentarioAlMensaje | escape }}</h3>
- <p>{{ site.data.home.automatizacion.heDisenadoUnPanel | escape }}</p>
- <p>{{ site.data.home.automatizacion.pruebaAComentarSkill | escape }}</p>
- <div class="more"><a href="#contacto" data-choose="2">{{ site.data.home.automatizacion.quieroAutomatizarMisRedes | escape }}</a></div>
- </div>
- <div class="automation-sample">
-      <div class="sample-heading"><svg aria-hidden="true"><use href="#ig"/></svg> {{ site.data.comunes.audiencia.instagram | escape }} <small>{{ site.data.comunes.interfaz.simulacion | escape }}</small></div>
-      <details>
-        <summary><span class="sample-start">{{ site.data.home.automatizacion.comentarSkill | escape }}</span><span class="sample-again">{{ site.data.home.automatizacion.cerrarEjemplo | escape }}</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
-        <div class="sample-reply"><strong>{{ site.data.comunes.etiquetas.respuestaPublica | escape }}</strong>{{ site.data.home.automatizacion.tePasoMisSkills | escape }}</div>
-        <div class="sample-dm">
-          <strong>{{ site.data.comunes.interfaz.mensajePrivado | escape }}</strong>
-          <fieldset>
-            <legend>
-              {{ site.data.home.automatizacion.holaHeVistoQue | escape }}
-              <span lang="en">{{ site.data.home.automatizacion.hiISawYour | escape }}</span>
-            </legend>
-            <label><input type="radio" name="sample-language" value="es" checked>{{ site.data.comunes.interfaz.espanol | escape }}</label>
-            <label><input type="radio" name="sample-language" value="en">{{ site.data.comunes.interfaz.english | escape }}</label>
-            <p class="sample-es">{{ site.data.home.automatizacion.aquiTienesMisSkills | escape }}</p>
-            <p class="sample-en" lang="en">{{ site.data.home.automatizacion.hereAreMyAnimeveritas | escape }}</p>
-            <details class="sample-link" name="sample-destination">
-              <summary>
-                <span class="sample-es">{{ site.data.comunes.interfaz.verSkills | escape }}</span><span class="sample-en" lang="en">{{ site.data.comunes.interfaz.viewSkills | escape }}</span>
-
-              </summary>
-              <div class="sample-target">
-                <strong class="sample-es">{{ site.data.home.automatizacion.clicSimuladoDestino | escape }}</strong>
-                <strong class="sample-en" lang="en">{{ site.data.home.automatizacion.simulatedClickDestination | escape }}</strong>
-                https://animeveritas.com/skills
-              </div>
-            </details>
-            <details class="sample-link" name="sample-destination">
-              <summary>
-                <span class="sample-es">{{ site.data.home.automatizacion.quieroMiGuia | escape }}</span><span class="sample-en" lang="en">{{ site.data.home.automatizacion.getMyFreeGuide | escape }}</span>
-
-              </summary>
-              <div class="sample-target">
-                <strong class="sample-es">{{ site.data.home.automatizacion.clicSimuladoGuiaGratuita | escape }}</strong>
-                <strong class="sample-en" lang="en">{{ site.data.home.automatizacion.simulatedClickFreeAi | escape }}</strong>
-                https://triplex.example/guia
-              </div>
-            </details>
-          </fieldset>
-        </div>
-      </details>
-      <a class="btn primary" href="automatizacion-redes-sociales.html">{{ site.data.home.automatizacion.probarElPanelCompleto | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
-    </div>
- </article>
-</section>
-<section id="servicios" class="band"><div class="wrap block">
-<div class="kicker"><span></span> {{ site.data.comunes.navegacion.servicios | escape }}</div><h2>{{ site.data.comunes.navegacion.seleccion | escape }}</h2>
-<div class="servicegrid"><div class="indexlist" role="group" aria-label="{{ site.data.servicios.general.ariaSeleccionaUnServicio | escape }}">
-<button data-service="0" aria-pressed="true" aria-controls="oferta-0"><span>01</span>{{ site.data.servicios.web.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="1" aria-pressed="false" aria-controls="oferta-1"><span>02</span>{{ site.data.servicios.seo.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="2" aria-pressed="false" aria-controls="oferta-2"><span>03</span>{{ site.data.servicios.redes.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="3" aria-pressed="false" aria-controls="oferta-3"><span>04</span>{{ site.data.servicios.video.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="4" aria-pressed="false" aria-controls="oferta-4"><span>05</span>{{ site.data.servicios.ia.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><button data-service="5" aria-pressed="false" aria-controls="oferta-5"><span>06</span>{{ site.data.servicios.consultoria.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button></div>
-<div class="offers"><article id="oferta-0" class="offer" ><div class="micro">{{ site.data.servicios.web.etiqueta | escape }}</div><h3>{{ site.data.servicios.web.titulo | escape }}</h3><p>{{ site.data.servicios.web.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.web.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.web.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.web.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="0">{{ site.data.servicios.web.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-1" class="offer" hidden><div class="micro">{{ site.data.servicios.seo.etiqueta | escape }}</div><h3>{{ site.data.servicios.seo.titulo | escape }}</h3><p>{{ site.data.servicios.seo.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.seo.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.seo.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.seo.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="1">{{ site.data.servicios.seo.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-2" class="offer" hidden><div class="micro">{{ site.data.servicios.redes.etiqueta | escape }}</div><h3>{{ site.data.servicios.redes.titulo | escape }}</h3><p>{{ site.data.servicios.redes.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.redes.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.redes.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.redes.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="2">{{ site.data.servicios.redes.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-3" class="offer" hidden><div class="micro">{{ site.data.servicios.video.etiqueta | escape }}</div><h3>{{ site.data.servicios.video.titulo | escape }}</h3><p>{{ site.data.servicios.video.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.video.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.video.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.video.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="3">{{ site.data.servicios.video.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-4" class="offer" hidden><div class="micro">{{ site.data.servicios.ia.etiqueta | escape }}</div><h3>{{ site.data.servicios.ia.titulo | escape }}</h3><p>{{ site.data.servicios.ia.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.ia.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.ia.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.ia.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="4">{{ site.data.servicios.ia.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article><article id="oferta-5" class="offer" hidden><div class="micro">{{ site.data.servicios.consultoria.etiqueta | escape }}</div><h3>{{ site.data.servicios.consultoria.titulo | escape }}</h3><p>{{ site.data.servicios.consultoria.descripcion | escape }}</p><ul><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.consultoria.punto1 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.consultoria.punto2 | escape }}</li><li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.consultoria.punto3 | escape }}</li></ul><a href="#contacto" class="btn primary" data-choose="5">{{ site.data.servicios.consultoria.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a></article></div></div>
-</div></section>
 <section id="guia-gratuita-ia" class="block wrap" aria-labelledby="guia-titulo">
   <div class="guide-copy">
     <div class="kicker"><span></span> {{ site.data.guia.portada.nombre | escape }}</div>
@@ -360,6 +182,258 @@ layout: null
     </form>
   </div>
 </section>
+<section id="trabajos" class="block wrap">
+<div class="kicker"><span></span> {{ site.data.comunes.navegacion.trabajos | escape }}</div>
+<div class="workhead"><h2>{{ site.data.home.trabajos.titulo | escape }}<span>.</span></h2>
+<div class="choose" role="group" aria-label="{{ site.data.home.trabajos.ariaElegirUnTrabajo | escape }}"><button aria-pressed="true" data-case="redes" aria-controls="caso-redes">{{ site.data.home.trabajos.redes | escape }}</button><button aria-pressed="false" data-case="video" aria-controls="caso-video">{{ site.data.home.trabajos.video | escape }}</button><button aria-pressed="false" data-case="web" aria-controls="caso-web">{{ site.data.home.trabajos.web | escape }}</button><button aria-pressed="false" data-case="demo" aria-controls="caso-demo">{{ site.data.home.trabajos.demo | escape }}</button></div></div>
+ <article id="caso-redes" class="case">
+ <div class="social-intro"><div class="globe-view"><div class="world" data-mode="globo">
+      <img src="art/network.webp" width="1290" height="990" alt="" fetchpriority="high">
+      <div class="reach"><span>{{ site.data.comunes.audiencia.titulo | escape }}</span><strong aria-label="{{ site.data.comunes.audiencia.cantidadAccesible | escape }}">{{ site.data.comunes.audiencia.cantidad | escape }}</strong><p>{{ site.data.comunes.audiencia.vistas | escape }}<br>{{ site.data.comunes.audiencia.canales | escape }}</p><small>{{ site.data.comunes.audiencia.promedio | escape }}</small></div>
+      <a class="satellite insta" href="https://www.instagram.com/triplexsolutio/" aria-label="{{ site.data.comunes.audiencia.ariaInstagramDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#ig"/></svg></a>
+      <a class="satellite tiktok" href="https://www.tiktok.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaTiktokDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#tt"/></svg></a>
+      <a class="satellite fb" href="https://www.facebook.com/triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaFacebookDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#fb"/></svg></a>
+      <a class="satellite thread" href="https://www.threads.com/@triplexsolutio" aria-label="{{ site.data.comunes.audiencia.ariaThreadsDeTriplexsolutio | escape }}"><svg aria-hidden="true"><use href="#threads"/></svg></a>
+    </div></div>
+ <div class="social-copy"><h3>{{ site.data.home.redes.titulo | escape }}</h3>
+ <p>{{ site.data.home.redes.en | escape }} <a href="https://www.instagram.com/triplexsolutio/">{{ site.data.comunes.marca.usuario | escape }}</a> {{ site.data.home.redes.contenido | escape }}</p>
+ <p>{{ site.data.home.redes.en | escape }} <a class="domain" href="https://animeveritas.com/">{{ site.data.comunes.marca.web | escape }}</a> {{ site.data.home.redes.colecciones | escape }} <a href="https://www.instagram.com/animeveritas.official/">{{ site.data.comunes.marca.instagramAnime | escape }}</a>{{ site.data.home.redes.unaComunidadDe | escape }} <!--m:avRounded-->más de 23 mil<!--/m--> {{ site.data.home.redes.seguidores | escape }}</p>
+ <a class="igshot" href="https://www.instagram.com/triplexsolutio/"><img loading="lazy" src="muestras/instagram-triplex.jpg" alt="{{ site.data.home.redes.altLasTresPublicacionesFijadas | escape }}"></a>
+ <div class="more"><a href="colaboraciones.html">{{ site.data.home.redes.colaborarEnMisPerfiles | escape }}</a><a href="#servicios" data-service="redes">{{ site.data.home.redes.gestionDeTusRedes | escape }}</a></div>
+ </div></div>
+ <section id="audiencia" aria-label="{{ site.data.comunes.audiencia.titulo | escape }}">
+    <div class="highlights">
+      <div><i><svg aria-hidden="true"><use href="#people"/></svg></i><div><b><!--m:followers-->140.227<!--/m--></b><span>{{ site.data.comunes.audiencia.seguidores | escape }}</span><small><!--m:followersDate-->28 dic 2026<!--/m--></small></div></div>
+      <div><i><svg aria-hidden="true"><use href="#heart"/></svg></i><div><b><!--m:interactions-->59.739<!--/m--></b><span>{{ site.data.comunes.audiencia.interacciones | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
+      <div><i><svg aria-hidden="true"><use href="#activity"/></svg></i><div><b><!--m:engagement-->7,56 %<!--/m--></b><span>{{ site.data.comunes.audiencia.engagement | escape }}</span><small><!--m:igRange-->14 nov – 13 dic 2026<!--/m--></small></div></div>
+    </div>
+    <span class="print-only"><!--m:caption-->{{ site.data.comunes.audiencia.instagram | escape }} · 14 nov – 13 dic 2026 / {{ site.data.comunes.interfaz.seguidores | escape }} · 28 dic 2026<!--/m--></span><div class="profiles">
+      <a href="https://www.instagram.com/triplexsolutio/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:ig-->69.786<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.tiktok.com/@triplexsolutio"><svg aria-hidden="true"><use href="#tt"/></svg><span>{{ site.data.comunes.audiencia.tiktok | escape }}<b><!--m:tt-->25.300<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.instagram.com/animeveritas.official/"><svg aria-hidden="true"><use href="#ig"/></svg><span>{{ site.data.comunes.audiencia.instagram | escape }}<b><!--m:av-->23.361<!--/m--></b><small>{{ site.data.comunes.marca.instagramAnime | escape }}</small></span></a>
+      <a href="https://www.threads.com/@triplexsolutio"><svg aria-hidden="true"><use href="#threads"/></svg><span>{{ site.data.comunes.audiencia.threads | escape }}<b><!--m:threads-->11.988<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://www.facebook.com/triplexsolutio"><svg aria-hidden="true"><use href="#fb"/></svg><span>{{ site.data.comunes.audiencia.facebook | escape }}<b><!--m:fb-->9.085<!--/m--></b><small>{{ site.data.comunes.marca.usuario | escape }}</small></span></a>
+      <a href="https://es.pinterest.com/animeveritas/"><svg aria-hidden="true"><use href="#pinterest"/></svg><span>{{ site.data.comunes.audiencia.pinterest | escape }}<b><!--m:pin-->707<!--/m--></b><small>{{ site.data.comunes.marca.pinterestAnime | escape }}</small></span></a>
+    </div>
+    <button class="breakdown" type="button" aria-expanded="false" aria-controls="fuentes" hidden>{{ site.data.comunes.interfaz.detalleInstagram | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button><div id="fuentes">
+      <div><h3>{{ site.data.comunes.etiquetas.redes | escape }}</h3>
+        <p>{{ site.data.comunes.audiencia.el | escape }} <!--m:engagement-->7,56 %<!--/m--> {{ site.data.comunes.audiencia.mideLasInteraccionesPor | escape }} <!--m:interactions-->59.739<!--/m--> {{ site.data.comunes.audiencia.interaccionesHubo | escape }} <!--m:likes-->42.155<!--/m--> {{ site.data.comunes.audiencia.meGusta | escape }} <!--m:saves-->9.963<!--/m--> {{ site.data.comunes.audiencia.guardados | escape }} <!--m:shares-->4.460<!--/m--> {{ site.data.comunes.audiencia.compartidosY | escape }} <!--m:comments-->343<!--/m--> {{ site.data.comunes.audiencia.comentarios | escape }}</p>
+        <p>{{ site.data.comunes.audiencia.fuenteInstagramVia | escape }} <a class="partner" href="https://windsor.ai?fpr=triplexsolutio-89a67e" rel="sponsored" title="{{ site.data.comunes.audiencia.ayudaEnlaceDeAfiliadoDe | escape }}">{{ site.data.comunes.audiencia.fuente | escape }}</a>{{ site.data.comunes.audiencia.del | escape }} <!--m:period-->14 nov al 13 dic 2026<!--/m-->{{ site.data.comunes.audiencia.seguidoresAcumuladosEnSeis | escape }} <!--m:followersDate-->28 dic 2026<!--/m-->.</p>
+      </div>
+    </div>
+  </section>
+
+
+ </article>
+ <article class="case" id="caso-video" hidden>
+ <div class="players">
+ <div class="film" id="film-encore">
+ <video controls playsinline preload="none" poster="muestras/aula/encore.webp" src="muestras/aula/encore.mp4" aria-label="{{ site.data.home.videos.encore | escape }}"></video>
+ </div>
+ <div class="film" id="film-deku" hidden>
+ <video controls playsinline preload="none" poster="muestras/deku-ulquiorra.jpg" src="muestras/deku-ulquiorra.mp4" aria-label="{{ site.data.home.videos.deku | escape }}"></video>
+ </div>
+ <div class="film" id="film-doraemon" hidden>
+ <video controls playsinline preload="none" poster="muestras/saitama-doraemon.jpg" src="muestras/saitama-doraemon.mp4" aria-label="{{ site.data.home.videos.doraemon | escape }}"></video>
+ </div>
+ <div class="film" id="film-nito" hidden>
+ <video controls playsinline preload="none" poster="muestras/nito.jpg" src="muestras/nito.mp4" aria-label="{{ site.data.home.videos.ariaPunchYElPinguino | escape }}"></video>
+ </div>
+ <div class="film" id="film-freezer" hidden>
+ <video controls playsinline preload="none" poster="muestras/freezer.jpg" src="muestras/freezer.mp4" aria-label="{{ site.data.home.videos.ariaFreezer | escape }}"></video>
+ </div>
+ <div class="film" id="film-ichigo" hidden>
+ <video controls playsinline preload="none" poster="muestras/ichigo-saitama.jpg" src="muestras/ichigo-saitama.mp4" aria-label="{{ site.data.home.videos.ichigo | escape }}"></video>
+ </div>
+ </div>
+ <div class="film-info">
+ <div class="micro">{{ site.data.home.videos.videosConIa | escape }}</div>
+ <div class="synopsis" data-synopsis="encore"><h3>{{ site.data.home.videos.encore | escape }}</h3><p>{{ site.data.home.videos.descripcionEncore | escape }}</p></div>
+ <div class="synopsis" data-synopsis="deku" hidden><h3>{{ site.data.home.videos.deku | escape }}</h3><p>{{ site.data.home.videos.descripcionDeku | escape }}</p></div>
+ <div class="synopsis" data-synopsis="doraemon" hidden><h3>{{ site.data.home.videos.doraemon | escape }}</h3><p>{{ site.data.home.videos.descripcionDoraemon | escape }}</p></div>
+ <div class="synopsis" data-synopsis="nito" hidden><h3>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</h3><p>{{ site.data.home.videos.descripcionPunch | escape }}</p></div>
+ <div class="synopsis" data-synopsis="freezer" hidden><h3>{{ site.data.home.videos.ariaFreezer | escape }}</h3><p>{{ site.data.home.videos.descripcionFreezer | escape }}</p></div>
+ <div class="synopsis" data-synopsis="ichigo" hidden><h3>{{ site.data.home.videos.ichigo | escape }}</h3><p>{{ site.data.home.videos.descripcionIchigo | escape }}</p></div>
+ <div class="playlist" role="group" aria-label="{{ site.data.home.videos.ariaSeleccionarVideo | escape }}">
+ <button data-film="encore" aria-controls="film-encore" aria-pressed="true"><img src="muestras/aula/encore.webp" alt=""><span><b>{{ site.data.home.videos.encore | escape }}</b><small>{{ site.data.home.videos.duracionEncore | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="deku" aria-controls="film-deku" aria-pressed="false"><img src="muestras/deku-ulquiorra.jpg" alt=""><span><b>{{ site.data.home.videos.deku | escape }}</b><small>{{ site.data.home.videos.combateAnime45S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="doraemon" aria-controls="film-doraemon" aria-pressed="false"><img src="muestras/saitama-doraemon.jpg" alt=""><span><b>{{ site.data.home.videos.doraemon | escape }}</b><small>{{ site.data.home.videos.combateAnime32S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="nito" aria-controls="film-nito" aria-pressed="false"><img src="muestras/nito.jpg" alt=""><span><b>{{ site.data.home.videos.ariaPunchYElPinguino | escape }}</b><small>{{ site.data.home.videos.cortometraje30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="freezer" aria-controls="film-freezer" aria-pressed="false"><img src="muestras/freezer.jpg" alt=""><span><b>{{ site.data.home.videos.ariaFreezer | escape }}</b><small>{{ site.data.home.videos.accion30S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ <button data-film="ichigo" aria-controls="film-ichigo" aria-pressed="false"><img src="muestras/ichigo-saitama.jpg" alt=""><span><b>{{ site.data.home.videos.ichigo | escape }}</b><small>{{ site.data.home.videos.combateAnime45S | escape }}</small></span><svg aria-hidden="true"><use href="#reproducir"/></svg></button>
+ </div>
+ <div class="more"><a id="film-service" data-service="video" href="#servicios">{{ site.data.servicios.video.nombre | escape }}</a></div>
+ </div>
+ </article>
+ <article id="caso-web" class="case" hidden>
+ <div class="sitework">
+ <h3><a class="domain" href="https://animeveritas.com/">{{ site.data.comunes.marca.web | escape }}</a></h3>
+ <p>{{ site.data.home.web.descripcion | escape }}</p>
+ <a class="devices" href="https://animeveritas.com/" aria-label="{{ site.data.home.web.ariaVisitarAnimeveritas | escape }}"><img class="screen" src="muestras/av-desk.jpg" alt="{{ site.data.home.web.altBuscadorYColeccionesDe | escape }}"><img class="phone" src="muestras/av-premium-m.jpg" alt="{{ site.data.home.web.altInicioDeAnimeveritasEn | escape }}"></a>
+ </div>
+ <div class="results-column"><div class="report" id="resultados">
+      <div class="report-title"><h3>{{ site.data.comunes.trafico.titulo | escape }}</h3></div>
+      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#web"/></svg><button class="traffic-toggle" aria-expanded="false" aria-controls="trafico" disabled>{{ site.data.comunes.trafico.vercel | escape }} <svg aria-hidden="true"><use href="#chevron"/></svg></button></h4><small><!--m:vercelDate--><time datetime="2026-11-21">21 nov</time> – <time datetime="2026-12-20">20 dic 2026</time><!--/m--></small></div><span><b><!--m:pageviews-->50.894<!--/m--></b>{{ site.data.comunes.trafico.paginas | escape }}</span><span><b><!--m:visitors-->37.039<!--/m--></b>{{ site.data.comunes.trafico.visitas | escape }}</span></div>
+      <section id="trafico" aria-label="{{ site.data.home.web.ariaTraficoDeAnimeveritasCom | escape }}" hidden>
+        <div class="traffic-tabs" role="group" aria-label="{{ site.data.home.web.ariaMetricaDiaria | escape }}">
+          <button aria-pressed="true">{{ site.data.comunes.trafico.visitas | escape }}</button>
+          <button aria-pressed="false">{{ site.data.comunes.trafico.paginas | escape }}</button>
+        </div>
+        <template><!--m:series-->[[521,751],[609,874],[908,1188],[651,956],[641,933],[778,1163],[840,1114],[752,1053],[1261,1610],[1521,1970],[684,1025],[914,1294],[1147,1473],[661,1066],[893,1257],[1455,2125],[1499,1978],[2298,2930],[2439,3178],[1840,2557],[1967,2582],[1282,1826],[2350,3124],[1238,1801],[1026,1535],[1276,1792],[1199,1649],[1430,1918],[1596,2096],[1364,2076]]<!--/m--></template>
+        <div class="traffic-plot">
+          <div class="traffic-axis" aria-hidden="true"></div>
+          <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs>
+            <path fill="url(#area)" stroke="none"/><path vector-effect="non-scaling-stroke"/>
+          </svg>
+          <i hidden></i><span class="traffic-tip" aria-hidden="true" hidden></span>
+          <input type="range" min="0" max="29" value="29" aria-label="{{ site.data.home.web.ariaConsultarTraficoDeCada | escape }}">
+          <div class="traffic-dates" aria-hidden="true"></div>
+        </div>
+        <div class="traffic-head"><strong>{{ site.data.home.web.principalesFuentes | escape }}</strong><span>{{ site.data.comunes.trafico.visitas | escape }}</span></div>
+        <ol><!--m:referrers--><li style="--share:100.00%"><span>google.com</span><b>21.238</b></li><li style="--share:1.66%"><span>{{ site.data.comunes.trafico.brave | escape }}</span><b>352</b></li><li style="--share:0.67%"><span>{{ site.data.comunes.trafico.googleAndroid | escape }}</span><b>142</b></li><li style="--share:0.63%"><span>{{ site.data.comunes.audiencia.instagram | escape }}</span><b>134</b></li><li style="--share:0.59%"><span>{{ site.data.comunes.trafico.pinterestApp | escape }}</span><b>125</b></li><li style="--share:0.26%"><span>pinterest.com</span><b>56</b></li><!--/m--></ol>
+        <small>{{ site.data.home.web.vercelWebAnalyticsAnimeveritas | escape }}</small>
+      </section>
+      <div class="data-row"><div class="data-source"><h4><svg aria-hidden="true"><use href="#search"/></svg>{{ site.data.comunes.trafico.busqueda | escape }}</h4><small><!--m:googleDate--><time datetime="2026-11-30">Noviembre de 2026</time><!--/m--></small></div><span><b><!--m:searchViews-->235.826<!--/m--></b>{{ site.data.comunes.trafico.impresiones | escape }}</span><span><b><!--m:searchClicks-->11.071<!--/m--></b>{{ site.data.comunes.trafico.clics | escape }}</span></div>
+      <div class="data-row">
+        <div class="ad-origin">
+          <div class="data-source"><h4><svg aria-hidden="true"><use href="#ads"/></svg><a class="partner" href="https://beta.publishers.adsterra.com/referral/bw6CxuuBpx" rel="sponsored" title="{{ site.data.home.web.ayudaEnlaceDeAfiliadoDe | escape }}">{{ site.data.comunes.trafico.anuncios | escape }}</a></h4><small><!--m:adsDate--><time datetime="2026-11-30">Noviembre de 2026</time><!--/m--></small></div>
+          <!--m:adRevenue--><span class="ad-revenue"><b>+10,70 $</b><span>{{ site.data.comunes.trafico.ingresos | escape }}</span></span><!--/m-->
+        </div>
+        <span><b><!--m:adViews-->38.180<!--/m--></b>{{ site.data.comunes.trafico.impresiones | escape }}</span><span><b><!--m:adClicks-->2.296<!--/m--></b>{{ site.data.comunes.trafico.clics | escape }}</span>
+      </div>
+    </div><div class="more"><a href="#servicios" data-service="web">{{ site.data.home.web.desarrolloWeb | escape }}</a><a href="#servicios" data-service="seo">{{ site.data.servicios.seo.nombre | escape }}</a></div></div>
+ </article>
+ <article class="case" id="caso-demo" hidden>
+ <div class="description"><div class="micro">{{ site.data.home.automatizacion.automatizacionDeInstagram | escape }}</div><h3>{{ site.data.home.automatizacion.delComentarioAlMensaje | escape }}</h3>
+ <p>{{ site.data.home.automatizacion.heDisenadoUnPanel | escape }}</p>
+ <p>{{ site.data.home.automatizacion.pruebaAComentarSkill | escape }}</p>
+ <div class="more"><a href="#contacto" data-choose="redes">{{ site.data.home.automatizacion.quieroAutomatizarMisRedes | escape }}</a></div>
+ </div>
+ <div class="automation-sample">
+      <div class="sample-heading"><svg aria-hidden="true"><use href="#ig"/></svg> {{ site.data.comunes.audiencia.instagram | escape }} <small>{{ site.data.comunes.interfaz.simulacion | escape }}</small></div>
+      <details>
+        <summary><span class="sample-start">{{ site.data.home.automatizacion.comentarSkill | escape }}</span><span class="sample-again">{{ site.data.home.automatizacion.cerrarEjemplo | escape }}</span><svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <div class="sample-reply"><strong>{{ site.data.comunes.etiquetas.respuestaPublica | escape }}</strong>{{ site.data.home.automatizacion.tePasoMisSkills | escape }}</div>
+        <div class="sample-dm">
+          <strong>{{ site.data.comunes.interfaz.mensajePrivado | escape }}</strong>
+          <fieldset>
+            <legend>
+              {{ site.data.home.automatizacion.holaHeVistoQue | escape }}
+              <span lang="en">{{ site.data.home.automatizacion.hiISawYour | escape }}</span>
+            </legend>
+            <label><input type="radio" name="sample-language" value="es" checked>{{ site.data.comunes.interfaz.espanol | escape }}</label>
+            <label><input type="radio" name="sample-language" value="en">{{ site.data.comunes.interfaz.english | escape }}</label>
+            <p class="sample-es">{{ site.data.home.automatizacion.aquiTienesMisSkills | escape }}</p>
+            <p class="sample-en" lang="en">{{ site.data.home.automatizacion.hereAreMyAnimeveritas | escape }}</p>
+            <details class="sample-link" name="sample-destination">
+              <summary>
+                <span class="sample-es">{{ site.data.comunes.interfaz.verSkills | escape }}</span><span class="sample-en" lang="en">{{ site.data.comunes.interfaz.viewSkills | escape }}</span>
+
+              </summary>
+              <div class="sample-target">
+                <strong class="sample-es">{{ site.data.home.automatizacion.clicSimuladoDestino | escape }}</strong>
+                <strong class="sample-en" lang="en">{{ site.data.home.automatizacion.simulatedClickDestination | escape }}</strong>
+                {{ site.data.comunes.enlaces.skills | escape }}
+              </div>
+            </details>
+            <details class="sample-link" name="sample-destination">
+              <summary>
+                <span class="sample-es">{{ site.data.home.automatizacion.quieroMiGuia | escape }}</span><span class="sample-en" lang="en">{{ site.data.home.automatizacion.getMyFreeGuide | escape }}</span>
+
+              </summary>
+              <div class="sample-target">
+                <strong class="sample-es">{{ site.data.home.automatizacion.clicSimuladoGuiaGratuita | escape }}</strong>
+                <strong class="sample-en" lang="en">{{ site.data.home.automatizacion.simulatedClickFreeAi | escape }}</strong>
+                {{ site.data.comunes.enlaces.ejemploGuia | escape }}
+              </div>
+            </details>
+          </fieldset>
+        </div>
+      </details>
+      <a class="btn primary" href="automatizacion-redes-sociales.html">{{ site.data.home.automatizacion.probarElPanelCompleto | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
+ </article>
+</section>
+<section id="servicios" class="band"><div class="wrap block">
+<div class="kicker"><span></span> {{ site.data.comunes.navegacion.servicios | escape }}</div><h2>{{ site.data.comunes.navegacion.seleccion | escape }}</h2>
+<div class="servicegrid"><div class="indexlist" role="group" aria-label="{{ site.data.servicios.general.ariaSeleccionaUnServicio | escape }}">
+  <button data-service="ia" aria-pressed="true" aria-controls="oferta-ia"><span>01</span>{{ site.data.servicios.ia.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button>
+  <button data-service="video" aria-pressed="false" aria-controls="oferta-video"><span>02</span>{{ site.data.servicios.video.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button>
+  <button data-service="redes" aria-pressed="false" aria-controls="oferta-redes"><span>03</span>{{ site.data.servicios.redes.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button>
+  <button data-service="web" aria-pressed="false" aria-controls="oferta-web"><span>04</span>{{ site.data.servicios.web.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button>
+  <button data-service="consultoria" aria-pressed="false" aria-controls="oferta-consultoria"><span>05</span>{{ site.data.servicios.consultoria.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button>
+  <button data-service="seo" aria-pressed="false" aria-controls="oferta-seo"><span>06</span>{{ site.data.servicios.seo.nombre | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button>
+</div>
+<div class="offers">
+  <article id="oferta-ia" class="offer">
+    <div class="micro">{{ site.data.servicios.ia.etiqueta | escape }}</div>
+    <h3>{{ site.data.servicios.ia.titulo | escape }}</h3>
+    <p>{{ site.data.servicios.ia.descripcion | escape }}</p>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.ia.punto1 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.ia.punto2 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.ia.punto3 | escape }}</li>
+    </ul>
+    <a href="/guia-gratuita-de-ia" class="btn primary">{{ site.data.servicios.ia.accion | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
+  </article>
+  <article id="oferta-video" class="offer" hidden>
+    <div class="micro">{{ site.data.servicios.video.etiqueta | escape }}</div>
+    <h3>{{ site.data.servicios.video.titulo | escape }}</h3>
+    <p>{{ site.data.servicios.video.descripcion | escape }}</p>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.video.punto1 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.video.punto2 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.video.punto3 | escape }}</li>
+    </ul>
+    <a href="#contacto" class="btn primary" data-choose="video">{{ site.data.servicios.general.contactar | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
+  </article>
+  <article id="oferta-redes" class="offer" hidden>
+    <div class="micro">{{ site.data.servicios.redes.etiqueta | escape }}</div>
+    <h3>{{ site.data.servicios.redes.titulo | escape }}</h3>
+    <p>{{ site.data.servicios.redes.descripcion | escape }}</p>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.redes.punto1 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.redes.punto2 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.redes.punto3 | escape }}</li>
+    </ul>
+    <a href="#contacto" class="btn primary" data-choose="redes">{{ site.data.servicios.general.contactar | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
+  </article>
+  <article id="oferta-web" class="offer" hidden>
+    <div class="micro">{{ site.data.servicios.web.etiqueta | escape }}</div>
+    <h3>{{ site.data.servicios.web.titulo | escape }}</h3>
+    <p>{{ site.data.servicios.web.descripcion | escape }}</p>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.web.punto1 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.web.punto2 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.web.punto3 | escape }}</li>
+    </ul>
+    <a href="#contacto" class="btn primary" data-choose="web">{{ site.data.servicios.general.contactar | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
+  </article>
+  <article id="oferta-consultoria" class="offer" hidden>
+    <div class="micro">{{ site.data.servicios.consultoria.etiqueta | escape }}</div>
+    <h3>{{ site.data.servicios.consultoria.titulo | escape }}</h3>
+    <p>{{ site.data.servicios.consultoria.descripcion | escape }}</p>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.consultoria.punto1 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.consultoria.punto2 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.consultoria.punto3 | escape }}</li>
+    </ul>
+    <a href="#contacto" class="btn primary" data-choose="consultoria">{{ site.data.servicios.general.contactar | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
+  </article>
+  <article id="oferta-seo" class="offer" hidden>
+    <div class="micro">{{ site.data.servicios.seo.etiqueta | escape }}</div>
+    <h3>{{ site.data.servicios.seo.titulo | escape }}</h3>
+    <p>{{ site.data.servicios.seo.descripcion | escape }}</p>
+    <ul>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.seo.punto1 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.seo.punto2 | escape }}</li>
+      <li><svg aria-hidden="true"><use href="#check"/></svg>{{ site.data.servicios.seo.punto3 | escape }}</li>
+    </ul>
+    <a href="#contacto" class="btn primary" data-choose="seo">{{ site.data.servicios.general.contactar | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a>
+  </article>
+</div></div>
+</div></section>
 <section id="proceso" class="block wrap">
 <div class="kicker"><span></span> {{ site.data.comunes.navegacion.proceso | escape }}</div><h2>{{ site.data.home.proceso.titulo | escape }}</h2>
 <div class="steps">
@@ -375,9 +449,16 @@ layout: null
 <a class="address" href="mailto:{{ site.data.comunes.interfaz.correo | escape }}"><svg aria-hidden="true"><use href="#email"/></svg> {{ site.data.comunes.interfaz.correo | escape }}</a>
 <div class="partnership"><span>{{ site.data.home.contacto.quieresColaborarConmigo | escape }}</span> <a href="colaboraciones.html">{{ site.data.home.contacto.verAudienciaYTarifas | escape }}</a></div>
 </div>
-<form id="brief"><label>{{ site.data.comunes.navegacion.seleccion | escape }}<select name="tipo"><option value="">{{ site.data.home.contacto.ayuda | escape }}</option><option value="0">{{ site.data.servicios.web.nombre | escape }}</option><option value="1">{{ site.data.servicios.seo.nombre | escape }}</option><option value="2">{{ site.data.servicios.redes.nombre | escape }}</option><option value="3">{{ site.data.servicios.video.nombre | escape }}</option><option value="4">{{ site.data.servicios.ia.consulta | escape }}</option><option value="5">{{ site.data.servicios.consultoria.nombre | escape }}</option></select></label>
-<label>{{ site.data.home.contacto.webOPerfil | escape }} <span>{{ site.data.home.contacto.opcional | escape }}</span><input name="marca" maxlength="160" placeholder="{{ site.data.home.contacto.ejemploTuwebComOTumarca | escape }}" autocomplete="url"></label>
-<label>{{ site.data.home.contacto.queQuieresConseguir | escape }}<textarea required name="objetivo" maxlength="550" placeholder="{{ site.data.home.contacto.ejemploPorEjemploQuieroRenovar | escape }}"></textarea></label>
+<form id="brief"><label>{{ site.data.comunes.navegacion.seleccion | escape }}<select name="tipo"><option value="">{{ site.data.home.contacto.ayuda | escape }}</option>
+  <option value="ia" data-reference="{{ site.data.servicios.ia.referencia | escape }}" data-example="{{ site.data.servicios.ia.ejemplo | escape }}">{{ site.data.servicios.ia.consulta | escape }}</option>
+  <option value="video" data-reference="{{ site.data.servicios.video.referencia | escape }}" data-example="{{ site.data.servicios.video.ejemplo | escape }}">{{ site.data.servicios.video.nombre | escape }}</option>
+  <option value="redes" data-reference="{{ site.data.servicios.redes.referencia | escape }}" data-example="{{ site.data.servicios.redes.ejemplo | escape }}">{{ site.data.servicios.redes.nombre | escape }}</option>
+  <option value="web" data-reference="{{ site.data.servicios.web.referencia | escape }}" data-example="{{ site.data.servicios.web.ejemplo | escape }}">{{ site.data.servicios.web.nombre | escape }}</option>
+  <option value="consultoria" data-reference="{{ site.data.servicios.consultoria.referencia | escape }}" data-example="{{ site.data.servicios.consultoria.ejemplo | escape }}">{{ site.data.servicios.consultoria.nombre | escape }}</option>
+  <option value="seo" data-reference="{{ site.data.servicios.seo.referencia | escape }}" data-example="{{ site.data.servicios.seo.ejemplo | escape }}">{{ site.data.servicios.seo.nombre | escape }}</option>
+</select></label>
+<label>{{ site.data.home.contacto.referencia | escape }} <span>{{ site.data.home.contacto.opcional | escape }}</span><input name="marca" maxlength="160" placeholder="{{ site.data.home.contacto.ejemploReferencia | escape }}" autocomplete="off"></label>
+<label>{{ site.data.home.contacto.queQuieresConseguir | escape }}<textarea required name="objetivo" maxlength="550" placeholder="{{ site.data.home.contacto.ejemploObjetivo | escape }}"></textarea></label>
 <button type="submit" class="btn primary">{{ site.data.comunes.navegacion.prepararCorreo | escape }} <svg aria-hidden="true"><use href="#next"/></svg></button><small>{{ site.data.home.contacto.seAbriraTuAplicacion | escape }}</small>
 <div class="fallback" hidden><label>{{ site.data.home.contacto.tuBorrador | escape }}<textarea readonly name="borrador"></textarea></label><small>{{ site.data.home.contacto.siTuAplicacionNo | escape }} {{ site.data.comunes.interfaz.correo | escape }}.</small></div>
 </form>

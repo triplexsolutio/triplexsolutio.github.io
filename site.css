@@ -118,7 +118,7 @@ h1 em {font-style:normal;color:var(--cyan);text-shadow:0 0 28px #22d3ee29}
 .satellite:hover {transform:translateY(-4px) scale(1.08);box-shadow:0 0 28px #29b3ff88;border-color:var(--cyan);color:white}
 .insta {left:20%;top:30%}
 .thread {left:79%;top:24%;scale:.88}
-.pin {left:81%;top:72%}
+.fb {left:81%;top:72%}
 .tiktok {left:24%;top:76%;scale:.84}
 #audiencia {position:relative}
 .highlights,.quote,.report {

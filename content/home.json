@@ -10,8 +10,8 @@
     "saludo": "Hola, Carlos."
   },
   "portada": {
-    "titulo": "Desarrollo webs.",
-    "destacado": "Creo contenido con IA.",
+    "titulo": "Creo contenido con IA.",
+    "destacado": "Te enseño cómo.",
     "presentacion": "Soy",
     "ejemplo": "son un ejemplo.",
     "ariaProyectosDestacados": "Proyectos destacados",
@@ -25,9 +25,11 @@
     "altPortadaDeAnimeveritas": "Portada de AnimeVeritas",
     "ariaLos10MandamientosPara": "Los 10 mandamientos para usar la IA · Ver Redes sociales",
     "altGokuEnLaPortada": "Goku en la portada de Los 10 mandamientos para usar la IA",
-    "ariaVerDeku": "Ver Deku vs. Ulquiorra",
-    "altDeku": "Deku carga un golpe de energía verde frente a Ulquiorra en el puente",
-    "cargo": ", ingeniero de software y desarrollador front-end",
+    "ariaVerEncore": "Ver el cortometraje Encore",
+    "altEncore": "Una criatura gigante emerge del agua frente al robot",
+    "biografia": ", ingeniero de software. Comparto los prompts y las skills que uso para crear imágenes y vídeos. También gestiono redes sociales y desarrollo webs.",
+    "abrirGuia": "Guía de IA gratis",
+    "verSkills": "Ver skills",
     "ayudaDoraemon": "Saitama y Doraemon · Vídeo con IA",
     "ariaVerDoraemon": "Ver el vídeo completo de Saitama y Doraemon contra Jinwoo"
   },
@@ -37,15 +39,15 @@
     "ayuda": "Ayúdame a decidir",
     "quieresColaborarConmigo": "¿Quieres colaborar conmigo?",
     "verAudienciaYTarifas": "Ver audiencia y tarifas",
-    "webOPerfil": "Web o perfil",
+    "referencia": "Enlace o perfil",
     "opcional": "Opcional",
-    "ejemploTuwebComOTumarca": "tuweb.com o @tumarca",
+    "ejemploReferencia": "@tumarca o un enlace",
     "queQuieresConseguir": "¿Qué quieres conseguir?",
-    "ejemploPorEjemploQuieroRenovar": "Por ejemplo, quiero renovar mi web y necesito ayuda con el diseño y el SEO.",
+    "ejemploObjetivo": "Cuéntame qué tienes en mente y en qué te gustaría que te ayudara.",
     "seAbriraTuAplicacion": "Se abrirá tu aplicación de correo para que revises el mensaje antes de enviarlo.",
     "tuBorrador": "Tu borrador",
     "siTuAplicacionNo": "Si tu aplicación no se abre, copia el texto y escríbeme a",
-    "descripcion": "Puedo ayudarte a dar forma a tu idea y desarrollar tu web desde cero. Si ya tienes un proyecto en marcha, puedo mejorar la navegación, trabajar el SEO o automatizar tareas. También creo contenido con IA y te enseño a hacerlo."
+    "descripcion": "¿Quieres aprender a crear imágenes y vídeos con IA? Puedo enseñarte con un proyecto tuyo. También preparo vídeos promocionales, gestiono redes sociales y diseño webs."
   },
   "trabajos": {
     "titulo": "Proyectos en acción",
@@ -56,8 +58,8 @@
     "ariaElegirUnTrabajo": "Elegir un trabajo"
   },
   "seo": {
-    "titulo": "TriplexSolutio · Desarrollo web, SEO y contenido con IA",
-    "descripcion": "Diseño y desarrollo web, SEO, gestión de redes sociales y creación de imágenes y vídeos con IA. Descubre mis proyectos y mi guía gratuita de IA en siete pasos."
+    "titulo": "TriplexSolutio · Aprende a crear contenido con IA",
+    "descripcion": "Aprende a crear imágenes y vídeos con IA en siete pasos. Descubre el pack de skills, mis proyectos en redes sociales y mi trabajo en desarrollo web."
   },
   "web": {
     "ariaVisitarAnimeveritas": "Visitar AnimeVeritas",
@@ -74,8 +76,8 @@
   },
   "redes": {
     "en": "En",
-    "teEnsenoADesarrollar": "te enseño a desarrollar y gestionar webs y a crear imágenes y vídeos con IA.",
-    "hePuestoEnPractica": "he puesto en práctica lo que enseño. He desarrollado la web y comparto mis colecciones de imágenes creadas con IA en",
+    "contenido": "publico mis vídeos y te enseño cómo creo las imágenes, preparo los prompts y animo cada escena.",
+    "colecciones": "puedes ver mis colecciones de imágenes de anime creadas con IA. También las comparto en",
     "unaComunidadDe": ", una comunidad de",
     "seguidores": "seguidores.",
     "altLasTresPublicacionesFijadas": "Las tres publicaciones fijadas de @triplexsolutio en Instagram sobre el uso de IA, la comparativa de 24 modelos y los prompts",
@@ -86,6 +88,9 @@
   "videos": {
     "videosConIa": "Vídeos con IA",
     "ariaSeleccionarVideo": "Seleccionar vídeo",
+    "encore": "Encore",
+    "descripcionEncore": "Un robot y una criatura gigante se enfrentan en la arena. El combate continúa entre los rascacielos de la ciudad.",
+    "duracionEncore": "Cortometraje · 2 min 07 s",
     "deku": "Deku vs. Ulquiorra",
     "descripcionDeku": "Ulquiorra despliega las alas y deja caer a Deku desde lo alto de un puente. Desde el fondo del cráter, Deku tiene una sola oportunidad de volver a alcanzarlo.",
     "doraemon": "Saitama y Doraemon vs. Jinwoo",
@@ -104,11 +109,11 @@
   "automatizacion": {
     "comentarSkill": "Comentar «SKILL»",
     "cerrarEjemplo": "Cerrar ejemplo",
-    "tePasoMisSkills": "Te paso mis skills por DM 📩 / Check your DMs!",
+    "tePasoMisSkills": "Te paso las skills por DM 📩 / Check your DMs!",
     "holaHeVistoQue": "¡Hola! 👋 He visto que has escrito «SKILL» en una de mis publicaciones. ¿En qué idioma quieres seguir?",
     "hiISawYour": "Hi! I saw your “SKILL” comment. English or Spanish?",
-    "aquiTienesMisSkills": "Aquí tienes mis skills de AnimeVeritas. También te regalo mi guía para crear imágenes con IA.",
-    "hereAreMyAnimeveritas": "Here are my AnimeVeritas skills and a free guide to creating images with AI.",
+    "aquiTienesMisSkills": "Aquí tienes mi pack de skills y la guía gratuita para crear imágenes y vídeos con IA.",
+    "hereAreMyAnimeveritas": "Here’s my skills pack and my free guide to creating images and videos with AI.",
     "clicSimuladoDestino": "Clic simulado · Destino",
     "simulatedClickDestination": "Simulated click · Destination",
     "quieroMiGuia": "🎁 Quiero mi guía",
@@ -127,8 +132,8 @@
     "tePreparoUnaPropuesta": "Te preparo una propuesta",
     "revisamosElTrabajoJuntos": "Revisamos el trabajo juntos",
     "titulo": "¿Qué pasa cuando me escribes?",
-    "mensaje": "Si estás empezando, basta con que me expliques qué quieres hacer. Si ya tienes una web o un perfil en redes, pásame el enlace y dime qué te gustaría mejorar.",
-    "propuesta": "Estudio tu caso y te explico qué haría, qué necesitaría de ti y qué recibirías. Antes de empezar, acordamos el presupuesto y los plazos.",
-    "revision": "Si me encargas una web, pruebas el diseño antes de que la programe. Si es un vídeo, revisas el guion antes de la producción. En una consultoría, te llevas un plan de mejoras por orden de prioridad."
+    "mensaje": "Dime qué quieres hacer y para quién. Si tienes un ejemplo, puedes pasarme el enlace.",
+    "propuesta": "Te cuento qué haría, cuánto costaría y cuándo lo tendrías listo.",
+    "revision": "Te enseño una primera versión. La revisamos juntos y ajusto los detalles antes de la entrega."
   }
 }

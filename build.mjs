@@ -1,8 +1,23 @@
 import { mkdirSync, copyFileSync, readFileSync, writeFileSync, statSync } from 'node:fs';
-import { renderPage } from './ops/contenido.mjs';
+import { content,renderPage } from './ops/contenido.mjs';
+import {sellerDetails,sellerLegal} from './venta/seller.mjs';
 import { aulaPage,guideSlug } from './ops/aula.mjs';
+import {packEnvironment} from './venta/environment.mjs';
+import {previewForm} from './guia/muestra.mjs';
 const classrooms = [guideSlug+'.html'];
-const guide=aulaPage();
+const checkout=packEnvironment(process.env);
+const mode=['preview','production'].includes(checkout?.VERCEL_ENV)?checkout.PACK_MODE:'off';
+const seller=checkout?sellerDetails(checkout):null;
+if(seller){
+  // Verify WinAnsi compatibility and page fit before accepting real orders.
+  const {confirmationPdf}=await import('./venta/confirmation.mjs');
+  const date=Date.UTC(2026,8,28,12);
+  await confirmationPdf({reference:'00000000-0000-0000-0000-000000000000',created:date,acceptedAt:date},false,seller);
+  const {verifyRelease}=await import('./ops/pack-release.mjs');
+  await verifyRelease(checkout);
+}
+const pages=seller?{...content,legales:sellerLegal(seller)}:content;
+const guide=aulaPage(mode);
 const samples=guide+'\n'+readFileSync('index.html','utf8');
 const media=new Set(Array.from(samples.matchAll(/(?:src|poster|data-film)="\/?muestras\/aula\/([\w-]+\.(?:jpg|webp|mp4))"/g),m=>m[1]));
 if(/\/muestras\/aula\/(?![\w-]+\.(?:jpg|webp|mp4)")/.test(guide))throw Error('Ruta multimedia no admitida');
@@ -39,7 +54,7 @@ if (vercelAnalytics) {
 }
 for (const file of files) {
   if(file.endsWith('.html')){
-    const html = classrooms.includes(file)?guide:renderPage(readFileSync(file,'utf8'),file);
+    const html = classrooms.includes(file)?guide:renderPage(readFileSync(file,'utf8'),file,pages);
     if(/<script(?! type="application\/ld\+json"| defer src="(?:audiencia|comunidad|estudio|guia|aula|portada|estimate|traffic|automatizacion-redes-sociales|propuestas\/escena)\.js(?:\?v=\d+)?")/i.test(html)) throw Error('Unexpected script');
     for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const path=url.split(/[?#]/)[0].replace(/^\//,'')||'index.html';
@@ -48,7 +63,7 @@ for (const file of files) {
     const page = vercelAnalytics
       ? html.replace('</head>', '<script type="module" src="/analytics.js"></script>\n</head>')
       : html;
-    writeFileSync('dist/'+file,page);
+    writeFileSync('dist/'+file,file==='index.html'||classrooms.includes(file)?previewForm(page,process.env):page);
   } else if(file==='aula.css'){
     // Keep the home chrome in sync without applying its layouts to the lessons.
     const shared=['site.css','paleta.css','estudio.css','trabajos.css','interfaz.css','guia.css']

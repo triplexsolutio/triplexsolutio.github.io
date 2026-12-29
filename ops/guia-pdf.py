@@ -1,7 +1,7 @@
 """Build the offline guide from content/aula.json. Run python ops/guia-pdf.py.
 
-Links point to localhost by default. Pass --public-links only when preparing
-the public edition. Neither option deploys files or fetches external content.
+The published file always uses triplexsolutio.dev. Pass --local-links to
+generate a separate localhost copy for QA. Neither mode deploys files.
 Requires Python 3.10+, Pillow and ReportLab.
 """
 import argparse
@@ -26,6 +26,7 @@ from reportlab.pdfgen.canvas import Canvas
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "content/aula.json"
 TARGET = ROOT / "muestras/guia-ia.pdf"
+LOCAL_TARGET = ROOT / "outputs/qa/guia-ia-local.pdf"
 GUIDE_PATH = "/guia-gratuita-de-ia"
 W, H = A4
 LEFT = 38
@@ -87,7 +88,7 @@ def lines(text, size, width, font=REGULAR):
 
 
 class Guide:
-    def __init__(self, content, output, *, public_links=False):
+    def __init__(self, content, output, *, public_links=True):
         self.content = content
         origin = "https://triplexsolutio.dev" if public_links else "http://localhost:8077"
         self.guide_url = origin+GUIDE_PATH
@@ -477,7 +478,11 @@ class Guide:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--public-links", action="store_true", help="Link to triplexsolutio.dev.")
+    links = parser.add_mutually_exclusive_group()
+    links.add_argument("--public-links", action="store_true", help="Link to triplexsolutio.dev (default).")
+    links.add_argument("--local-links", dest="public_links", action="store_false",
+                       help="Write a localhost copy in outputs/qa.")
+    parser.set_defaults(public_links=True)
     args = parser.parse_args()
     register_fonts()
     output = BytesIO()
@@ -485,5 +490,7 @@ if __name__ == "__main__":
     binary = output.getvalue()
     if len(binary) > 5_000_000:
         raise ValueError("The guide exceeds the email attachment limit.")
-    TARGET.write_bytes(binary)
-    print(f"{TARGET.name} · {len(binary):,} bytes")
+    target = TARGET if args.public_links else LOCAL_TARGET
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(binary)
+    print(f"{target.relative_to(ROOT)} · {len(binary):,} bytes")

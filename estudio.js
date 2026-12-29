@@ -78,8 +78,19 @@ all('[data-case]').forEach(el=>el.onclick=()=>{
  if(el.dataset.preview)showFilm(el.dataset.preview);
  showCase(el.dataset.case);
 });
+// Direct links to a report must still open its tab when Redes is the default.
+function showLinkedCase(){
+ const target=document.getElementById(location.hash.slice(1));
+ const panel=target?.closest('.case');
+ if(!panel)return false;
+ showCase(panel.id.slice('caso-'.length));
+ if(target.closest('.film'))showFilm(target.closest('.film').id.slice('film-'.length));
+ target.scrollIntoView({block:'start'});
+ return true;
+}
+window.addEventListener('hashchange',showLinkedCase);
 const initialCase=new URLSearchParams(location.search).get('trabajo');
-if(all('.choose button').some(button=>button.dataset.case===initialCase))showCase(initialCase);
+if(!showLinkedCase()&&all('.choose button').some(button=>button.dataset.case===initialCase))showCase(initialCase);
 const brief=one('#brief'),fields=brief.elements;
 function pick(n){
  all('.indexlist button').forEach(el=>el.setAttribute('aria-pressed',el.dataset.service===n));
@@ -89,7 +100,21 @@ all('[data-service]').forEach(el=>el.onclick=()=>{
  pick(el.dataset.service);
  if(el.tagName==='BUTTON'&&matchMedia('(max-width:870px)').matches)one('.offers').scrollIntoView({block:'nearest'});
 });
-all('[data-choose]').forEach(el=>el.onclick=()=>{fields.tipo.value=el.dataset.choose;one('.fallback').hidden=true});
+const defaultExample=fields.objetivo.placeholder,defaultReference=fields.marca.placeholder;
+function updateBrief(){
+ const {example,reference}=fields.tipo.selectedOptions[0].dataset;
+ fields.objetivo.placeholder=example||defaultExample;
+ fields.marca.placeholder=reference||defaultReference;
+ fields.objetivo.setCustomValidity('');
+ one('.fallback').hidden=true;
+}
+all('[data-choose]').forEach(el=>el.onclick=()=>{
+ fields.tipo.value=el.dataset.choose;
+ updateBrief();
+});
+fields.tipo.addEventListener('change',updateBrief);
+window.addEventListener('pageshow',updateBrief);
+updateBrief();
 brief.oninput=()=>{one('.fallback').hidden=true;fields.objetivo.setCustomValidity('')};
 brief.onsubmit=e=>{
  e.preventDefault();

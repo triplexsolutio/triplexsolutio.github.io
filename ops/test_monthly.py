@@ -29,6 +29,12 @@ class MonthlyTests(unittest.TestCase):
         kit=render((ROOT/'ops/media-kit.html').read_text(encoding='utf8'),state,self.now)
         for document in (home,collab,kit):
             self.assertIn('<!--m:av-->24.678',document)
+            self.assertIn('class="satellite fb" href="https://www.facebook.com/triplexsolutio"',document)
+            self.assertNotIn('class="satellite pin"',document)
+            profiles=document.split('class="profiles"',1)[1].split('</div>',1)[0]
+            self.assertEqual(profiles.count('<a '),6)
+            self.assertLess(profiles.index('<!--m:fb-->'),profiles.index('<!--m:pin-->'))
+            self.assertIn('<!--m:pin-->',profiles.rsplit('<a ',1)[1])
         self.assertIn('más de 24 mil',home)
         self.assertNotIn('guia-gratuita-ia',kit)
 

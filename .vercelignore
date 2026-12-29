@@ -1,0 +1,9 @@
+outputs/
+dist/
+.wrangler/
+.vscode/
+.codex-attachments/
+ops/pack-local.py
+.env*
+*.eml
+*.zip

@@ -14,7 +14,6 @@ const svg={
  copy:'M9 9h11v12H9zM15 5V3H4v12h1',
  download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
  book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14',
- bag:'M4 8h16l1 13H3ZM8 10V7a4 4 0 0 1 8 0v3',
 };
 const icons=`<svg aria-hidden="true" class="icons">${Object.entries(svg).map(([id,path])=>`<symbol id="${id}" viewBox="0 0 24 24"><path d="${path}"/></symbol>`).join('')}<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol></svg>`;
 const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
@@ -71,9 +70,9 @@ export function showcase(films) {
  return `<div class="showcase" aria-label="Vídeos destacados" role="region"><div aria-live="polite">${slides}</div>${controls}</div>`;
 }
 const hero=`<section class="wrap hero">
-<div><span class="kicker">Guía gratuita <i></i> 7 pasos</span>
+<div><span class="kicker">Guía gratuita de IA <i></i> 7 pasos</span>
 <h1>Cómo creo<br> imágenes y<br> <em>vídeos con IA</em></h1>
-<p>Genero todo mi contenido en ${higgs('Higgsfield')}. Te enseño cómo uso mis skills para crear imágenes, escribir el guion y dirigir cada plano.</p>
+<p>Genero todo mi contenido en ${higgs('Higgsfield')}. Te enseño cómo uso las skills del pack para crear imágenes, escribir el guion y dirigir cada plano.</p>
 <div class="actions"><a class="btn" href="#proyecto">Empezar la guía ${icon('down')}</a><a class="text-btn" href="#correo">${icon('email')} Recibir el PDF</a></div></div>
 ${showcase(featured)}</section>`;
 const routes=[
@@ -154,28 +153,47 @@ const email=`<section class="wrap mail" id="correo"><div id="guia-gratuita-ia">
 </form></div></section>`;
 
 const viewer=`<dialog id="player" aria-labelledby="film-name"><div class="player-top"><strong id="film-name"></strong><button class="close" aria-label="Cerrar vídeo">${icon('close')}</button></div><video controls playsinline preload="none"></video></dialog>`;
+const price='29,99 €';
 const pack=`<section id="pack" class="wrap catalog" tabindex="-1" aria-labelledby="pack-title">
 <div class="pack-intro"><span class="kicker">TriplexSolutio · Creator Pack</span>
 <h2 id="pack-title">Las ${skills.length} skills de la guía en un ZIP</h2>
 <p>Instala las skills en Codex, copia el prompt del paso que te interesa y añade tus referencias. Tendrás las instrucciones que uso para crear imágenes, dirigir combates y montar mis vídeos.</p></div>
-<div class="offer"><div class="buy-row"><button id="order" class="btn" type="button" disabled>Comprar el pack · 29,99 €</button><span>Pago único · Sin suscripción</span></div>
+<div class="offer"><div class="buy-row"><button id="order" class="btn" type="button" disabled>Comprar el pack · ${price}</button><span>Pago único · Sin suscripción</span></div>
 <small id="order-info">Vista previa. Venta pendiente de activación.</small></div>
 <div class="includes"><span>${icon('download')} Descarga inmediata y por email</span><span>${icon('book')} Guía de instalación en español</span><span>${icon('check')} Plantilla de continuidad</span></div>
 <div class="skill-groups">${[...new Set(skills.map(k=>k.group))].map(group=>`<section>
 <h3>${e(group)}</h3>${skills.filter(k=>k.group===group).map(k=>`<article><h4>${e(k.name)}</h4><p>${e(k.detail)}</p></article>`).join('')}</section>`).join('')}</div>
 <div class="pack-note"><p>Las skills están en inglés. Puedes pedirles las tareas en español. Necesitas un asistente compatible, como Codex. Los programas y los créditos de generación se pagan aparte.</p>
 <a class="text-btn" href="#pasos" id="resume">Volver a la guía ${icon('next')}</a></div></section>
-<dialog id="delivery" aria-labelledby="delivery-title"><button class="close" aria-label="Cerrar">${icon('close')}</button><span class="kicker">Simulación local</span><h2 id="delivery-title">Tu pack está listo</h2><p>Puedes probar la descarga directa y abrir una copia del correo con el ZIP adjunto. Esta prueba no realiza cargos ni envía mensajes.</p><a class="btn" id="zip" download>Descargar ZIP ${icon('download')}</a><!--receipt--></dialog>`;
+<aside class="pack-dock" hidden aria-label="Creator Pack">
+<button id="dock-order" class="btn" type="button" aria-haspopup="dialog">Comprar las ${skills.length} skills</button>
+<div><strong>${price}</strong><span>Pago único</span><a href="#pack">Ver detalles ${icon('next')}</a></div>
+</aside>
+<dialog id="checkout" aria-labelledby="checkout-title">
+<button class="close" type="button" aria-label="Cerrar">${icon('close')}</button>
+<span class="kicker">Creator Pack</span><h2 id="checkout-title">${skills.length} skills en un ZIP</h2>
+<p>Licencia individual para tus proyectos y trabajos para clientes. Recibirás el enlace por email y podrás descargar el ZIP aquí durante 72 horas.</p>
+<form id="purchase">
+<label><input type="checkbox" required name="accept"><span>Acepto las <a href="/aviso-legal.html#compra" target="_blank" rel="noopener">condiciones de compra</a> y he leído la <a href="/privacidad.html#pedidos" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+<label><input type="checkbox" required name="immediate"><span>Quiero recibir el contenido digital de inmediato y entiendo que perderé el derecho de desistimiento cuando comience la entrega.</span></label>
+<p id="checkout-note"></p><button class="btn" type="submit">Pagar ${price} con Stripe</button>
+<small>Un solo pago. Sin suscripción.</small><p role="alert" hidden></p>
+</form></dialog>
+<dialog id="delivery" aria-labelledby="delivery-title"><button class="close" aria-label="Cerrar">${icon('close')}</button><span class="kicker">Creator Pack</span><h2 id="delivery-title">Comprobando el pago</h2><p role="status">Espera un momento mientras confirmamos tu pedido.</p><a class="btn" id="zip" hidden>Descargar ZIP ${icon('download')}</a><a class="guide-eml" id="receipt" hidden download>Descargar el correo de prueba con el ZIP</a><button type="button" class="text-btn" hidden id="retry">Volver a comprobar</button></dialog>`;
 
 
-export function aulaPage(){
+export function aulaPage(mode='off'){
+ const storefront=mode==='off'?pack:pack.replace('id="order" class="btn" type="button" disabled',
+   'id="order" class="btn" type="button" data-mode="'+mode+'" aria-haspopup="dialog"')
+   .replace('Vista previa. Venta pendiente de activación.',mode==='local'?'Simular compra en localhost · Sin cargos ni envíos reales.':mode==='test'?'Entorno de prueba de Stripe · Sin cargos reales.':'Pago seguro con Stripe');
  return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía gratuita de IA para crear imágenes y vídeos | TriplexSolutio</title>
 <meta name="description" content="Aprende a crear imágenes y vídeos con IA en siete pasos. Referencias, fichas, cámara, prompts y ajustes de Kling en Higgsfield.">
+<meta name="referrer" content="strict-origin">
 <link rel="canonical" href="https://triplexsolutio.dev/${guideSlug}">
 <link rel="icon" href="/art/logo.webp"><link rel="stylesheet" href="/aula.css">
 <meta name="ui-guia" content="${e(JSON.stringify(interfaz))}"><script defer src="guia.js"></script>
 <script defer src="aula.js"></script></head><body>${icons}<a class="skip" href="#principal">Saltar al contenido</a>${header}
-<main id="principal">${hero+projects+workshop+reelSection+pack+email}</main>${footer}${viewer}</body></html>`;
+<main id="principal">${hero+projects+workshop+reelSection+storefront+email}</main>${footer}${viewer}</body></html>`;
 }

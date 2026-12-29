@@ -32,8 +32,42 @@ test('one service name updates the tab and the contact selector',()=>{
   const edited=structuredClone(content);
   edited.servicios.video.nombre='Test 123';
   const page=renderPage(source('index'),'index',edited);
-  assert.match(page,/<button data-service="3"[^>]+><span>04<\/span>Test 123 /);
-  assert.match(page,/<option value="3">Test 123<\/option>/);
+  assert.match(page,/<button data-service="video"[^>]+><span>02<\/span>Test 123 /);
+  assert.match(page,/<option value="video"[^>]*>Test 123<\/option>/);
+});
+
+test('homepage prioritizes the guide, the skills pack and social examples',()=>{
+  const page=renderPage(source('index'),'index');
+  const hero=page.split('<div class="introcopy">')[1].split('<div class="stage"')[0];
+  assert.match(page,/<title>TriplexSolutio · Aprende a crear contenido con IA<\/title>/);
+  assert.doesNotMatch(hero,/AnimeVeritas|Trabajemos juntos|Ver resultados/);
+  assert.match(hero,/Guía de IA gratis/);
+  assert.match(hero,/Ver skills/);
+  assert.doesNotMatch(hero,/mis skills/i);
+  assert.deepEqual([...hero.matchAll(/class="btn \w+" href="([^"]+)"/g)].map(m=>m[1]),
+    ['/guia-gratuita-de-ia','/guia-gratuita-de-ia#pack']);
+  assert.ok(page.indexOf('id="guia-gratuita-ia"')<page.indexOf('id="trabajos"'));
+  assert.deepEqual([...page.matchAll(/<button aria-pressed="(\w+)" data-case="(\w+)"/g)].map(m=>m.slice(1)),
+    [['true','redes'],['false','video'],['false','web'],['false','demo']]);
+  assert.match(page,/<article id="caso-redes" class="case">/);
+  assert.match(page,/class="filmcard"[^>]+data-preview="encore"/);
+  assert.match(page,/id="film-encore">\s*<video[^>]+preload="none"[^>]+src="muestras\/aula\/encore.mp4"/);
+});
+
+test('services link to the guide or preselect a matching contact reason',()=>{
+  const page=renderPage(source('index'),'index');
+  const order=['ia','video','redes','web','consultoria','seo'];
+  assert.deepEqual([...page.matchAll(/<button data-service="(\w+)"/g)].map(m=>m[1]),order);
+  assert.deepEqual([...page.matchAll(/<option value="(\w+)"/g)].map(m=>m[1]),order);
+  assert.match(page,/<button data-service="ia" aria-pressed="true"/);
+  for(const key of order){
+    const offer=page.split('id="oferta-'+key+'"')[1].split('</article>')[0];
+    if(key==='ia')assert.ok(offer.includes('href="/guia-gratuita-de-ia"'));
+    else assert.ok(offer.includes('href="#contacto" class="btn primary" data-choose="'+key+'">Contactar'));
+    const {ejemplo,referencia}=content.servicios[key];
+    assert.ok(ejemplo&&referencia);
+    assert.ok(page.includes('value="'+key+'" data-reference="'+referencia+'" data-example="'+ejemplo+'"'));
+  }
 });
 
 test('homepage gives direct access to the seven-step guide and keeps PDF delivery separate',()=>{
@@ -42,10 +76,10 @@ test('homepage gives direct access to the seven-step guide and keeps PDF deliver
   assert.ok(home.replace(/<[^>]+>/g,'').includes(title));
   assert.match(title,/en 7 pasos/);
   assert.doesNotMatch(home,/(?:7|siete) días|Días 1–3|Día 7|Guion gráfico|Tres estilos/i);
-  assert.match(home,/href="#guia-gratuita-ia" class="btn guide-shortcut"[^>]*>Guía<\/a>\s*<a href="#contacto"/);
+  assert.match(home,/href="#guia-gratuita-ia" class="btn guide-shortcut"[^>]*><span aria-hidden="true">🎁<\/span> Guía<\/a>\s*<a href="#contacto"/);
   const section=home.split('<section id="guia-gratuita-ia"')[1].split('</section>')[0];
   assert.match(section,/Pasos 1–3[\s\S]+Pasos 4–6[\s\S]+Paso 7/);
-  assert.match(home,/class="guide-nav" href="#guia-gratuita-ia">Guía gratuita de IA<\/a>/);
+  assert.match(home,/class="guide-nav" href="#guia-gratuita-ia"><span aria-hidden="true">🎁<\/span> Guía gratuita de IA<\/a>/);
   assert.match(section,/href="\/guia-gratuita-de-ia">Abrir guía/);
   assert.match(section,/placeholder="Tu email para recibir la guía en PDF"/);
   assert.match(section,/También puedes recibir la guía en PDF por email/);

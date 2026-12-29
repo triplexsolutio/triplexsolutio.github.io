@@ -20,7 +20,9 @@ El árbol local contiene 49 archivos page.tsx y 92 route.ts bajo src/app/api. Es
 
 ## Diseño y comprobaciones
 
-El titular explica la actividad de Carlos. La biografía combina su formación y la información de AnimeVeritas en un solo párrafo. La audiencia ocupa la derecha de la portada y en móvil aparece debajo de la propuesta. El caso de estudio incorpora los resultados del último mes cerrado. La oferta de proyectos y consultoría dirige al correo de Carlos. Las tarifas se aplican exclusivamente a colaboraciones en redes. La calculadora conserva la selección personalizada al alternar con el pack.
+La portada presenta a Carlos como creador de contenido con IA y explica que enseña su proceso. La cabecera enlaza a la sección de la guía y al contacto. Los dos botones del titular abren directamente la guía gratuita y el pack de skills. La audiencia ocupa la derecha de la portada y en móvil aparece debajo de la propuesta.
+
+La guía precede a los trabajos. La primera pestaña muestra Redes sociales. Le siguen Vídeo con IA, Web y SEO y Automatización. La tarjeta del corto Encore abre su reproductor en la segunda pestaña. El vídeo se carga al reproducirlo. En servicios, la formación enlaza a la guía. Cada botón Contactar selecciona el servicio correspondiente y cambia los ejemplos de los dos campos del formulario. También se puede elegir otro servicio sin perder el mensaje escrito.
 
 La referencia de color es src/app/globals.css de AnimeVeritas. Fondo #050816, titulares blancos y cian #22d3ee, botones de 6 px con degradado de #77f7d5 a #29b3ff, paneles con borde gris azulado, Manrope y Space Grotesk locales. La cabecera y el pie usan una copia optimizada del logo original img/logo_.webp de la revisión 3ae1af3. El favicon conserva la versión img/logo.webp de esa web. El globo es una ilustración de la red de perfiles. Los arcos son decorativos y no indican ubicaciones de visitantes. La proyección de continentes usa [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), datos de dominio público.
 
@@ -52,7 +54,7 @@ La portada integra la variante Three.js del [comparador](propuestas/DESIGN.md). 
 
 La guía está en `/guia-gratuita-de-ia`. El pack se abre en esa misma página, en `#pack`. Los accesos anteriores redirigen a la nueva ubicación. La sección de la home presenta los siete pasos y permite abrir la guía o recibir el PDF por email. El acceso móvil Guía baja a esa sección en la home y al selector de proyectos dentro de la guía.
 
-Los accesos Imágenes, Vídeo y Publicación y análisis abren los pasos 1, 4 y 7. Cada paso muestra un solo prompt para el asistente. En el paso 2 se puede crear la ficha con o sin imágenes adjuntas. El paso 3 cambia el ejemplo y el prompt según se quiera crear un carrusel, una imagen para vídeo o un fondo de pantalla. Los nombres con `$` enlazan directamente a `#pack`, donde se muestran el precio, la compra y las 14 skills del ZIP. El paso 6 incluye un fragmento del prompt original de Kling separado de la petición al asistente. El paso 7 usa Top Scenes Covers para crear la portada y Windsor.ai para comparar publicaciones. La adaptación vertical es opcional.
+Los accesos Imágenes, Vídeo y Publicación y análisis abren los pasos 1, 4 y 7. Cada paso muestra un solo prompt para el asistente. En el paso 2 se puede crear la ficha con o sin imágenes adjuntas. El paso 3 cambia el ejemplo y el prompt según se quiera crear un carrusel, una imagen para vídeo o un fondo de pantalla. Los nombres con `$` enlazan directamente a `#pack`, donde se muestran el precio, la compra y las 16 skills del ZIP. El paso 6 incluye un fragmento del prompt original de Kling separado de la petición al asistente. El paso 7 usa Top Scenes Covers para crear la portada y Windsor.ai para comparar publicaciones. La adaptación vertical es opcional.
 
 La guía reutiliza la cabecera y el pie de la home. `ops/aula.mjs` resuelve los enlaces a sus secciones y `build.mjs` separa los estilos de navegación y del contenido de la guía.
 
@@ -62,6 +64,12 @@ En `content/aula.json`, la lista `featured` controla los destacados. El orden de
 
 ### Revisión local
 
-El método de la web y el PDF comparten `content/aula.json`. Ejecuta `python ops/guia-pdf.py` para regenerar el PDF de pruebas con enlaces locales. `node ops/preview.mjs` prepara el sitio en el puerto 8077 y simula las entregas. Solo ese proceso habilita la descarga de prueba de `outputs/privado`. El generador privado `python ops/pack-local.py --test` depende de las fuentes locales del autor y queda fuera de la compilación web.
+El método de la web y el PDF comparten `content/aula.json`. Ejecuta `python ops/guia-pdf.py` para regenerar el adjunto con enlaces públicos. La opción `--local-links` escribe una copia aparte para control de calidad. La vista previa se inicia con `node ops/preview.mjs`. En el puerto 8077 se puede probar la compra con los dos consentimientos, la descarga y el correo sin dinero ni envíos externos. El ZIP de entrega se prepara fuera del sitio. El constructor privado `python ops/pack-local.py --test` depende de las fuentes locales del autor y queda fuera de Git y del despliegue.
 
-La simulación no registra direcciones ni envía mensajes. El precio es provisional. La página compilada mantiene la venta desactivada. Tras validar el contenido localmente, la preparación para producción incluirá definir la licencia y el cobro, validar los pagos en servidor, generar el PDF con `python ops/guia-pdf.py --public-links` y configurar `GUIDE_PUBLIC_URL=https://triplexsolutio.dev/guia-gratuita-de-ia` para la entrega electrónica.
+### Compra y navegación
+
+Los accesos de la portada se llaman «Guía de IA gratis» y «Ver skills». El botón de la guía lleva un regalo a la izquierda en las cabeceras de escritorio y móvil. Cada mención de una skill en un prompt enlaza a `#pack`.
+
+El botón flotante de compra se mantiene centrado abajo desde que «¿Qué quieres crear?» llega a la mitad de la pantalla hasta que entra en pantalla el botón de compra del pack. Al desplazarse en sentido contrario se aplican los mismos límites. El menú móvil y los diálogos lo ocultan mientras están abiertos. El precio, el pago único y el enlace a los detalles ocupan la segunda fila o se colocan junto al botón en pantallas horizontales de poca altura. La ficha de compra pide los dos consentimientos antes de abrir Stripe Checkout. Se usa una sola ventana de confirmación, sin suscripciones ni registro de usuario.
+
+Los enlaces de descarga caducan a las 72 horas. La guía y el pack se entregan por separado. La guía gratuita se adjunta al correo y el pedido recibe el enlace privado. Consulta [el procedimiento de prueba y configuración](README.md#creator-pack).

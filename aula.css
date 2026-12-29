@@ -1,4 +1,5 @@
 html:root{--mast-height:80px;scroll-padding-top:var(--mast-height);scroll-behavior:auto}
+html:root:has(dialog[open]) .pack-dock{display:none}
 @media(max-width:1050px){html:root{--mast-height:71px}}
 @media(max-width:760px){html:root{--mast-height:66px}}
 @scope (body) to (header,footer,.menu-shade) {
@@ -75,7 +76,7 @@ figcaption span{border-left:1px solid #3c4653;padding-left:14px}
 .route strong{font:600 clamp(18px,1.6vw,25px)/1.1 var(--heading);letter-spacing:-.04em}
 .route-arr{width:36px;height:36px;position:absolute;right:5%;top:8%;color:white;background:#09132299;backdrop-filter:blur(8px);border:1px solid #ffffff55}
 .workshop{display:grid;grid-template-columns:23% minmax(0,1fr);gap:5%;align-items:start}
-aside{position:sticky;top:calc(var(--mast-height) + 24px)}
+.workshop aside{position:sticky;top:calc(var(--mast-height) + 24px)}
 aside h2{font-size:30px}
 aside nav{position:relative;margin:24px 0 16px}
 aside nav a{display:flex;align-items:center;gap:14px;border-radius:7px;min-height:51px;padding:8px 12px;font-size:15px;color:#c2cbd8;font-weight:700}
@@ -145,7 +146,7 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:66dvh;background:bla
  .hero{grid-template-columns:1fr;gap:34px;padding:46px 0}.hero h1{font-size:clamp(52px,8.6vw,70px)}.hero h1 br{display:none}.hero h1 em{white-space:nowrap}.hero p{max-width:56ch}
  .workshop,.group,.price,#guia-gratuita-ia{grid-template-columns:1fr;gap:28px}.three{grid-template-columns:1fr}
  .projects .three{grid-template-columns:repeat(3,1fr);gap:10px}.route{aspect-ratio:.96;padding:14px}.route strong{font-size:18px}.route-arr{width:32px;height:32px}
- aside{position:static;min-width:0}.aside-pack{display:none}aside nav{display:flex;overflow:auto;gap:4px;margin:16px 0 0;padding-bottom:7px}
+ .workshop aside{position:static;min-width:0}.aside-pack{display:none}aside nav{display:flex;overflow:auto;gap:4px;margin:16px 0 0;padding-bottom:7px}
  aside nav a{flex:none;gap:7px;min-height:44px;font-size:14px}aside nav a:focus-visible{outline-offset:-3px}
  .lesson-pair{grid-template-columns:1fr;gap:20px}.lesson-pair figure{max-width:520px}
  .examples .three{gap:40px}.examples a{font-size:14px}.examples article h3{font-size:24px}
@@ -284,7 +285,7 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:66dvh;background:bla
 .pack-intro{max-width:840px;text-align:center;margin:auto}
 .pack-intro .kicker{justify-content:center}
 .pack-intro p{max-width:69ch;margin:16px auto 0;color:#c5d3e2}
-.offer{z-index:2;position:sticky;top:var(--mast-height);display:grid;justify-items:center;gap:6px;margin:12px auto 0;padding:16px 0 12px;background:var(--bg)}
+.offer{display:grid;justify-items:center;gap:6px;margin:12px auto 0;padding:16px 0 12px;background:var(--bg)}
 .buy-row{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%}
 .buy-row .btn{min-height:58px;font-size:18px;width:min(100%,395px);box-shadow:0 8px 32px #31dcff16}
 .buy-row span{font-size:14px;font-weight:700;color:#e0eaf4}
@@ -323,5 +324,35 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:66dvh;background:bla
  .skill-groups article{padding:10px 0}
  .skill-groups h4{font-size:16px}
 }
-@media(max-height:500px){.offer{position:static}}
+.pack-dock{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;width:min(396px,calc(100% - 24px));padding:10px 11px 6px;border:1px solid #39526d;border-radius:17px;background:#0b1525f5;box-shadow:0 12px 40px #0009,0 0 26px #1aaff218;backdrop-filter:blur(16px);font:600 14px/1.35 Manrope,sans-serif}
+.pack-dock .btn{width:100%;padding:11px 14px;min-height:45px;font-size:16px;border-radius:9px}
+.pack-dock>div,.pack-dock a{display:flex;align-items:center;justify-content:center;gap:10px}
+.pack-dock strong{font-size:15px}
+.pack-dock span{color:#91ecfa;font-size:12px;background:#0d3545;border-radius:5px;padding:3px 7px}
+.pack-dock a{min-height:36px;font-size:13px;gap:5px;color:#ebf3fb}
+.pack-dock a:before{content:"";height:16px;width:1px;background:#344a61;margin-right:6px}
+.pack-dock a:hover,.pack-dock a:focus-visible{color:var(--blue)}
+.pack-dock a svg{width:16px}
+main:has(.pack-dock:not([hidden])) :is(a,button,input){scroll-margin-bottom:calc(135px + env(safe-area-inset-bottom))}
+main[inert] .pack-dock{display:none}
+#checkout,#delivery{padding:34px;width:min(92vw,480px);font:500 15px/1.55 Manrope,sans-serif}
+#checkout .close{position:absolute;right:12px;top:12px}
+#checkout h2,#delivery h2{font-size:clamp(25px,4vw,35px)}
+#checkout p{color:#cad9ea;margin:14px 0 20px}
+#purchase label{display:flex;align-items:flex-start;gap:10px;margin:14px 0;cursor:pointer;font-size:14px}
+#purchase input{flex:0 0 18px;width:18px;height:18px;accent-color:var(--blue);margin:2px 0}
+#purchase a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#purchase .btn,#delivery .btn{width:100%}
+#purchase small{display:block;color:#aab8ca;margin-top:8px;text-align:center}
+#purchase #checkout-note{font-size:13px;color:#90ebff}
+#purchase p[role="alert"]{color:#ffbcb2;margin-bottom:0}
+@media(max-width:480px){
+ #checkout,#delivery{padding:28px 20px 20px}
+ .pack-dock{bottom:calc(8px + env(safe-area-inset-bottom));padding:8px 8px 3px}
+ .pack-dock>div{gap:7px}.pack-dock .btn{font-size:15px}
+}
+@media(max-height:500px) and (min-width:540px){
+ .pack-dock{display:flex;align-items:center;width:max-content;max-width:calc(100% - 24px);gap:14px;bottom:calc(6px + env(safe-area-inset-bottom));padding:6px 12px 6px 6px}
+ .pack-dock .btn{width:auto;font-size:14px;padding:8px 12px;min-height:40px}
+}
 }

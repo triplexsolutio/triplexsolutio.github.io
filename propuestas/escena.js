@@ -65,7 +65,7 @@ for (const world of document.querySelectorAll('.world')) {
   detail.querySelector('p').textContent=ui.seguidores;
   const profiles = [...document.querySelectorAll('.profiles a')];
   const metrics = [];
-  for (const selector of ['.insta','.thread','.pin','.tiktok']) {
+  for (const selector of ['.insta','.thread','.fb','.tiktok']) {
     const link = world.querySelector('.satellite' + selector);
     if (!link) continue;
     const profile = profiles.find(a => a.href === link.href);

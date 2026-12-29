@@ -3,5 +3,6 @@ __pycache__/
 .vercel
 .env*
 node_modules/
-/outputs/privado/
-/outputs/qa/
+/outputs/
+/.codex-attachments/
+/ops/pack-local.py

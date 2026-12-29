@@ -11,6 +11,9 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "@vercel/blob": "3.0.0"
+    "@vercel/blob": "3.0.0",
+    "nodemailer": "11.4.1",
+    "pdf-lib": "1.17.1",
+    "stripe": "23.4.0"
   }
 }

@@ -23,7 +23,8 @@
   const detail = send.querySelector('.guide-detail');
   const check = form.querySelector('#guia-check');
   const idle = label?.textContent ?? '';
-  const sample = ['localhost','127.0.0.1'].includes(location.hostname) && form.querySelector('.guide-eml');
+  const hostedSample = form.hasAttribute('data-sample');
+  const sample = (hostedSample || ['localhost','127.0.0.1'].includes(location.hostname)) && form.querySelector('.guide-eml');
   const inbox = ui.bandeja;
   let ready;
 
@@ -114,10 +115,10 @@
         if (!token) throw Error();
       }
       sending=true;
-      display('busy',ui.enviando);
+      if (!hostedSample) display('busy',ui.enviando);
       const response=await fetch(form.action,{
         method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({email:address,token}),signal:AbortSignal.timeout(26000)
+        body:JSON.stringify(hostedSample?{preview:true}:{email:address,token}),signal:AbortSignal.timeout(26000)
       });
       if (response.status===400) return display('error',ui.correoInvalido);
       if (response.status===403) return display('error',ui.verificacionPendiente,ui.reintentar);
@@ -137,10 +138,11 @@
         return display('done',ui.solicitudRecibida,ui.espera);
       }
       if (!data.accepted) throw Error();
+      document.dispatchEvent(new CustomEvent('creator-event',{detail:'guide_requested'}));
       form.reset();
       display('done',ui.enviada,inbox);
     } catch {
-      display('error',sending?ui.envioSinConfirmar:ui.errorVerificacion,ui.reintentar);
+      display('error',hostedSample?'No se pudo preparar el correo.':sending?ui.envioSinConfirmar:ui.errorVerificacion,ui.reintentar);
     } finally {
       email.readOnly=false;
     }

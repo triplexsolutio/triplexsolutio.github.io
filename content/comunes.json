@@ -55,7 +55,7 @@
     "disponible": "Disponible para colaboraciones",
     "juntos": "Trabajemos juntos",
     "resultados": "Ver resultados",
-    "skills": "Descubre mis skills de IA",
+    "skills": "Descubre el pack de skills de IA",
     "seleccion": "¿Qué necesitas?",
     "ariaNavegacionPrincipal": "Navegación principal",
     "prepararCorreo": "Preparar correo"
@@ -73,8 +73,8 @@
     "instagram": "Instagram",
     "tiktok": "TikTok",
     "threads": "Threads",
-    "pinterest": "Pinterest",
     "facebook": "Facebook",
+    "pinterest": "Pinterest",
     "fuente": "Windsor.ai",
     "el": "El",
     "mideLasInteraccionesPor": "mide las interacciones por visualización. Entre las",
@@ -89,7 +89,7 @@
     "seguidoresAcumuladosEnSeis": ". Seguidores acumulados en seis perfiles a",
     "ariaInstagramDeTriplexsolutio": "Instagram de TriplexSolutio",
     "ariaTiktokDeTriplexsolutio": "TikTok de TriplexSolutio",
-    "ariaPinterestDeAnimeveritas": "Pinterest de AnimeVeritas",
+    "ariaFacebookDeTriplexsolutio": "Facebook de TriplexSolutio",
     "ariaThreadsDeTriplexsolutio": "Threads de TriplexSolutio"
   },
   "trafico": {
@@ -128,7 +128,7 @@
     "tuttifrutti": "TuttiFrutti"
   },
   "enlaces": {
-    "skills": "https://animeveritas.com/skills",
-    "ejemploGuia": "https://triplex.example/guia"
+    "skills": "https://triplexsolutio.dev/guia-gratuita-de-ia#pack",
+    "ejemploGuia": "https://triplexsolutio.dev/guia-gratuita-de-ia"
   }
 }
