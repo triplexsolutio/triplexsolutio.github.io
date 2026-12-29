@@ -2,7 +2,7 @@
 layout: null
 ---
 <!doctype html>
-<html lang="es">
+<html lang="{{ site.data.comunes.lang | escape }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,7 +12,7 @@ layout: null
 <link rel="icon" type="image/webp" href="art/logo.webp">
 <link rel="stylesheet" href="site.css?v=25">
 <link rel="stylesheet" href="automatizacion-redes-sociales.css?v=5">
-<script defer src="automatizacion-redes-sociales.js?v=101"></script>
+<script defer src="automatizacion-redes-sociales.js?v=102"></script>
 <link rel="stylesheet" href="interfaz.css?v=3">
 <meta name="ui-automatizacion" content="{{ site.data.automatizacion.interfaz | jsonify | escape }}">
 <meta name="ui-comunes" content="{{ site.data.comunes.interfaz | jsonify | escape }}">
@@ -36,7 +36,7 @@ layout: null
 <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 4.5-5"/></symbol>
 <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
 <symbol id="both" viewBox="0 0 24 24"><path d="M16 11V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10l4-3h2M9 10a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11l-4-3h-6a2 2 0 0 1-2-2Z"/></symbol></svg>
-<header><a class="demoBrand" href="index.html?trabajo=demo#trabajos" aria-label="{{ site.data.automatizacion.cabecera.ariaVolverALaPortada | escape }}"><img width="34" height="34" src="art/triplexsolutio.webp" alt=""><span>{{ site.data.comunes.marca.primeraParte | escape }}<b>{{ site.data.comunes.marca.segundaParte | escape }}</b></span></a><div class="headerTools"><button type="button" id="themeToggle" aria-label="{{ site.data.automatizacion.cabecera.ariaCambiarAModoClaro | escape }}">
+<header><a class="demoBrand" href="index.html?trabajo=demo#trabajos" aria-label="{{ site.data.automatizacion.cabecera.ariaVolverALaPortada | escape }}"><img width="34" height="34" src="art/triplexsolutio.webp" alt=""><span>{{ site.data.comunes.marca.primeraParte | escape }}<b>{{ site.data.comunes.marca.segundaParte | escape }}</b></span></a><div class="headerTools"><!--language--><button type="button" id="themeToggle" aria-label="{{ site.data.automatizacion.cabecera.ariaCambiarAModoClaro | escape }}">
 <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
 <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.4a9 9 0 1 0 11 11.1Z"/></svg>
 <span id="themeLabel">{{ site.data.automatizacion.interfaz.modoClaro | escape }}</span></button><a class="headerLink" href="#oferta">{{ site.data.automatizacion.cabecera.pedirPropuesta | escape }} <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></header>

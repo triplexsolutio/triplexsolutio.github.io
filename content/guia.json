@@ -1,11 +1,18 @@
 {
   "local": {
+    "generar": "Generar correo",
+    "vista": "Vista previa. Descarga el correo de prueba sin enviar ni registrar datos.",
+    "pdf": "Guía en PDF",
+    "prueba": "Correo de prueba",
+    "titulo": "Prueba el correo de la guía",
+    "muestra": "Abre el archivo .eml en tu aplicación de correo para ver los siete pasos y el PDF adjunto.",
     "aviso": "Prueba local sin envío ni registro real.",
     "boton": "Probar envío",
     "listo": "Correo de prueba listo",
     "descargar": "Descargar el correo de prueba con el PDF"
   },
   "interfaz": {
+    "errorMuestra": "No se pudo preparar el correo.",
     "bandeja": "Revisa tu bandeja de entrada o la carpeta de spam.",
     "verificar": "Completa la verificación de abajo",
     "correoInvalido": "Revisa tu dirección de correo",

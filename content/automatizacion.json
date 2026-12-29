@@ -1,5 +1,8 @@
 {
   "interfaz": {
+    "apertura": "«",
+    "cierre": "»",
+    "cierreComentario": "».",
     "modoOscuro": "Modo oscuro",
     "modoClaro": "Modo claro",
     "cambiarA": "Cambiar a",

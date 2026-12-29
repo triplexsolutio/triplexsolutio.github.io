@@ -135,7 +135,7 @@ nav a{font-size:13px}
 figcaption{font-size:11px;gap:5px;flex-wrap:wrap}
 .more{gap:14px}
 }
-@media(max-width:870px){
+@media(max-width:970px){
 .burger{display:grid;gap:6px;align-content:center;justify-content:center;width:42px;height:44px;margin-right:-10px}
 .burger span{width:21px;height:2px;background:#e8f4ff;transition:transform .2s}
 .burger[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
@@ -156,6 +156,8 @@ html:has(#menu.open){overflow:hidden}
 #menu.open a:last-child{border-bottom:0}
 nav a{font-size:16px;min-height:54px;border-bottom:1px solid var(--faint)}
 .hello{margin-left:auto;margin-right:10px}
+}
+@media(max-width:870px){
 .hero .btn{padding-inline:10px;font-size:13px}
 .hero .actions{flex-wrap:wrap}
 .sig{font-size:12px}

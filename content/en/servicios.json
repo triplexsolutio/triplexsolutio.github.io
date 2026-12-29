@@ -1,0 +1,74 @@
+{
+  "ia": {
+    "nombre": "Learn to use AI",
+    "etiqueta": "Free guide",
+    "titulo": "Learn to create images and videos with AI",
+    "descripcion": "Follow the seven steps I use to make my videos. Each step includes an example and a prompt you can adapt to your idea.",
+    "punto1": "Create character sheets and images",
+    "punto2": "Write the script, plan the shots and generate the video",
+    "punto3": "Design the cover and analyse the results",
+    "accion": "Free AI guide",
+    "consulta": "Learn to use AI",
+    "referencia": "An example you like",
+    "ejemplo": "I’d like to learn how to keep a character consistent across scenes in a video."
+  },
+  "video": {
+    "nombre": "Promotional videos",
+    "etiqueta": "Video production",
+    "titulo": "Showcase your product or service on video",
+    "descripcion": "Tell me what you sell and who you want to reach. I’ll propose a script and create the video using your footage, AI-generated visuals or both.",
+    "punto1": "A script and visual concept for you to review",
+    "punto2": "Editing, sound and subtitles",
+    "punto3": "Formats for social media and the web",
+    "referencia": "Your product or a video",
+    "ejemplo": "I’d like a 30-second video introducing my product on Instagram."
+  },
+  "redes": {
+    "nombre": "Social media management",
+    "etiqueta": "Monthly management",
+    "titulo": "I’ll manage your social media",
+    "descripcion": "We’ll agree on what to post and where. I’ll create the content, send it to you for review and publish it once you approve.",
+    "punto1": "A posting calendar for each platform",
+    "punto2": "Scripts, images, carousels and reels",
+    "punto3": "Monthly analysis of reach and interactions",
+    "referencia": "@yourbrand",
+    "ejemplo": "I need help planning, creating and publishing content on Instagram and TikTok."
+  },
+  "web": {
+    "nombre": "Web design and development",
+    "etiqueta": "Website project",
+    "titulo": "Build a new website or update your current one",
+    "descripcion": "We’ll decide what visitors should be able to do on your site. I’ll show you the design, build the pages and publish them.",
+    "punto1": "A prototype to test the navigation",
+    "punto2": "Mobile and desktop design",
+    "punto3": "Forms and visitor analytics",
+    "referencia": "Your website or a site you like",
+    "ejemplo": "I need a website to showcase my projects and receive quote requests."
+  },
+  "consultoria": {
+    "nombre": "Marketing and UX consulting",
+    "etiqueta": "Consulting",
+    "titulo": "What happens after the click?",
+    "descripcion": "I’ll follow the path from a post or ad to a sign-up, enquiry or purchase. I’ll show you where people might hesitate and what changes I’d test.",
+    "punto1": "A review of your offer and messaging",
+    "punto2": "Examples of changes to the copy and design",
+    "punto3": "Metrics to see what works",
+    "referencia": "Your campaign or product",
+    "ejemplo": "People click on my ads, but few complete the sign-up process. I’d like to know why."
+  },
+  "seo": {
+    "nombre": "Search engine optimisation",
+    "etiqueta": "Monthly tracking",
+    "titulo": "Help customers find you on Google",
+    "descripcion": "I’ll research how customers search for what you offer, check which pages appear on Google and improve your site’s content and structure.",
+    "punto1": "Technical review and keyword research",
+    "punto2": "Improvements to titles, content and internal links",
+    "punto3": "Monthly report on rankings, clicks and visits",
+    "referencia": "Your website",
+    "ejemplo": "I’d like my services to show up when people search for them in my city."
+  },
+  "general": {
+    "ariaSeleccionaUnServicio": "Select a service",
+    "contactar": "Contact me"
+  }
+}

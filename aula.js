@@ -1,5 +1,6 @@
 'use strict';
 {
+  const ui=JSON.parse(document.querySelector('meta[name="ui-clase"]').content);
   const $=selector=>document.querySelector(selector);
   const all=selector=>Array.from(document.querySelectorAll(selector));
   const navMenu=$('#menu'), trigger=$('.burger');
@@ -15,7 +16,7 @@
     setMenu(!navMenu.classList.contains('open'));
     if(!event.detail&&navMenu.classList.contains('open'))navMenu.querySelector('a').focus({preventScroll:true});
   });
-  matchMedia('(max-width:870px)').addEventListener('change',()=>setMenu(false));
+  matchMedia('(max-width:970px)').addEventListener('change',()=>setMenu(false));
   window.addEventListener('pageshow',()=>setMenu(false));
   document.addEventListener('click',event=>{
     if(trigger.contains(event.target)||!navMenu.classList.contains('open'))return;
@@ -81,7 +82,7 @@
       for(const field of ['.option-view','.prompt-text']){
         lesson.querySelectorAll(field).forEach((el,i)=>el.hidden=i!==index);
       }
-      lesson.querySelector('.copy span').textContent='Copiar';
+      lesson.querySelector('.copy span').textContent=ui.copiar;
     }));
   }
   for(const button of all('.copy'))button.addEventListener('click',async()=>{
@@ -89,15 +90,15 @@
     const label=button.querySelector('span');
     try {
       await navigator.clipboard.writeText(paragraph.textContent);
-      label.textContent='Copiado';
+      label.textContent=ui.copiado;
     } catch {
       const range=document.createRange();
       range.selectNodeContents(paragraph);
       getSelection().removeAllRanges();
       getSelection().addRange(range);
-      label.textContent='Texto seleccionado';
+      label.textContent=ui.seleccionado;
     }
-    setTimeout(()=>{label.textContent='Copiar'},2200);
+    setTimeout(()=>{label.textContent=ui.copiar},2200);
   });
 
   const dialog=$('#player');
@@ -131,7 +132,7 @@
   const checkout=$('#checkout'), form=$('#purchase'), delivery=$('#delivery');
   const signal=name=>document.dispatchEvent(new CustomEvent('creator-event',{detail:name}));
   const pack=$('#pack'), projects=$('#proyecto');
-  if(!mode)$('#dock-order').textContent='Ver las '+all('.skill-groups article').length+' skills';
+  if(!mode)$('#dock-order').textContent=ui.ver+' '+all('.skill-groups article').length+' skills';
   function updateDock(){
     // One continuous range, independent of the controls scrolling behind the dock.
     const reading=projects.getBoundingClientRect().top<=innerHeight/2;
@@ -149,8 +150,12 @@
   updateDock();
   const submit=form.querySelector('button[type="submit"]'), warning=form.querySelector('[role="alert"]');
   if(mode==='local'||mode==='test'){
-    $('#checkout-note').textContent=mode==='local'?'Simulación local. No se te cobrará ni se enviarán correos.':'Estás en el entorno de pruebas de Stripe.';
-    submit.textContent=mode==='local'?'Simular compra · 29,99 €':'Probar pago con Stripe';
+    $('#checkout-note').textContent=mode==='local'?ui.simulacion:ui.pruebas;
+    submit.textContent=mode==='local'?ui.simular:ui.pagoPrueba;
+  }
+  for(const field of form.querySelectorAll('input[required]')){
+    field.addEventListener('invalid',()=>field.setCustomValidity(ui.consentimiento));
+    field.addEventListener('change',()=>field.setCustomValidity(''));
   }
   function begin(){
     if(!mode){location.hash=pack.id;return}
@@ -166,7 +171,7 @@
     warning.hidden=true;
     try{
       const response=await fetch('/api/creator-pack',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({accept:form.elements.accept.checked,immediate:form.elements.immediate.checked}),
+        body:JSON.stringify({lang:document.documentElement.lang,accept:form.elements.accept.checked,immediate:form.elements.immediate.checked}),
         signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw Error();
       const target=new URL((await response.json()).url);
@@ -176,7 +181,7 @@
     }catch{
       submit.disabled=false;
       warning.hidden=false;
-      warning.textContent='No hemos podido abrir el pago. Vuelve a intentarlo en unos instantes.';
+      warning.textContent=ui.errorPago;
     }
   });
   window.addEventListener('pageshow',()=>{submit.disabled=false});
@@ -195,7 +200,7 @@
     if(zip.hasAttribute('aria-busy'))return;
     zip.setAttribute('aria-busy','true');
     const status=$('#delivery [role=status]');
-    status.textContent='Preparando el ZIP…';
+    status.textContent=ui.preparando;
     try{
       const response=await fetch(zip.href,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(30000)});
       if(!delivery.open)return;
@@ -203,7 +208,7 @@
         zip.hidden=true;
         zip.removeAttribute('href');
         $('#receipt').hidden=true;
-        showState('Descarga no disponible',response.status===410?'Este enlace ya no está disponible. Si necesitas ayuda, escríbeme con tu referencia de compra.':'No se ha podido validar el enlace. Vuelve a comprobar el pedido.');
+        showState(ui.noDisponible,response.status===410?ui.caducado:ui.errorEnlace);
         retry.hidden=response.status!==403;
         return;
       }
@@ -218,7 +223,7 @@
       setTimeout(()=>URL.revokeObjectURL(save.href),60000);
       status.textContent=downloadMessage;
     }catch{
-      if(delivery.open)status.textContent='No se ha podido descargar el ZIP. Vuelve a intentarlo sin repetir el pago.';
+      if(delivery.open)status.textContent=ui.errorDescarga;
     }finally{
       zip.removeAttribute('aria-busy');
     }
@@ -236,8 +241,8 @@
       const result=await res.json();
       if(!delivery.open)return;
       if(result.status==='paid'&&result.download?.startsWith('/api/creator-pack?token=')){
-        downloadMessage=mode==='local'?'Descarga el ZIP o revisa el correo de prueba. No se ha realizado ningún cargo ni envío.':mode==='test'?'Pago de prueba confirmado. Puedes comprobar el ZIP.':'Guarda tu ZIP. También recibirás el enlace por correo. Estará disponible durante 72 horas.';
-        showState('Tu pack está listo',downloadMessage);
+        downloadMessage=mode==='local'?ui.listoLocal:mode==='test'?ui.listoPrueba:ui.listo;
+        showState(ui.packListo,downloadMessage);
         zip.href=result.download;
         zip.hidden=false;
         if(mode==='local'&&result.mail?.startsWith('/api/creator-pack?mail=')){
@@ -248,27 +253,27 @@
         return;
       }
       if(result.status==='refunded'||result.status==='expired'){
-        showState('Descarga no disponible',result.status==='refunded'?'El pago se ha devuelto.':'El enlace ha caducado. Escríbeme con tu referencia de compra.');
+        showState(ui.noDisponible,result.status==='refunded'?ui.devuelto:ui.expirado);
         return;
       }
       if(result.status!=='pending')throw Error();
       if(attempt<7){poll=setTimeout(()=>check(attempt+1),2200);return}
-      showState('Pago pendiente',mode==='live'?'Te enviaremos el enlace cuando se confirme el pago. No tienes que volver a pagar.':'Stripe aún no ha confirmado la prueba. Vuelve a comprobar el estado en unos segundos.');
+      showState(ui.pendiente,mode==='live'?ui.confirmacion:ui.pendientePrueba);
     }catch{
       if(!delivery.open)return;
-      showState('Falta confirmar el pago',mode==='live'?'Comprueba tu correo o vuelve a consultar el estado antes de repetir la compra.':'No se ha podido comprobar el pago de prueba. Vuelve a consultar el estado.');
+      showState(ui.sinConfirmar,mode==='live'?ui.revisar:ui.revisarPrueba);
     }
     retry.hidden=false;
   }
   if(mode&&(session||params.has('cancelado'))){
     history.replaceState(null,'',location.pathname+'#pack');
     if(session){
-      showState('Comprobando el pago','Espera un momento mientras confirmamos tu pedido.');
+      showState(ui.comprobando,ui.espera);
       retry.addEventListener('click',()=>check());
       delivery.addEventListener('close',()=>clearTimeout(poll));
       check();
     }else{
-      showState('Compra cancelada','Puedes seguir con la guía y volver al pack cuando quieras.');
+      showState(ui.cancelado,ui.continuar);
       signal('checkout_cancel');
     }
   }

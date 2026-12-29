@@ -13,9 +13,10 @@ document.addEventListener('creator-event',({detail})=>{
 document.addEventListener('click',event=>{
   const a=event.target.closest('a[href]');
   if(!a)return;
+  if(a.hreflang)return;
   if(a.hostname==='higgsfield.ai'||a.hostname==='windsor.ai'){
     track('affiliate_click',{provider:a.hostname});
-  }else if(a.origin===location.origin && a.pathname==='/guia-gratuita-de-ia'){
+  }else if(a.origin===location.origin && ['/guia-gratuita-de-ia','/en/guia-gratuita-de-ia'].includes(a.pathname)){
     if(a.hash==='#pack')track('pack_details');
     else if(location.pathname!==a.pathname)track('guide_open');
   }

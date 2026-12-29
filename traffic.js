@@ -1,4 +1,5 @@
 {
+  const locale=document.documentElement.lang==='en'?'en-GB':'es-ES';
   const perDay = JSON.parse(document.querySelector('meta[name="ui-comunes"]').content).porDia;
   const panel = document.querySelector('#trafico');
   const toggle = document.querySelector('.traffic-toggle');
@@ -11,8 +12,8 @@
   const series = JSON.parse(panel.querySelector('template').content.textContent);
   const start = Date.parse(toggle.closest('.data-source').querySelector('time').dateTime);
   const day = i => new Date(start + i*86400000)
-    .toLocaleDateString('es-ES',{day:'numeric',month:'short',timeZone:'UTC'});
-  const num = n => new Intl.NumberFormat('es-ES',{useGrouping:'always'}).format(n);
+    .toLocaleDateString(locale,{day:'numeric',month:'short',timeZone:'UTC'});
+  const num = n => new Intl.NumberFormat(locale,{useGrouping:'always'}).format(n);
   let values, max;
   const x = i => i/(values.length-1);
   const y = i => 1-values[i]/max;

@@ -213,8 +213,9 @@ if (document.querySelector("#trafico")) {
   if (!toggle.disabled && values.length > 1 && peak > 0) {
     const first = toggle.closest('.data-source').querySelector('time').dateTime;
     const date = new Date(Date.parse(first) + values.indexOf(peak) * 86400000);
-    const day = date.toLocaleDateString('es-ES',{day:'numeric', month:'short',timeZone:'UTC'});
-    const count = peak.toLocaleString('es-ES',{useGrouping:'always'});
+    const locale=document.documentElement.lang==='en'?'en-GB':'es-ES';
+    const day = date.toLocaleDateString(locale,{day:'numeric', month:'short',timeZone:'UTC'});
+    const count = peak.toLocaleString(locale,{useGrouping:'always'});
     const points = values.map((value,i) => [i/(values.length-1)*300,49-45*value/peak]);
     const line = 'M'+points.map(p => p.join(',')).join(' L');
     const [x,y] = points[values.indexOf(peak)];

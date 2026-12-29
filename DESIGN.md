@@ -75,3 +75,9 @@ Los accesos de la portada se llaman «Guía de IA gratis» y «Ver skills». El 
 El botón flotante de compra se mantiene centrado abajo desde que «¿Qué quieres crear?» llega a la mitad de la pantalla hasta que entra en pantalla el botón de compra del pack. Al desplazarse en sentido contrario se aplican los mismos límites. El menú móvil y los diálogos lo ocultan mientras están abiertos. El precio, el pago único y el enlace a los detalles ocupan la segunda fila o se colocan junto al botón en pantallas horizontales de poca altura. La ficha de compra pide los dos consentimientos antes de abrir Stripe Checkout. Se usa una sola ventana de confirmación, sin suscripciones ni registro de usuario.
 
 Los enlaces de descarga caducan a las 72 horas. La guía y el pack se entregan por separado. La guía gratuita se adjunta al correo y el pedido recibe el enlace privado. Consulta [el procedimiento de prueba y configuración](README.md#creator-pack).
+
+## Selector de idioma
+
+En la portada y en la guía, el control ES / EN aparece entre los enlaces de navegación y el botón de contacto. Hasta 970 px de ancho, el menú desplegable termina con una fila «Idioma» y los nombres completos «Español» y «English». Los accesos a la guía y al contacto mantienen su espacio en la cabecera. La opción actual se distingue con fondo azul y el otro idioma es un enlace que funciona con teclado.
+
+En Colaboraciones y en la demo, el selector comparte la fila de acciones. Hasta 430 px queda visible el código del idioma al que se puede cambiar. En los textos legales está junto al enlace de vuelta. Las páginas inglesas indican que el PDF de la guía y las instrucciones de instalación del ZIP están en español.

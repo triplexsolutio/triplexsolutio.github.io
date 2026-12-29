@@ -1,0 +1,55 @@
+{
+  "interfaz": {
+    "reelsOCarruseles": "Reels or carousels",
+    "historiasDe24Horas": "24-hour stories",
+    "diasEnDestacadas": "Days in Highlights",
+    "diasDeEnlaceEn": "Days with a link in bio",
+    "asunto": "Social media partnership · TriplexSolutio",
+    "unidad": "post",
+    "dia": "day",
+    "restar": "Subtract ·",
+    "anadir": "Add ·",
+    "anadeAlMenosUn": "Choose at least one format",
+    "revisaLasCantidades": "Check the quantities",
+    "elPackDeRedes": "the social media package with 20% off",
+    "unaCampanaAMedida": "a custom campaign on your channels",
+    "holaCarlosMeInteresa": "Hi Carlos, I’m interested in",
+    "presupuestoEstimado": "Estimated cost ·",
+    "marcaOPerfilObjetivo": "\n\nBrand or profile\nGoal\nDates",
+    "copiado": "Copied",
+    "seleccionaElCorreoPara": "Select the email address to copy it"
+  },
+  "seo": {
+    "titulo": "Social media partnerships · TriplexSolutio",
+    "descripcion": "Explore my social media audience, available formats and rates for creating and sharing content about your brand."
+  },
+  "portada": {
+    "volver": "Back",
+    "enRedesSociales": "on social media.",
+    "calcularCampana": "Estimate cost",
+    "verAudiencia": "See audience",
+    "descripcion": "Tell me what your product does and who you want to reach. We’ll choose the format that best fits your brand. I’ll create and post a reel, carousel or story on my channels to show your product in action."
+  },
+  "tarifas": {
+    "precioInicial": "€336",
+    "importeSinDescuento": "€420",
+    "descuento": "−20%",
+    "tarifasDePublicacion": "Posting rates",
+    "planificaTuCampana": "Plan your campaign",
+    "eligeLasPiezasQue": "Choose the content you’d like me to post on my channels. You can add your brand, goal and dates to the email draft.",
+    "paraEncargarContenidoPara": "For content to post on your own channels,",
+    "cuentameTuProyecto": "tell me about your project",
+    "ariaCopiarCorreo": "Copy email address",
+    "colaboracionesEnRedes": "Social media partnerships",
+    "calculaElPrecioDe": "Estimate the cost of a campaign on my social channels.",
+    "ariaTipoDeCampanaEn": "Social media campaign type",
+    "packRecomendado": "Recommended package",
+    "campanaAMedida": "Custom campaign",
+    "n1ReelOCarrusel": "1 reel or carousel",
+    "n1HistoriaDe24": "1 story for 24 hours",
+    "n3DiasEnHistorias": "3 days in Highlights",
+    "presupuestoEstimado": "Estimated cost",
+    "asuntoConsulta": "Project or consulting enquiry",
+    "asuntoPack": "Social media partnership package"
+  }
+}

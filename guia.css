@@ -1,7 +1,7 @@
 .bar .mast .guide-shortcut{display:none}
 .bar #menu .guide-nav,.bar .mast .guide-shortcut{gap:6px}
 .bar :is(.guide-nav,.guide-shortcut) span{line-height:1}
-@media screen and (min-width:871px){
+@media screen and (min-width:971px){
   #menu .guide-nav{
     min-height:42px;padding-inline:clamp(10px,1.15vw,18px);border-radius:7px;
     color:var(--pale);background:#10345070;border:1px solid #53d6ff80;white-space:nowrap
@@ -10,7 +10,7 @@
     color:var(--cyan);background:#0b3149;border-color:var(--cyan)
   }
 }
-@media screen and (max-width:870px){
+@media screen and (max-width:970px){
   .bar .mast .guide-shortcut{
     display:inline-flex;margin-left:auto;border:1px solid #53d6ff80;
     color:var(--pale);background:#12345660
@@ -105,13 +105,8 @@
   .guide-order{margin-left:clamp(12px,1.6vw,24px)}
 }
 @media(min-width:871px) and (max-width:1130px){
-  #menu{gap:clamp(10px,1.7vw,18px)}
-  #menu a{font-size:13px}
   .guide-open{padding-inline:12px;font-size:14px}
   .guide-open svg{display:none}
-}
-@media(min-width:871px) and (max-width:970px){
-  #menu{gap:12px}
 }
 @media(max-width:870px){
   #guia-gratuita-ia{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "open" "sample" "mail";gap:20px;max-width:560px}

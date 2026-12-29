@@ -2,7 +2,7 @@
 layout: null
 ---
 <!doctype html>
-<html lang="es">
+<html lang="{{ site.data.comunes.lang | escape }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,9 +24,9 @@ layout: null
 <link rel="preload" href="art/space.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=32">
 <link rel="stylesheet" media="screen" href="propuestas/escena.css?v=1">
-<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="estudio.css?v=9"><link rel="stylesheet" href="trabajos.css?v=5"><script defer src="traffic.js"></script><script defer src="propuestas/escena.js?v=102"></script><script defer src="audiencia.js?v=101"></script><script defer src="estudio.js?v=103"></script><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js?v=101"></script>
+<link rel="stylesheet" href="paleta.css?v=2"><link rel="stylesheet" href="estudio.css?v=10"><link rel="stylesheet" href="trabajos.css?v=5"><script defer src="traffic.js?v=2"></script><script defer src="propuestas/escena.js?v=103"></script><script defer src="audiencia.js?v=101"></script><script defer src="estudio.js?v=104"></script><link rel="stylesheet" href="interfaz.css?v=3"><link rel="stylesheet" href="comunidad.css?v=2" media="screen"><script defer src="comunidad.js?v=101"></script>
 <link rel="stylesheet" href="portada.css?v=2"><script defer src="portada.js?v=102"></script>
-<link rel="stylesheet" href="guia.css?v=6"><script defer src="guia.js?v=103"></script>
+<link rel="stylesheet" href="guia.css?v=7"><script defer src="guia.js?v=104"></script>
 <meta name="ui-comunes" content="{{ site.data.comunes.interfaz | jsonify | escape }}">
 <meta name="ui-guia" content="{{ site.data.guia.interfaz | jsonify | escape }}">
 <meta name="ui-home" content="{{ site.data.home.interfaz | jsonify | escape }}">
@@ -58,7 +58,7 @@ layout: null
 
 <header class="bar"><div class="wrap mast"><span class="print-only">{{ site.data.comunes.navegacion.mediaKit | escape }} · <!--m:kit-->Diciembre de 2026<!--/m--></span><a class="brand" href="#inicio"><img src="art/triplexsolutio.webp" width="44" height="44" alt=""><span>{{ site.data.comunes.marca.primeraParte | escape }}<span>{{ site.data.comunes.marca.segundaParte | escape }}</span></span></a>
 
-<nav id="menu" aria-label="{{ site.data.comunes.navegacion.ariaNavegacionPrincipal | escape }}"><a class="guide-nav" href="#guia-gratuita-ia"><span aria-hidden="true">🎁</span> {{ site.data.guia.portada.nombre | escape }}</a><a href="#trabajos">{{ site.data.comunes.navegacion.trabajos | escape }}</a><a href="#servicios">{{ site.data.comunes.navegacion.servicios | escape }}</a><a href="#proceso">{{ site.data.comunes.navegacion.proceso | escape }}</a><a href="colaboraciones.html">{{ site.data.comunes.navegacion.colaboraciones | escape }}</a></nav>
+<nav id="menu" aria-label="{{ site.data.comunes.navegacion.ariaNavegacionPrincipal | escape }}"><a class="guide-nav" href="#guia-gratuita-ia"><span aria-hidden="true">🎁</span> {{ site.data.guia.portada.nombre | escape }}</a><a href="#trabajos">{{ site.data.comunes.navegacion.trabajos | escape }}</a><a href="#servicios">{{ site.data.comunes.navegacion.servicios | escape }}</a><a href="#proceso">{{ site.data.comunes.navegacion.proceso | escape }}</a><a href="colaboraciones.html">{{ site.data.comunes.navegacion.colaboraciones | escape }}</a><!--language--></nav>
 <a href="#guia-gratuita-ia" class="btn guide-shortcut" aria-label="{{ site.data.guia.portada.nombre | escape }}"><span aria-hidden="true">🎁</span> {{ site.data.guia.portada.accesoMovil | escape }}</a>
 <a href="#contacto" class="btn primary hello">{{ site.data.comunes.navegacion.hablemos | escape }} <svg aria-hidden="true"><use href="#down"/></svg></a><button type="button" class="burger" aria-controls="menu" aria-expanded="false" aria-label="{{ site.data.home.interfaz.menu | escape }}"><span></span><span></span></button>
 </div></header>
@@ -74,7 +74,7 @@ layout: null
   <a class="btn muted" href="/guia-gratuita-de-ia#pack"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4c1.2 6.1 2.4 7.5 8 9-5.6 1.5-6.8 2.9-8 9-1.2-6.1-2.4-7.5-8-9 5.6-1.5 6.8-2.9 8-9ZM19 2v6m-3-3h6"/></svg> {{ site.data.home.portada.verSkills | escape }}</a>
 </div>
 </div>
-<div class="stage" role="region" aria-roledescription="carrusel" aria-label="{{ site.data.home.portada.ariaProyectosDestacados | escape }}">
+<div class="stage" role="region" aria-roledescription="{{ site.data.home.portada.carrusel | escape }}" aria-label="{{ site.data.home.portada.ariaProyectosDestacados | escape }}">
 <div class="stage-controls" role="group" aria-label="{{ site.data.home.portada.ariaElegirYFijarUna | escape }}" hidden>
 <button type="button" class="stage-bar" aria-pressed="true" aria-controls="vista-audiencia" aria-label="{{ site.data.home.portada.ariaFijar1De3 | escape }}" title="{{ site.data.comunes.audiencia.titulo | escape }}"><span><i></i></span></button>
 <button type="button" class="stage-bar" aria-pressed="false" aria-controls="vista-doraemon" aria-label="{{ site.data.home.portada.ariaFijar2De3 | escape }}" title="{{ site.data.home.portada.ayudaDoraemon | escape }}"><span><i></i></span></button>
@@ -319,31 +319,31 @@ layout: null
           <strong>{{ site.data.comunes.interfaz.mensajePrivado | escape }}</strong>
           <fieldset>
             <legend>
-              {{ site.data.home.automatizacion.holaHeVistoQue | escape }}
+              <span lang="es">{{ site.data.home.automatizacion.holaHeVistoQue | escape }}</span>
               <span lang="en">{{ site.data.home.automatizacion.hiISawYour | escape }}</span>
             </legend>
-            <label><input type="radio" name="sample-language" value="es" checked>{{ site.data.comunes.interfaz.espanol | escape }}</label>
-            <label><input type="radio" name="sample-language" value="en">{{ site.data.comunes.interfaz.english | escape }}</label>
-            <p class="sample-es">{{ site.data.home.automatizacion.aquiTienesMisSkills | escape }}</p>
+            <label lang="es"><input type="radio" name="sample-language" value="es" checked>{{ site.data.comunes.interfaz.espanol | escape }}</label>
+            <label lang="en"><input type="radio" name="sample-language" value="en">{{ site.data.comunes.interfaz.english | escape }}</label>
+            <p class="sample-es" lang="es">{{ site.data.home.automatizacion.aquiTienesMisSkills | escape }}</p>
             <p class="sample-en" lang="en">{{ site.data.home.automatizacion.hereAreMyAnimeveritas | escape }}</p>
             <details class="sample-link" name="sample-destination">
               <summary>
-                <span class="sample-es">{{ site.data.comunes.interfaz.verSkills | escape }}</span><span class="sample-en" lang="en">{{ site.data.comunes.interfaz.viewSkills | escape }}</span>
+                <span class="sample-es" lang="es">{{ site.data.comunes.interfaz.verSkills | escape }}</span><span class="sample-en" lang="en">{{ site.data.comunes.interfaz.viewSkills | escape }}</span>
 
               </summary>
               <div class="sample-target">
-                <strong class="sample-es">{{ site.data.home.automatizacion.clicSimuladoDestino | escape }}</strong>
+                <strong class="sample-es" lang="es">{{ site.data.home.automatizacion.clicSimuladoDestino | escape }}</strong>
                 <strong class="sample-en" lang="en">{{ site.data.home.automatizacion.simulatedClickDestination | escape }}</strong>
                 {{ site.data.comunes.enlaces.skills | escape }}
               </div>
             </details>
             <details class="sample-link" name="sample-destination">
               <summary>
-                <span class="sample-es">{{ site.data.home.automatizacion.quieroMiGuia | escape }}</span><span class="sample-en" lang="en">{{ site.data.home.automatizacion.getMyFreeGuide | escape }}</span>
+                <span class="sample-es" lang="es">{{ site.data.home.automatizacion.quieroMiGuia | escape }}</span><span class="sample-en" lang="en">{{ site.data.home.automatizacion.getMyFreeGuide | escape }}</span>
 
               </summary>
               <div class="sample-target">
-                <strong class="sample-es">{{ site.data.home.automatizacion.clicSimuladoGuiaGratuita | escape }}</strong>
+                <strong class="sample-es" lang="es">{{ site.data.home.automatizacion.clicSimuladoGuiaGratuita | escape }}</strong>
                 <strong class="sample-en" lang="en">{{ site.data.home.automatizacion.simulatedClickFreeAi | escape }}</strong>
                 {{ site.data.comunes.enlaces.ejemploGuia | escape }}
               </div>

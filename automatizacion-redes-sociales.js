@@ -1,3 +1,6 @@
+const primaryLanguage=document.documentElement.lang;
+const englishPage=primaryLanguage==='en';
+const secondLanguage=englishPage?'es':'en';
 const demo = JSON.parse(document.querySelector('meta[name="ui-automatizacion"]').content);
 const compartido = JSON.parse(document.querySelector('meta[name="ui-comunes"]').content);
 const $=id=>document.getElementById(id);
@@ -19,7 +22,7 @@ $("themeToggle").onclick=()=>{
 };
 let previewKey="";
 function keywords(value){
-  return [...new Set(value.split(",").map(word=>word.trim().normalize("NFC").toLocaleUpperCase("es")).filter(Boolean))]
+  return [...new Set(value.split(",").map(word=>word.trim().normalize("NFC").toLocaleUpperCase(document.documentElement.lang)).filter(Boolean))]
 }
 function updateKeywordChoices(){
   const words=keywords($("key").value);
@@ -48,7 +51,7 @@ for(let i=0;i<38;i++){
 const examples=[
 {business:demo.magdalenasDelBarrio,key:demo.caja,reward:demo.elMenu,post:demo.esteSabadoPreparamosCajas,pub:demo.teHeEnviadoEl,msg:demo.holaLauraEstaSemana,eng:demo.hiLauraThisWeek,mode:"pick",labels:[demo.cajaDe69,demo.cajaDe1216],en:[demo.boxOf69,demo.boxOf1216]},
 {business:demo.bolsosDeMarisol,key:demo.bolso,reward:demo.elCatalogo,post:demo.laColeccionDePrimavera,pub:demo.listoTeHePasado,msg:demo.holaLauraAquiTienes,eng:demo.hiLauraExploreThe,mode:"url",labels:[demo.bandoleras,demo.bolsosDeMano,demo.mochilas],en:[demo.crossbodyBags,demo.handbags,demo.backpacks]},
-{business:compartido.triplexsolutio,key:demo.skill,reward:demo.misSkills,post:demo.asiPreparoMisImagenes,pub:demo.tePasoMisSkills,msg:demo.holaAquiTienesMis,eng:demo.hiBrowseMySkills,mode:"lang",labels:[compartido.verSkills],en:[compartido.viewSkills]}
+{business:compartido.triplexsolutio,key:demo.skill,reward:demo.misSkills,post:demo.asiPreparoMisImagenes,pub:demo.tePasoMisSkills,msg:demo.holaAquiTienesMis,eng:demo.hiBrowseMySkills,mode:"lang",labels:[englishPage?compartido.viewSkills:compartido.verSkills],en:[englishPage?compartido.verSkills:compartido.viewSkills]}
 ];
 const cases=[
 {icons:["cake","cake","cake"],title:demo.pedidosYRecogida,short:demo.pedidos,field:demo.puntoDeRecogida,value:demo.tiendaDelBarrio,select:demo.horarioDeRecogida,options:[demo.sabado10A12,demo.sabado12A14,demo.domingo10A12],urls:["https://magdalenas.example/caja-6","https://magdalenas.example/caja-12"],first:"detail",side:"left"},
@@ -106,7 +109,7 @@ function activatePart(id){
   openParts.add(id);
   activePart=id;
   refreshSteps();
-  if(isLang()&&(id==="links"||id==="detail")&&!languageShown){languageShown="es";draw()}
+  if(isLang()&&(id==="links"||id==="detail")&&!languageShown){languageShown=primaryLanguage;draw()}
   if(innerWidth>820){
     const focusArea=$("chat").querySelector('[data-for="'+id+'"]');
     if(focusArea){
@@ -162,12 +165,12 @@ for(const b of document.querySelectorAll("[data-style]"))b.onclick=()=>{
   if(!editing)setText("notice",isCustom()?demo.abreUnaReglaO:demo.abreUnaReglaPara);
   if(b.closest(".plans"))$("work").scrollIntoView({block:"start"})
 };
-function title(i,lang){
+function title(i,lang=primaryLanguage){
   const button=buttons[i];
-  return (lang==="en"&&button.en.trim())||button.text.trim()||demo.boton + " "+(i+1)
+  return (lang===secondLanguage&&button.en.trim())||button.text.trim()||demo.boton + " "+(i+1)
 }
 function target(i,lang){
-  const b=buttons[i];return (lang==="en"&&b.enUrl.trim())||b.url.trim()
+  const b=buttons[i];return (lang===secondLanguage&&b.enUrl.trim())||b.url.trim()
 }
 function valid(value){
   try{const u=new URL(value);return /^https?:\/\//i.test(value)&&!!u.hostname&&!u.username&&!u.password}
@@ -194,7 +197,7 @@ function follow(text,msg){
   const row=makeMessage($("next"),msg);const b=document.createElement("div");b.className="chosen";b.textContent=text;$("next").prepend(b);
   return row
 }
-function message(lang){return $(lang==="en"?"eng":"msg").value}
+function message(lang){return $(lang===secondLanguage?"eng":"msg").value}
 function partLabel(id,title){
   const label=document.createElement("div"),badge=document.createElement("span");
   label.className="zoneLabel";badge.dataset.for=id;
@@ -203,7 +206,7 @@ function partLabel(id,title){
 }
 function showContext(options,lang){
   if(hasDetail()){
-    const data=lang==="en"?$("extraEn").value.trim():[$("extra").value.trim(),$("choice").value].filter(Boolean).join(" · ");
+    const data=lang===secondLanguage?$("extraEn").value.trim():[$("extra").value.trim(),$("choice").value].filter(Boolean).join(" · ");
     if(data){
       const detail=document.createElement("div");
       detail.className="inlineData";detail.append(partLabel("detail",$("detailTitle").textContent),data);
@@ -239,31 +242,34 @@ function draw(){
   if(editing)setText("draftTitle",keywords($("key").value).join(", ")||demo.escribeUnaPalabraClave);
   const primary=editing?.id==="base"&&keywords($("key").value).includes(item.key);
   setText("name",name);setText("sender",name);
-  setText("post",$("channel").value==="dm"?demo.instagramMensajeDirecto:primary?item.post+" Comenta «"+word+"».":demo.comenta+word+demo.yTeEnvioLos);
+  setText("post",$("channel").value==="dm"?demo.instagramMensajeDirecto:primary?item.post+" "+demo.comenta+word+demo.cierreComentario:demo.comenta+word+demo.yTeEnvioLos);
   setText("word",word);previewComment();refreshSteps();
   $("bilingual").checked=isLang();
   $("extraEnBox").hidden=!isLang();
   $("promptBox").hidden=$("engBox").hidden=!isLang();
   setText("msgLabel",isLang()?demo.mensajePrivadoEnEspanol:compartido.mensajePrivado);
   $("next").hidden=true;$("next").replaceChildren();picked=clicked="";result();
-  const opts=makeMessage($("intro"),isLang()?$("prompt").value:message("es"));
+  const opts=makeMessage($("intro"),isLang()?$("prompt").value:message(primaryLanguage));
   if(isLang()){
     function showLanguage(text,lang,scroll){
       languageShown=lang;
       const next=follow(text,message(lang));
+      next.previousElementSibling.lang=lang;
       showContext(next,lang);buttons.forEach((v,i)=>link(next,title(i,lang),i,lang));
       if(scroll)$("next").scrollIntoView({block:"nearest"})
     }
-    for(const [text,lang] of [[compartido.espanol,"es"],[compartido.english,"en"]]){
-      labelButton(opts,text,()=>showLanguage(text,lang,true));
+    // The first field is always in the page language. The second holds the alternative.
+    const languages=englishPage?[compartido.english,compartido.espanol]:[compartido.espanol,compartido.english];
+    for(const [text,lang] of [[languages[0],primaryLanguage],[languages[1],secondLanguage]]){
+      labelButton(opts,text,()=>showLanguage(text,lang,true)).lang=lang;
       if(languageShown===lang)showLanguage(text,lang,false)
     }
-  }else {showContext(opts,"es");buttons.forEach((v,i)=>{
+  }else {showContext(opts,primaryLanguage);buttons.forEach((v,i)=>{
     const text=title(i);
-    if(mode==="url")link(opts,text,i,"es");
+    if(mode==="url")link(opts,text,i,primaryLanguage);
     else labelButton(opts,text,()=>{
       const next=follow(text,demo.hasElegido+text+demo.aquiTienesElEnlace);
-      link(next,demo.abrirEnlace,i,"es");$("next").scrollIntoView({block:"nearest"})
+      link(next,demo.abrirEnlace,i,primaryLanguage);$("next").scrollIntoView({block:"nearest"})
     })
   })}
 }
@@ -277,7 +283,7 @@ function drawFields(){
     const remove=labelButton(head,"×",()=>{buttons.splice(i,1);drawFields();draw()});
     remove.className="remove";remove.setAttribute("aria-label",demo.quitarBoton + " "+(i+1));remove.disabled=buttons.length===1;
     card.append(head);
-    function pair(english){
+    function pair(second){
       const row=document.createElement("div");row.className="linkPair";card.append(row);
       function field(key,label,isUrl,placeholder){
         const wrap=document.createElement("label"),input=document.createElement("input"),error=document.createElement("small");
@@ -288,14 +294,14 @@ function drawFields(){
         error.className="error";error.textContent=demo.usaUnaUrlCon;error.hidden=true;
         function validate(){
           if(!isUrl)return;
-          const ok=(english&&!input.value.trim())||valid(input.value.trim());
+          const ok=(second&&!input.value.trim())||valid(input.value.trim());
           input.setAttribute("aria-invalid",String(!ok));error.hidden=ok
         }
-        input.oninput=()=>{v[key]=input.value;validate();if(isLang())languageShown=english?"en":"es";draw()};
+        input.oninput=()=>{v[key]=input.value;validate();if(isLang())languageShown=second?secondLanguage:primaryLanguage;draw()};
         wrap.append(input,error);row.append(wrap);validate()
       }
-      field(english?"en":"text",english?demo.textoEn:isLang()?demo.textoEs:demo.texto,false,english?demo.igualQueEnEs:demo.verMas);
-      field(english?"enUrl":"url",english?demo.enlaceEnOpcional:isLang()?demo.enlaceEs:demo.enlace,true,english?demo.usarElMismoEnlace:"https://…")
+      field(second?"en":"text",second?demo.textoEn:isLang()?demo.textoEs:demo.texto,false,second?demo.igualQueEnEs:demo.verMas);
+      field(second?"enUrl":"url",second?demo.enlaceEnOpcional:isLang()?demo.enlaceEs:demo.enlace,true,second?demo.usarElMismoEnlace:"https://…")
     }
     pair(false);if(isLang())pair(true);
     $("fields").append(card)
@@ -318,7 +324,7 @@ function starter(i){
   return [base,...seedRows[i].map(([key,msg,text,path],j)=>({...base,id:path,key,msg,eng:demo.hiHereSThe,pub:demo.listoTeHeEnviado,channel:j?"both":"dm",mode:j?"pick":"url",enabled:j?"no":"yes",
     buttons:[{text,url:"https://"+["magdalenas","marisol","triplex"][i]+".example/"+path,en:demo.openLink,enUrl:""}]}))]
 }
-const storageKey="triplex.demo.reglas.v1";
+const storageKey="triplex.demo.reglas.v1"+(englishPage?".en":"");
 let local=true,editing=null,original="",preferred=null,removing=null,highlight=null;
 let lists=examples.map((_,i)=>starter(i));
 try{
@@ -353,7 +359,7 @@ function icon(name){
   svg.setAttribute("aria-hidden","true");use.setAttribute("href","#"+name);svg.append(use);return svg
 }
 function listRules(){
-  const list=$("items"),q=$("filter").value.trim().toLocaleUpperCase("es");
+  const list=$("items"),q=$("filter").value.trim().toLocaleUpperCase(document.documentElement.lang);
   const visible=lists[current].filter(r=>keywords(r.key).some(word=>word.includes(q)));
   $("work").append($("ruleEditor"));$("ruleEditor").hidden=true;
   list.replaceChildren();setText("ruleCount","· "+lists[current].length);
@@ -439,7 +445,7 @@ function saveRule(){
   if(!data.key)return warn("key",demo.escribeUnaPalabraClave2);
   const conflict=words.find(word=>rows.some(r=>r.id!==data.id&&r.enabled==="yes"&&data.enabled==="yes"&&
     (r.channel===data.channel||r.channel==="both"||data.channel==="both")&&keywords(r.key).includes(word)));
-  if(conflict)return warn("key","«"+conflict+demo.yaEstaActivaEn);
+  if(conflict)return warn("key",demo.apertura+conflict+demo.yaEstaActivaEn);
   if(data.channel!=="dm"&&publicVisible()&&!publicVariants(data.pub).length)return warn("pub",demo.escribeUnaRespuestaPara);
   if(!data.msg.trim())return warn("msg",demo.escribeElMensajePrivado);
   if(isLang()&&!data.prompt.trim())return warn("prompt",demo.escribeLaPreguntaPara);
@@ -452,7 +458,7 @@ function saveRule(){
   }
   if(isNew)data.id="r"+Date.now();
   lists[current]=[data,...rows.filter(r=>r.id!==data.id)];highlight=data.id;preferred=null;persist();
-  showList("«"+data.key+"» "+(isNew?demo.creada:demo.actualizada)+(local?" " + demo.yGuardada:" " + demo.paraEstaSesion))
+  showList(demo.apertura+data.key+demo.cierre+" "+(isNew?demo.creada:demo.actualizada)+(local?" " + demo.yGuardada:" " + demo.paraEstaSesion))
 }
 for(const button of document.querySelectorAll(".saveRule"))button.onclick=saveRule;
 $("channel").onchange=setWorkspace;
@@ -475,7 +481,7 @@ $("mode").onchange=()=>{
 };
 $("bilingual").onchange=()=>{$("mode").value=$("bilingual").checked?"lang":singleMode;drawFields();draw()};
 for(const id of ["pub","msg","eng","prompt","extra","extraEn","fieldName","choice"])$(id).oninput=()=>{
-  if(isLang()&&["msg","extra","eng","extraEn","prompt"].includes(id))languageShown=id==="prompt"?"":id==="eng"||id==="extraEn"?"en":"es";
+  if(isLang()&&["msg","extra","eng","extraEn","prompt"].includes(id))languageShown=id==="prompt"?"":id==="eng"||id==="extraEn"?secondLanguage:primaryLanguage;
   updateBrand();draw()
 };
 $("ask").onclick=()=>{
@@ -487,4 +493,7 @@ $("ask").onclick=()=>{
 };
 $("close").onclick=()=>$("contact").close();
 $("mail").onclick=()=>{$("mail").href="mailto:"+compartido.correo+"?subject="+encodeURIComponent(demo.automatizacionDeRedesSociales + " "+(style==="base"?demo.estandar2:demo.aMedida2))+"&body="+encodeURIComponent($("body").value)};
+document.querySelector(".languages a")?.addEventListener("click",event=>{
+  if(!canLeave())event.preventDefault();
+});
 choose(2);

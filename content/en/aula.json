@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "title": "Idea and research",
+      "intro": "Before creating a scene, I research the main characters, their abilities and how they use them in the anime.",
+      "prompt": "I want to create [idea] featuring [characters]. Research their appearance, how they think and what they do in [series and story arc]. Look online for visual references that show how they move, what they can do, how they use their powers and what their limits are. If you find a helpful video, use $extract-best-video-frames to pull out the frames that illustrate these points best.",
+      "alt": "Ichigo, wearing his mask and holding his sword, faces Saitama in his red gloves."
+    },
+    {
+      "title": "References and character sheets",
+      "intro": "I make a character sheet for each anime character to keep their features, proportions and clothing consistent across images and videos.",
+      "prompt": "Use $character-sheet to create a sheet for each character from the images I’ve attached. Show full-body front, side and back views at the same scale against a plain background. Keep their features, clothing and proportions consistent. Draw weapons and accessories separately.",
+      "alt": "Berserker’s character sheet with his stone axe and two full-body views.",
+      "label": "With images",
+      "options": [
+        {
+          "label": "Without images",
+          "prompt": "Use $character-sheet in Codex to create a sheet for [character] in [series and story arc] without any attached images. Use our research on their appearance, proportions and clothing. Show full-body front, side and back views at the same scale against a plain background. Include weapons and accessories separately."
+        }
+      ]
+    },
+    {
+      "title": "Final images",
+      "intro": "",
+      "prompt": "Create three images of [character] for a 4:5 carousel. Use my character sheet and keep the same chest-up framing in all three images. Create the first in anime style with $anime-style, the second in a photorealistic style with $photo-style and the third in 3D CGI with $cgi-style. Deliver each image separately. If any of them look soft, use $media-quality-repair to restore detail. If I’m also publishing them on the web, make lightweight copies with $compress-img-to-webp and keep the originals.",
+      "alt": "Three versions of Goku in anime, photorealistic and 3D CGI styles.",
+      "label": "Carousel",
+      "options": [
+        {
+          "label": "For a video",
+          "prompt": "Use $anime-style and the character sheets for [character A] and [character B] to create a vertical 9:16 image for the opening frame. They’re sitting face to face among the rubble. One holds a cream cake and the other leans forward to take a bite. Frame both faces and the cake at eye level.",
+          "alt": "Saitama holds a cream cake as his opponent leans towards him."
+        },
+        {
+          "label": "Wallpaper",
+          "prompt": "Use $anime-style to create a 9:16 wallpaper featuring [character A] and [character B]. Show them in profile, facing each other in the lower half of the frame. Draw each character’s creature towering behind them. Light one side in orange and the other in deep blue. Leave out text and logos.",
+          "alt": "Naruto and Yuta face each other with their creatures towering above them."
+        }
+      ]
+    },
+    {
+      "title": "Script and shot list",
+      "intro": "Before you generate a video, decide what you want to happen from start to finish. AI can build a script around that idea.",
+      "prompt": "Use $anime-combat-director to turn this idea into a 32-second script. One fighter fires weapons from the top of a gorge. The other climbs up to him using the weapons that lodge in the rock. Break the scene into shots and stay true to each character’s abilities. Once we have the video prompt from the next step, use $storyboard to show me how the shots will look in sequence before we generate the video.",
+      "alt": "Berserker advances through a barrage of weapons fired by Gilgamesh."
+    },
+    {
+      "title": "Camera and prompt",
+      "intro": "I combine different shot sizes and angles depending on what I want the viewer to see at each moment.",
+      "prompt": "Turn the script into an English prompt for Kling 4.5. Use $anime-combat-director to connect each attack to the opponent’s response. Choose the framing with $imgs-shots-34 and use $cinematography to move the camera with the action. Open with a wide shot to establish the distance between the fighters. Switch to a low angle to emphasise the attacker’s strength. Show the impact in an extreme close-up, then cut to a close-up of the opponent’s face to show how the blow affects him. Give the time in seconds for each shot change.",
+      "alt": "Ground-level camera angle with the opponent in the background."
+    },
+    {
+      "title": "Generate and edit the video",
+      "intro": "",
+      "prompt": "Review the prompt with $prompt-review before I paste it into Kling 4.5 on Higgsfield. When I send you the generated clips, use $video-edit-workflow to edit the shots together. Then use $sound-design and Sound in Codex to create and sync the ambience, movement sounds and impacts. Once the edit is complete, use $media-quality-repair if the video looks noisy or soft. Preserve the audio and duration.",
+      "alt": "The camera follows the weapons down into the gorge."
+    },
+    {
+      "title": "Publish and analyse",
+      "intro": "I use Windsor.ai to bring my social media stats together and compare how each reel performs. I look at reach, views, comments, saves and shares.",
+      "prompt": "Use $top-scenes-covers to create the reel cover. Illustrate the two fighters with $anime-style and centre the composition on the point where their attacks collide.\n\nWhen I send you the data from Windsor.ai, compare this reel with the previous five on the same platform. Use the first 7 days after each reel was published. Which reached the most people? Which had the most shares per 1,000 accounts reached? Suggest one change for the next reel.\n\n(Optional) Use $video-horizontal-to-vertical to make a vertical 9:16 version of the video. Keep the main characters and the action in frame in every shot.",
+      "alt": "Saitama blocks Ichigo’s attack in the landscape video."
+    }
+  ],
+  "groups": {
+    "Imagen": "Images",
+    "Dirección": "Directing",
+    "Montaje y publicación": "Editing and publishing"
+  },
+  "skills": {
+    "character-sheet": "Create a character sheet with multiple views, outfits and accessories.",
+    "anime-style": "Create anime-style images.",
+    "photo-style": "Create photorealistic images.",
+    "cgi-style": "Create 3D CGI images.",
+    "media-quality-repair": "Reduce noise and sharpen images and videos while keeping their dimensions.",
+    "cinematography": "Choose the framing, perspective and camera movement.",
+    "imgs-shots-34": "Choose from 34 shot types and camera angles to frame a scene.",
+    "storyboard": "Turn the script into a sequence of panels to preview each shot.",
+    "anime-combat-director": "Design fights around each opponent’s powers, attacks and reactions.",
+    "prompt-review": "Review the prompt for conflicting instructions.",
+    "extract-best-video-frames": "Extract the best frames from a video.",
+    "video-edit-workflow": "Trim and assemble clips into a finished video.",
+    "sound-design": "Sync sound effects with the action.",
+    "video-horizontal-to-vertical": "Adapt a landscape video for Reels and Shorts.",
+    "top-scenes-covers": "Create covers for reels and carousels.",
+    "compress-img-to-webp": "Convert images to WebP and reduce their file size for the web."
+  },
+  "examples": {
+    "Gilgamesh vs. Berserker": {
+      "text": "How does one fighter reach the other? In the script, the weapons that stick in the rock become steps. The attack itself gives his opponent a way up."
+    },
+    "Ichigo vs. Saitama": {
+      "text": "I used one reference per character. In the prompt, I specified who carries the sword and who can fire the red beam. That tells the model which attack belongs to each character."
+    },
+    "El primo de Mashle vs. Saitama": {
+      "title": "Mashle’s cousin vs. Saitama",
+      "text": "Watch what happens at 26 seconds. First you see both fists up close. Then you see the crater from above. The cut shows you the force of the punch."
+    }
+  }
+}

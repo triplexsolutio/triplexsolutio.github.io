@@ -2,9 +2,9 @@
 layout: null
 ---
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{{ site.data.comunes.lang | escape }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ site.data.legales.legal.titulo | escape }}</title><link rel="stylesheet" href="site.css"></head>
-<body class="legal"><main><a href="index.html">{{ site.data.comunes.marca.volver | escape }}</a><h1>{{ site.data.comunes.pie.aviso | escape }}</h1>
+<body class="legal"><main><div class="legal-top"><a href="index.html">{{ site.data.comunes.marca.volver | escape }}</a><!--language--></div><h1>{{ site.data.comunes.pie.aviso | escape }}</h1>
   <p>{{ site.data.legales.legal.titularTriplexsolutioContacto | escape }} <a href="mailto:{{ site.data.comunes.interfaz.correo | escape }}">{{ site.data.comunes.interfaz.correo | escape }}</a>.</p>
   <section aria-labelledby="compra">
   <h2 id="compra">{{ site.data.legales.compra.titulo | escape }}</h2>

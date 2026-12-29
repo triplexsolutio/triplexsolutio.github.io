@@ -274,6 +274,7 @@ test('refunds and disputes revoke issued links even when events arrive out of or
     assert.equal(page.headers.get('referrer-policy'),'no-referrer');
     const html=await page.text();
     assert.match(html,/referencia de tu pedido/);
+    assert.match(html,/lang="en"[\s\S]+your order reference/);
     assert.doesNotMatch(html,/token=|cs_test_/);
     assert.equal(mail.size,1);
     const early=await fixture();

@@ -2,6 +2,7 @@ const uiTarifas = {
   colaboraciones: JSON.parse(document.querySelector('meta[name="ui-colaboraciones"]').content),
   comunes: JSON.parse(document.querySelector('meta[name="ui-comunes"]').content)
 };
+const euros = n => document.documentElement.lang==='en' ? '€'+n : n+' €';
 const formats = [
   [uiTarifas.colaboraciones.reelsOCarruseles, 300, 1],
   [uiTarifas.colaboraciones.historiasDe24Horas, 60, 1],
@@ -25,7 +26,7 @@ const inputs = formats.map(([name, rate, count], i) => {
   const input = item.querySelector('input');
   const [less, more] = item.querySelectorAll('button');
   item.querySelector('label').prepend(name);
-  item.querySelector('small').textContent = rate + ' € / ' + unit;
+  item.querySelector('small').textContent = euros(rate) + ' / ' + unit;
   less.setAttribute('aria-label',uiTarifas.colaboraciones.restar + " "+name);
   more.setAttribute('aria-label',uiTarifas.colaboraciones.anadir + " "+name);
   less.onclick = () => { input.stepDown(); update(); };
@@ -41,7 +42,7 @@ function update() {
   inputs.forEach(input => { input.previousElementSibling.disabled = !input.valueAsNumber || input.valueAsNumber < 0; });
   const price = pack ? Math.round(sum * .8) : sum;
   output.classList.toggle('error', !valid);
-  output.value = valid ? price + ' €' : sum === 0 ? uiTarifas.colaboraciones.anadeAlMenosUn : uiTarifas.colaboraciones.revisaLasCantidades;
+  output.value = valid ? euros(price) : sum === 0 ? uiTarifas.colaboraciones.anadeAlMenosUn : uiTarifas.colaboraciones.revisaLasCantidades;
   document.querySelector('s').hidden = !pack;
   document.querySelector('#discount').hidden = !pack;
   mail.hidden = !valid;
@@ -49,7 +50,7 @@ function update() {
   const lines = formats.map(([name], i) => counts[i] ? name + ' · ' + counts[i] : '').filter(Boolean).join('\n');
   const choice = pack ? uiTarifas.colaboraciones.elPackDeRedes : uiTarifas.colaboraciones.unaCampanaAMedida;
   mail.href = emailBase + '&body=' + encodeURIComponent(uiTarifas.colaboraciones.holaCarlosMeInteresa + " " + choice + '.\n\n' +
-    lines + "\n" + uiTarifas.colaboraciones.presupuestoEstimado + " " + price + " " + uiTarifas.colaboraciones.marcaOPerfilObjetivo);
+    lines + "\n" + uiTarifas.colaboraciones.presupuestoEstimado + " " + euros(price) + uiTarifas.colaboraciones.marcaOPerfilObjetivo);
 }
 for (const [i, tab] of Array.from(tabs.children).entries()) {
   tab.onclick = () => {

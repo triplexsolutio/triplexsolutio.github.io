@@ -70,7 +70,10 @@ export async function handle({request,env}, transport=fetch, now=Date.now) {
   if (request.method==='GET') return json(200,hosted?{preview:true}:{sitekey:env.TURNSTILE_SITE_KEY});
   if (request.method!=='POST') return json(405);
   const origin=request.headers.get('Origin');
-  if (local ? !['http://127.0.0.1:8077','http://localhost:8077','http://127.0.0.1:8079'].includes(origin) : origin!==url.origin) return json(403);
+  if (local) {
+    const port=env.LOCAL_PREVIEW_PORT??8077;
+    if (!['http://127.0.0.1:'+port,'http://localhost:'+port,'http://127.0.0.1:8079'].includes(origin)) return json(403);
+  } else if (origin!==url.origin) return json(403);
   if (request.headers.get('content-type')?.split(';')[0]!=='application/json') return json(415);
   if (Number(request.headers.get('content-length'))>4096) return json(413);
   let input;

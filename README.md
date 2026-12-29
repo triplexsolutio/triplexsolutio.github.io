@@ -1,6 +1,12 @@
 # TriplexSolutio
 
-Landing personal en español. Para ver el globo de Three.js usa el servidor HTTP local. Al abrir el archivo directamente puede mostrarse la ilustración estática.
+Web personal en español e inglés. Para ver el globo de Three.js usa el servidor HTTP local. Al abrir el archivo directamente puede mostrarse la ilustración estática.
+
+## Idiomas de la web
+
+El español utiliza las rutas actuales y el inglés se sirve en `/en/`. El selector conserva el ancla de la página y el idioma se mantiene en los enlaces internos. Para probarlo en local ejecuta `node ops/preview.mjs --port=8087` y abre [español](http://127.0.0.1:8087/) o [inglés](http://127.0.0.1:8087/en/). Usa el servidor del proyecto para resolver las rutas sin extensión. Reinícialo al modificar los catálogos.
+
+Edita las traducciones web en `content/en/` con las mismas claves que en español. Los textos de navegación, ejercicios y compra de la guía web están en `clase.json`. En `en/aula.json` conserva el orden de los pasos y opciones, las claves de cada skill y los títulos originales que identifican los ejemplos. Los vídeos destacados comparten el título y el subtítulo originales. Los PDF, ZIP y correos automáticos mantienen sus fuentes originales. Ejecuta `npm test` y `npm run build` para comprobar los dos idiomas. La compilación de Node genera ambas versiones en `dist/`. El espejo Jekyll sigue usando las plantillas en español.
 
 ## Editar los textos
 

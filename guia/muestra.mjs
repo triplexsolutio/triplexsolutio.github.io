@@ -22,22 +22,22 @@ export function preview(mail) {
 }
 
 // Keep the interactive local demo. The hosted demo never asks for a real address.
-export function previewForm(html,env) {
+export function previewForm(html,env,copy=datos.guia) {
   const hosted=previewOrigin(env);
   if (!hosted && !(env.LOCAL_MAIL_PREVIEW===true && !env.VERCEL_ENV)) return html;
-  const {local,portada}=datos.guia;
-  const button=hosted?'Generar correo':local.boton;
-  const notice=hosted?'Vista previa. Descarga el correo de prueba sin enviar ni registrar datos.':local.aviso;
+  const {local,portada}=copy;
+  const button=hosted?local.generar:local.boton;
+  const notice=hosted?local.vista:local.aviso;
   if (hosted) {
     html=html
-      .replace(/<input id="guia-correo"[^>]*>/,'<input id="guia-correo" type="text" value="Guía en PDF" disabled aria-describedby="guia-info">')
-      .replace(/<label for="guia-correo">[^<]*<\/label>/,'<label for="guia-correo">Correo de prueba</label>')
-      .replaceAll(escapeHtml(portada.enviarPDF),button)
-      .replace(/<h2>Recibe la guía por email<\/h2><p>[^<]*<\/p>/,'<h2>Prueba el correo de la guía</h2><p>Abre el archivo .eml en tu aplicación de correo para ver los siete pasos y el PDF adjunto.</p>');
+      .replace(/<input id="guia-correo"[^>]*>/,'<input id="guia-correo" type="text" value="'+escapeHtml(local.pdf)+'" disabled aria-describedby="guia-info">')
+      .replace(/<label for="guia-correo">[^<]*<\/label>/,'<label for="guia-correo">'+escapeHtml(local.prueba)+'</label>')
+      .replaceAll(escapeHtml(portada.enviarPDF),escapeHtml(button))
+      .replace(/(<section class="wrap mail"[^]*?<h2>)[^<]*<\/h2><p>[^<]*<\/p>/,(_,start)=>start+escapeHtml(local.titulo)+'</h2><p>'+escapeHtml(local.muestra)+'</p>');
   }
   return html
     .replace('<form id="guia-form"', '<form id="guia-form" '+(hosted?'data-sample ':'')+'data-preview="'+escapeHtml(local.listo)+'"')
-    .replace(escapeHtml(portada.boton),escapeHtml(button))
+    .replace('<span>'+escapeHtml(portada.boton)+'</span>','<span>'+escapeHtml(button)+'</span>')
     .replace(escapeHtml(portada.aviso),escapeHtml(notice))
     .replace('<div id="guia-check">','<a class="guide-eml" download="Guia-IA-TriplexSolutio.eml" hidden>'+escapeHtml(local.descargar)+'</a><div id="guia-check">');
 }

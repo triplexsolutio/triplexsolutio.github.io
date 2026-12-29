@@ -17,7 +17,7 @@ export function sellerDetails(env) {
   const email=common.interfaz.correo;
   const registration=env.PACK_SELLER_REGISTRATION?.trim()?field('PACK_SELLER_REGISTRATION'):'';
   return {
-    name,
+    name,address,
     details:[name,'NIF '+nif,address,'Tel. '+phone,registration].filter(Boolean).join(' · '),
     form:legal.compra.formulario.replace('A la atención de TriplexSolutio.',
       ()=>`A la atención de ${name}, ${address}, ${email}.`)

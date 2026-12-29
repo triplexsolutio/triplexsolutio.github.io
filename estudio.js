@@ -5,7 +5,7 @@ const uiHome = {
 };
 const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const menu=one('#menu'), trigger=one('.burger');
-const smallScreen=matchMedia('(max-width:870px)');
+const smallScreen=matchMedia('(max-width:970px)');
 function nav(open){
  if(menu.classList.contains('open')===open)return;
  menu.classList.toggle('open',open);
@@ -29,7 +29,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.cont
 document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))nav(false)});
 const mark=new IntersectionObserver(entries=>{
  for(const item of entries) if(item.isIntersecting){
-  for(const a of menu.querySelectorAll('a')){a.removeAttribute('aria-current'); if(a.hash==='#'+item.target.id)a.setAttribute('aria-current','location')}
+  for(const a of menu.querySelectorAll(':scope > a')){a.removeAttribute('aria-current'); if(a.hash==='#'+item.target.id)a.setAttribute('aria-current','location')}
  }
 },{rootMargin:'-18% 0px -65% 0px'});
 all('.hero,main>section[id]').forEach(s=>mark.observe(s));
@@ -115,6 +115,9 @@ all('[data-choose]').forEach(el=>el.onclick=()=>{
 fields.tipo.addEventListener('change',updateBrief);
 window.addEventListener('pageshow',updateBrief);
 updateBrief();
+fields.objetivo.addEventListener('invalid',()=>{
+ if(!fields.objetivo.value.trim())fields.objetivo.setCustomValidity(uiHome.home.objetivoVacio);
+});
 brief.oninput=()=>{one('.fallback').hidden=true;fields.objetivo.setCustomValidity('')};
 brief.onsubmit=e=>{
  e.preventDefault();

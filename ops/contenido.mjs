@@ -3,10 +3,13 @@ import {escapeHtml} from './escape.mjs';
 
 // The same Liquid expressions are resolved by GitHub Pages (see _config.yml).
 // Cloudflare and the printable kit use this restricted, dependency-free renderer.
-const folder=new URL('../content/',import.meta.url);
-export const content=Object.fromEntries(readdirSync(folder)
-  .filter(name=>name.endsWith('.json'))
-  .map(name=>[name.slice(0,-5),JSON.parse(readFileSync(new URL(name,folder),'utf8'))]));
+export function readCatalog(path) {
+  const folder=new URL(path,import.meta.url);
+  return Object.fromEntries(readdirSync(folder)
+    .filter(name=>name.endsWith('.json'))
+    .map(name=>[name.slice(0,-5),JSON.parse(readFileSync(new URL(name,folder),'utf8'))]));
+}
+export const content=readCatalog('../content/');
 
 
 export function renderPage(source,file,values=content) {

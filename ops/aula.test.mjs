@@ -141,6 +141,7 @@ test('download stays in the dialog and only saves a valid ZIP, including after a
     }};
   const status={},receipt={},retry={};
   runInNewContext(handler+"\ndownloadMessage='Listo';",{
+    ui:content.clase.interfaz,
     $:key=>({'#zip':zip,'#delivery [role=status]':status,'#receipt':receipt})[key],
     fetch:async()=>response,AbortSignal,URL,delivery:{open:true},retry,
     document:{createElement:()=>({click(){saved=this.download}})},setTimeout:fn=>fn(),

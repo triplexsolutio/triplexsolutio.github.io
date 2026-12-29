@@ -5,9 +5,10 @@ import {createReadStream} from 'node:fs';
 import {pipeline} from 'node:stream/promises';
 import {handle,route} from '../guia/envio.mjs';
 import {guideEmail} from '../guia/correo.mjs';
-import {preview,previewForm} from '../guia/muestra.mjs';
+import {preview} from '../guia/muestra.mjs';
 import {localShop} from '../venta/local.mjs';
-import {aulaPage,guideSlug} from './aula.mjs';
+import {guideSlug} from './aula.mjs';
+import {webPage,guideFile} from './idiomas.mjs';
 import '../build.mjs';
 
 const env = {LOCAL_MAIL_PREVIEW:true, preview,
@@ -18,7 +19,9 @@ const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',
 const zip='outputs/privado/TriplexSolutio-Creator-Pack.zip';
 const shops=new Map();
 const sandbox=process.argv.includes('--stripe-sandbox');
-const port=sandbox?8079:8077;
+const port=sandbox?8079:Number(process.argv.find(arg=>arg.startsWith('--port='))?.slice(7)??8077);
+if(!Number.isInteger(port)||port<1024||port>65535)throw Error('Invalid preview port');
+env.LOCAL_PREVIEW_PORT=port;
 if(sandbox){
   const {connectSandbox}=await import('./stripe-sandbox.mjs');
   const origin='http://127.0.0.1:8079';
@@ -64,7 +67,7 @@ async function movie(req,res,path) {
 async function serve(req,res) {
   res.setHeader('Cache-Control','no-store');
   try {
-    const hosts=sandbox?['127.0.0.1:8079']:['127.0.0.1:8077','localhost:8077'];
+    const hosts=sandbox?['127.0.0.1:8079']:['127.0.0.1:'+port,'localhost:'+port];
     if(!hosts.includes(req.headers.host))return res.writeHead(403).end();
     const {pathname}=new URL(req.url,'http://127.0.0.1');
     if(pathname===route && req.method==='POST') {
@@ -84,8 +87,13 @@ async function serve(req,res) {
     if(/^\/(guia|skills)(?:\.html|\/)?$/.test(pathname)||pathname==='/'+guideSlug+'/'){
       return res.writeHead(302,{Location:'/'+guideSlug+(pathname.startsWith('/skills')?'#pack':'')}).end();
     }
-    const file=pathname==='/'+guideSlug?guideSlug+'.html':pathname.slice(1)||'index.html';
-    if(!/^(?:(?:art|muestras(?:\/aula)?|propuestas)\/)?[\w-]+\.[\w]+$/.test(file))return res.writeHead(404).end();
+    const en=pathname==='/en'||pathname.startsWith('/en/');
+    const path=en?pathname.slice(3):pathname;
+    const name=path.slice(1)||'index.html';
+    const page=/^[\w-]+$/.test(name)?name+'.html':name;
+    if(en&&!/^[\w-]+\.html$/.test(page))return res.writeHead(404).end();
+    const file=en?'en/'+page:page;
+    if(!/^(?:(?:en|art|muestras(?:\/aula)?|propuestas)\/)?[\w-]+\.[\w]+$/.test(file))return res.writeHead(404).end();
     if(file==='correo-guia.html'||file==='correos.html'||file==='correo-ab.html'){
       const base='http://'+req.headers.host;
       const mail=guideEmail({base,pdf:base+'/muestras/guia-ia.pdf',online:base+'/'+guideSlug});
@@ -102,9 +110,11 @@ async function serve(req,res) {
     const type=mime[file.split('.').pop()];
     if(!type)return res.writeHead(404).end();
     if(type==='video/mp4')return await movie(req,res,'dist/'+file);
-    let data=await readFile('dist/'+file);
-    if(file===guideSlug+'.html' && await stat(zip).catch(()=>false))data=aulaPage(sandbox?'test':'local');
-    if(file==='index.html'||file===guideSlug+'.html')data=previewForm(data.toString(),env);
+    let data;
+    if(page==='index.html'||page===guideFile){
+      const mode=page===guideFile&&await stat(zip).catch(()=>false)?(sandbox?'test':'local'):'off';
+      data=webPage(page,{lang:en?'en':'es',mode,env});
+    }else data=await readFile('dist/'+file);
     res.writeHead(200,{'Content-Type':type});
     res.end(data);
   }catch{if(!res.headersSent)res.writeHead(404).end()}

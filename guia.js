@@ -67,7 +67,7 @@
         const fail=()=>reject(Error('verification'));
         timer=setTimeout(fail,120000);
         widget=window.turnstile.render(check,{
-          sitekey, action:'guia_ia',theme:'dark',size:'flexible',
+          sitekey, language:document.documentElement.lang, action:'guia_ia',theme:'dark',size:'flexible',
           appearance:'interaction-only', retry:'never', 'response-field':false,
           callback:resolve,
           'before-interactive-callback':()=>{
@@ -142,7 +142,7 @@
       form.reset();
       display('done',ui.enviada,inbox);
     } catch {
-      display('error',hostedSample?'No se pudo preparar el correo.':sending?ui.envioSinConfirmar:ui.errorVerificacion,ui.reintentar);
+      display('error',hostedSample?ui.errorMuestra:sending?ui.envioSinConfirmar:ui.errorVerificacion,ui.reintentar);
     } finally {
       email.readOnly=false;
     }

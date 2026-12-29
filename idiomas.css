@@ -1,0 +1,68 @@
+.languages,.languages>div,.legal-top{
+  display:flex;
+  align-items:center;
+}
+.legal-top{justify-content:space-between;gap:12px}
+.languages{
+  --switch-ink:#d3e2f5;
+  --switch-accent:#92e5ff;
+  --switch-fill:#17405e;
+  --switch-line:#7195b665;
+  flex:none;
+  font:700 13px/1.2 Manrope,system-ui,sans-serif;
+}
+[data-theme="light"] .languages{
+  --switch-ink:#334155;
+  --switch-accent:#104775;
+  --switch-fill:#d3eaff;
+  --switch-line:#42658760;
+}
+.languages>div{
+  padding:3px;
+  border:1px solid var(--switch-line);
+  border-radius:9px;
+}
+.languages>div>:is(a,span){
+  display:grid;
+  place-items:center;
+  min-height:34px;
+  min-width:38px;
+  border:0;
+  border-radius:5px;
+  color:var(--switch-ink);
+  font:inherit;
+  text-decoration:none;
+}
+.languages>div>[aria-current]{
+  background:var(--switch-fill);
+  color:var(--switch-accent);
+}
+.languages>div>a:hover{color:var(--switch-accent);background:#38bdf816}
+.languages>div>a:focus-visible{outline:2px solid var(--switch-accent);outline-offset:1px}
+.language-label{display:none}
+.language-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html[lang="en"] .sample-dm legend [lang="es"]{display:none}
+html[lang="en"] .sample-dm legend [lang="en"]{color:inherit;font-size:inherit;margin-top:0}
+@media(min-width:971px) and (max-width:1180px){
+  .bar #menu{gap:clamp(10px,1.4vw,16px)}
+  .bar #menu>a{white-space:nowrap;font-size:13px}
+}
+@media(max-width:970px){
+  #menu .languages{justify-content:space-between;padding-top:14px;gap:10px;font-size:14px}
+  #menu .language-label{display:block;color:var(--switch-ink);font-size:16px}
+  #menu .languages>div>:is(a,span){min-height:44px;padding-inline:14px}
+  #menu .languages [aria-hidden]{display:none}
+  #menu .language-name{position:static;width:auto;height:auto;clip-path:none}
+}
+@media(max-width:550px){
+  .mast .top-actions,.headerTools{gap:6px}
+  .top-actions .kit{font-size:0;gap:0;min-width:36px;justify-content:center}
+  .top-actions .kit svg{width:20px;height:20px}
+  .headerTools .headerLink svg{display:none}
+}
+@media(max-width:430px){
+  :is(.headerTools,.top-actions) .languages [aria-current]{display:none}
+  :is(.headerTools,.top-actions) .languages>div{padding:0}
+  :is(.headerTools,.top-actions) .languages>div>a{min-height:40px;min-width:40px}
+}
+@media print{.languages{display:none}}

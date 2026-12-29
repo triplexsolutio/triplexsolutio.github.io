@@ -17,12 +17,19 @@ const validHash = value => /^[a-f0-9]{64}$/.test(value);
 function unavailable(status) {
   const support=common.interfaz.correo;
   const title=status===410?'Este enlace ya no está disponible':'No se ha podido validar el enlace';
+  const englishTitle=status===410?'This link is no longer available':'We couldn’t verify the link';
   return new Response(`<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Descarga del Creator Pack · TriplexSolutio</title>
-<style>body{background:#060a12;color:#f4f8fc;font:17px/1.6 system-ui;margin:12vh auto;padding:24px;max-width:37rem}a,strong{color:#52ddf6}h1{line-height:1.15}</style>
+<title>Creator Pack · Descarga / Download · TriplexSolutio</title>
+<style>body{background:#060a12;color:#f4f8fc;font:17px/1.6 system-ui;margin:12vh auto;padding:24px;max-width:37rem}a,strong{color:#52ddf6}h1{line-height:1.15}
+#en:not(:target),#en:target+#es{display:none}.switch{float:right;padding:0 10px 10px}</style>
+<section id="en" lang="en"><a class="switch" lang="es" href="#es">Español</a>
+<strong>TriplexSolutio · Creator Pack</strong><h1>${englishTitle}</h1>
+<p>Open the full link in your purchase confirmation email. If you still can’t download the ZIP, email <a href="mailto:${support}">${support}</a> with your order reference.</p>
+<a href="/en/guia-gratuita-de-ia">Back to the guide</a></section>
+<section id="es" lang="es"><a class="switch" lang="en" href="#en">English</a>
 <strong>TriplexSolutio · Creator Pack</strong><h1>${title}</h1>
 <p>Abre el enlace completo del correo de compra. Si sigues sin poder descargar el ZIP, escribe a <a href="mailto:${support}">${support}</a> con la referencia de tu pedido.</p>
-<a href="/guia-gratuita-de-ia">Volver a la guía</a></html>`,{status,headers:{...headers,
+<a href="/guia-gratuita-de-ia">Volver a la guía</a></section></html>`,{status,headers:{...headers,
     'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"}});
 }
 const sign = (env,value) => createHmac('sha256',env.PACK_SIGNING_SECRET).update(value).digest('hex');
@@ -85,7 +92,7 @@ async function create(request,ctx) {
   if (input?.accept!==true || input?.immediate!==true) return json(400);
   // Never send a buyer to Checkout if the private artifact cannot be delivered.
   await zip(ctx);
-  const base=env.PACK_SITE_URL+'/guia-gratuita-de-ia';
+  const base=env.PACK_SITE_URL+(input.lang==='en'?'/en':'')+'/guia-gratuita-de-ia';
   const reference=randomUUID();
   const session=await stripe.checkout.sessions.create({
     mode:'payment', line_items:[{price:env.STRIPE_PRICE_ID,quantity:1}],

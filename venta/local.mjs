@@ -28,7 +28,7 @@ export function testShop(origin,zip) {
       const id='cs_test_'+randomBytes(20).toString('hex');
       const intent='pi_'+randomBytes(16).toString('hex');
       const paid={livemode:false,currency:'eur'};
-      const session={...paid,id,metadata:params.metadata,client_reference_id:params.client_reference_id,mode:params.mode,amount_total:2999,status:'complete',
+      const session={...paid,id,success_url:params.success_url,metadata:params.metadata,client_reference_id:params.client_reference_id,mode:params.mode,amount_total:2999,status:'complete',
         url:'https://checkout.stripe.com/'+id,payment_status:'paid',customer_details:{email:'demo@example.invalid'},
         line_items:{has_more:false,data:[{amount_total:2999,quantity:1,price:{currency:'eur',unit_amount:2999,type:'one_time',id:params.line_items[0].price}}]},
         payment_intent:{...paid,id:intent,amount_received:2999,status:'succeeded',
@@ -85,7 +85,7 @@ export function localShop({origin,zip,preview}) {
       const id=new URL(data.url).pathname.slice(1);
       const ack=await notify(sessions.get(id));
       if (!ack.ok) return ack;
-      data.url=origin+'/guia-gratuita-de-ia?session_id='+id+'#pack';
+      data.url=sessions.get(id).success_url.replace('{CHECKOUT_SESSION_ID}',id);
     } else if (data.download) {
       if (receipt) {
         const payload=mail.get(origin+data.download);

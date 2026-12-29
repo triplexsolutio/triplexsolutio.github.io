@@ -1,0 +1,55 @@
+{
+  "legal": {
+    "titulo": "Legal notice and terms of purchase · TriplexSolutio",
+    "titularTriplexsolutioContacto": "TriplexSolutio offers training and resources for creating images and videos with AI, social media services and web development. You can email me at",
+    "propiedadIntelectual": "Intellectual property",
+    "losContenidosPropiosEstan": "The examples in the guide illustrate the creative process. Buying the pack does not give you rights to the videos, characters or third-party works shown on this site. Those rights belong to their respective owners.",
+    "usoPermitido": "Permitted use",
+    "elUsuarioSeCompromete": "You agree to use this site lawfully and to refrain from distributing content that is illegal, harmful, defamatory or infringes copyright.",
+    "enlaces": "Links to other platforms",
+    "losEnlacesATerceros": "Some links to Higgsfield and Windsor.ai are affiliate links. I may receive a commission if you purchase a service through them. Each platform has its own terms and privacy policy.",
+    "volverAlPack": "Back to the Creator Pack"
+  },
+  "compra": {
+    "titulo": "Terms of purchase for Creator Pack 1.0",
+    "producto": "You receive a single ZIP file containing 16 skills for creating images and videos with AI and an installation guide in Spanish. The seven-step online guide is free.",
+    "precio": "The total price is €29.99, including applicable taxes. This is a one-off payment with no subscription. Before paying, you can review and correct your details in Stripe Checkout, choose from the available payment methods or cancel the process.",
+    "entrega": "The purchase is processed in Spanish. Once payment is confirmed, you can download the ZIP on the website. You’ll also receive a confirmation email with a private link valid for 72 hours. Keep the file and the email. If the link expires or you don’t receive it, contact me with your order reference.",
+    "licencia": "The licence is for one person. You may install this edition on your devices, adapt the instructions and deliver the images and videos you create for personal or commercial projects. You may not share, resell or redistribute the skills or any adaptations of them. Check the permissions for the materials you use and the terms of any external tools.",
+    "requisitos": "You need a compatible assistant such as Codex. The skill instructions are in English, and you can make requests in Spanish. Some tasks require Python, FFmpeg, Node.js or other dependencies listed in the ZIP. The purchase does not include software, generation services, credits, consulting or future editions. You retain the right to any updates required by law.",
+    "desistimiento": "If you buy as a consumer, you have 14 calendar days from the date of the contract to withdraw without giving a reason. If you expressly request immediate delivery and acknowledge that you will lose this right, your right of withdrawal ends once the supply of digital content begins and you receive confirmation of the agreement on a durable medium.",
+    "garantia": "If the content fails to conform to the contract at the time of delivery and the issue becomes apparent within the following two years, in Spain you may request that it be corrected free of charge and, where applicable, a price reduction or termination of the contract. Immediate delivery does not limit these rights or any other applicable statutory guarantees.",
+    "reclamaciones": "To report a problem, make a complaint or exercise your right of withdrawal where applicable, use the contact email below. If you withdraw, I’ll refund you within 14 calendar days of receiving your notice using the same payment method, unless we agree otherwise.",
+    "formulario": "You may use this template or any other unambiguous statement. “To TriplexSolutio. I hereby give notice that I withdraw from my purchase of the Creator Pack made on [date]. Full name [name], address [address], date [date] and signature if submitted on paper.”"
+  },
+  "privacidad": {
+    "titulo": "Privacy · TriplexSolutio",
+    "triplexsolutioEsResponsableDel": "The owner of TriplexSolutio is the controller of your personal data. You can find contact details in the",
+    "alSolicitarLaGuia": "By requesting the guide, you consent to me storing your email address and sending you the link and the attached PDF. This request does not subscribe you to a newsletter or marketing messages.",
+    "losProveedoresDeAlojamiento": "Brevo records the request and sends the guide. To prevent abuse, Cloudflare Turnstile verifies the form and Vercel Blob stores a hash of your email address for up to two days to limit repeat requests.",
+    "conservoTuDireccionSolo": "I keep your email address only as long as needed to fulfil the request and resolve delivery issues. You can also read the guide online without providing your email address.",
+    "pedidos": "Purchases and downloads",
+    "pago": "To fulfil the contract, I need your email address, the details required for payment and your order reference. Stripe processes payment on its secure page. TriplexSolutio does not receive your full card number. I cannot complete the purchase without the required information.",
+    "registro": "I record the purchase and your acceptance of the terms to deliver the ZIP, resolve issues and handle refunds. I use private Vercel Blob storage and Brevo for the confirmation email. Buying the pack does not sign you up for marketing messages.",
+    "plazos": "I keep order details to fulfil the contract and handle claims. I also retain supporting documents for the periods required by tax and accounting law. The purchase record remains after the download link expires.",
+    "visitas": "Hosting and analytics",
+    "analitica": "Vercel receives technical data, including your IP address, to serve and protect the website. I have a legitimate interest in keeping the site secure and understanding which resources are useful. I use statistics on visits and actions such as opening the guide or purchasing the pack. Analytics events exclude your email address, payment details and order reference.",
+    "transferencias": "Some providers may process data outside the European Economic Area. Where applicable, transfers must be covered by an adequacy decision or safeguards such as the European Commission’s standard contractual clauses. You can ask me for information about these safeguards.",
+    "tusDerechos": "Your rights",
+    "puedesRetirarTuConsentimiento": "You can withdraw consent without affecting prior processing. To access, correct or erase your data, request data portability, restrict processing or object to it where applicable, email",
+    "tambienPuedesPresentarUna": ". You can also lodge a complaint with the",
+    "agenciaEspanolaDeProteccion": "Spanish Data Protection Agency",
+    "volverALaGuia": "Back to the guide",
+    "siMeEscribesUsare": "If you contact me about a project or a quote, I’ll use your contact details and message to take the steps you request before entering into a contract. If we decide against proceeding, I’ll keep them only as long as necessary to resolve your enquiry."
+  },
+  "cookies": {
+    "titulo": "Cookie policy · TriplexSolutio",
+    "estaPaginaNoInstala": "TriplexSolutio does not set its own advertising cookies. Vercel Web Analytics measures visits and actions on the site without third-party cookies.",
+    "preferencias": "Browser storage",
+    "compra": "When you start a purchase, I set a technical cookie for 72 hours to recognise the browser you used to open Stripe and protect your download when you return to the site. If you delete it, you can use the link in your confirmation email.",
+    "demo": "The automation demo saves your chosen theme and the sample rules you edit on this device. You can remove them by clearing site data in your browser.",
+    "externos": "External services",
+    "servicios": "Cloudflare Turnstile checks the guide request form to prevent automated submissions. Playing an embedded video loads the YouTube player in privacy-enhanced mode. When you proceed to payment, Stripe may use security and fraud prevention cookies on its own page.",
+    "terceros": "If you follow links to social networks, Higgsfield or Windsor.ai, each platform’s own policies apply. Some links include a code that lets the platform attribute a purchase to TriplexSolutio."
+  }
+}

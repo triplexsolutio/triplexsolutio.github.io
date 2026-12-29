@@ -18,6 +18,8 @@ test('analytics sends only approved actions and strips session and download data
   for(const url of [path,path+'#pack','https://higgsfield.ai?fpr=ref','https://windsor.ai?fpr=ref',location.origin+'/api/creator-pack?token=private']){
     handlers.click({target:{closest:()=>new URL(url)}});
   }
+  handlers.click({target:{closest:()=>Object.assign(new URL(location.origin+'/en/guia-gratuita-de-ia'),{hreflang:'en'})}});
+  handlers.click({target:{closest:()=>new URL(location.origin+'/en/guia-gratuita-de-ia')}});
   assert.deepEqual(events,[['guide_requested',undefined],['pack_paid',undefined],['guide_open',undefined],
-    ['pack_details',undefined],['affiliate_click','higgsfield.ai'],['affiliate_click','windsor.ai']]);
+    ['pack_details',undefined],['affiliate_click','higgsfield.ai'],['affiliate_click','windsor.ai'],['guide_open',undefined]]);
 });

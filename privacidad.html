@@ -2,10 +2,10 @@
 layout: null
 ---
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{{ site.data.comunes.lang | escape }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ site.data.legales.privacidad.titulo | escape }}</title><link rel="stylesheet" href="site.css"></head>
 <body class="legal"><main>
-<a href="index.html">{{ site.data.comunes.marca.volver | escape }}</a><h1>{{ site.data.comunes.pie.privacidad | escape }}</h1>
+<div class="legal-top"><a href="index.html">{{ site.data.comunes.marca.volver | escape }}</a><!--language--></div><h1>{{ site.data.comunes.pie.privacidad | escape }}</h1>
 <p>{{ site.data.legales.privacidad.triplexsolutioEsResponsableDel | escape }} <a href="aviso-legal.html">{{ site.data.comunes.pie.aviso | escape }}</a>.</p>
 <h2 id="guia">{{ site.data.guia.portada.nombre | escape }}</h2>
 <p>{{ site.data.legales.privacidad.alSolicitarLaGuia | escape }}</p>

@@ -1,10 +1,7 @@
 import { mkdirSync, copyFileSync, readFileSync, writeFileSync, statSync } from 'node:fs';
-import { content,renderPage } from './ops/contenido.mjs';
-import {sellerDetails,sellerLegal} from './venta/seller.mjs';
-import { aulaPage,guideSlug } from './ops/aula.mjs';
+import {sellerDetails} from './venta/seller.mjs';
+import {webPage,guideFile} from './ops/idiomas.mjs';
 import {packEnvironment} from './venta/environment.mjs';
-import {previewForm} from './guia/muestra.mjs';
-const classrooms = [guideSlug+'.html'];
 const checkout=packEnvironment(process.env);
 const mode=['preview','production'].includes(checkout?.VERCEL_ENV)?checkout.PACK_MODE:'off';
 const seller=checkout?sellerDetails(checkout):null;
@@ -16,15 +13,14 @@ if(seller){
   const {verifyRelease}=await import('./ops/pack-release.mjs');
   await verifyRelease(checkout);
 }
-const pages=seller?{...content,legales:sellerLegal(seller)}:content;
-const guide=aulaPage(mode);
+const guide=webPage(guideFile,{mode,seller,env:process.env});
 const samples=guide+'\n'+readFileSync('index.html','utf8');
 const media=new Set(Array.from(samples.matchAll(/(?:src|poster|data-film)="\/?muestras\/aula\/([\w-]+\.(?:jpg|webp|mp4))"/g),m=>m[1]));
 if(/\/muestras\/aula\/(?![\w-]+\.(?:jpg|webp|mp4)")/.test(guide))throw Error('Ruta multimedia no admitida');
 // The email and PDF cover is independent of the rotating video.
 media.add('choque.webp');
 const files = [
-  ...classrooms,'aula.css','aula.js',...Array.from(media,f=>'muestras/aula/'+f),
+  guideFile,'idiomas.css','idiomas.js','aula.css','aula.js',...Array.from(media,f=>'muestras/aula/'+f),
   'colaboraciones.html','audiencia.js','comunidad.css','comunidad.js','estudio.css','estudio.js',
   'guia.css','guia.js','interfaz.css','paleta.css','portada.css','portada.js','trabajos.css',
   'muestras/av-desk.jpg',
@@ -42,6 +38,8 @@ const files = [
   'index.html','automatizacion-redes-sociales.html','automatizacion-redes-sociales.css','automatizacion-redes-sociales.js','aviso-legal.html','privacidad.html','politica-cookies.html','site.css','estimate.js','traffic.js','robots.txt','sitemap.xml',
   'propuestas/escena.js','propuestas/escena.css','art/globo.js','art/plataformas.svg',
   'art/logo.webp','art/triplexsolutio.webp','art/network.webp','TriplexSolutio-Media-Kit.pdf','art/manrope.woff2','art/space.woff2','art/Manrope-OFL.txt','art/SpaceGrotesk-OFL.txt'];
+files.push(...files.filter(file=>file.endsWith('.html')).map(file=>'en/'+file));
+mkdirSync('dist/en',{recursive:true});
 mkdirSync('dist/muestras',{recursive:true});
 mkdirSync('dist/muestras/aula',{recursive:true});
 mkdirSync('dist/art',{recursive:true});
@@ -54,16 +52,17 @@ if (vercelAnalytics) {
 }
 for (const file of files) {
   if(file.endsWith('.html')){
-    const html = classrooms.includes(file)?guide:renderPage(readFileSync(file,'utf8'),file,pages);
-    if(/<script(?! type="application\/ld\+json"| defer src="(?:audiencia|comunidad|estudio|guia|aula|portada|estimate|traffic|automatizacion-redes-sociales|propuestas\/escena)\.js(?:\?v=\d+)?")/i.test(html)) throw Error('Unexpected script');
+    const en=file.startsWith('en/');
+    const html=file===guideFile?guide:webPage(en?file.slice(3):file,{lang:en?'en':'es',mode,seller,env:process.env});
+    if(/<script(?! type="application\/ld\+json"| defer src="\/?(?:idiomas|audiencia|comunidad|estudio|guia|aula|portada|estimate|traffic|automatizacion-redes-sociales|propuestas\/escena)\.js(?:\?v=\d+)?")/i.test(html)) throw Error('Unexpected script');
     for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const path=url.split(/[?#]/)[0].replace(/^\//,'')||'index.html';
-      if(!/^(https:|mailto:|#)/.test(url) && !files.includes(path) && !classrooms.includes(path+'.html')) throw Error(url);
+      if(!/^(https:|mailto:|#)/.test(url) && !files.includes(path) && !files.includes(path+'.html') && !files.includes(path+'index.html')) throw Error(url);
     }
     const page = vercelAnalytics
       ? html.replace('</head>', '<script type="module" src="/analytics.js"></script>\n</head>')
       : html;
-    writeFileSync('dist/'+file,file==='index.html'||classrooms.includes(file)?previewForm(page,process.env):page);
+    writeFileSync('dist/'+file,page);
   } else if(file==='aula.css'){
     // Keep the home chrome in sync without applying its layouts to the lessons.
     const shared=['site.css','paleta.css','estudio.css','trabajos.css','interfaz.css','guia.css']

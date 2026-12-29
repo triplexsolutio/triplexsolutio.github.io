@@ -2,7 +2,7 @@
 layout: null
 ---
 <!doctype html>
-<html lang="es">
+<html lang="{{ site.data.comunes.lang | escape }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,8 +22,8 @@ layout: null
 <link rel="stylesheet" href="site.css?v=32">
 <link rel="stylesheet" media="screen" href="propuestas/escena.css?v=1">
 
-<script defer src="audiencia.js?v=101"></script><script defer src="estimate.js?v=101"></script>
-<script defer src="propuestas/escena.js?v=102"></script>
+<script defer src="audiencia.js?v=101"></script><script defer src="estimate.js?v=104"></script>
+<script defer src="propuestas/escena.js?v=103"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://triplexsolutio.dev/colaboraciones","mainEntity":{"@type":"Person","name":{{ site.data.comunes.marca.autor | jsonify | replace: '<', '\u003c' }},"alternateName":{{ site.data.comunes.interfaz.triplexsolutio | jsonify | replace: '<', '\u003c' }},"jobTitle":{{ site.data.comunes.marca.cargo | jsonify | replace: '<', '\u003c' }},"knowsAbout":[{{ site.data.comunes.marca.conocimientos | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.marketing | jsonify | replace: '<', '\u003c' }},{{ site.data.comunes.marca.ia | jsonify | replace: '<', '\u003c' }}],"sameAs":["https://www.instagram.com/triplexsolutio/","https://www.threads.com/@triplexsolutio","https://www.tiktok.com/@triplexsolutio","https://www.facebook.com/triplexsolutio","https://es.pinterest.com/animeveritas/","https://github.com/triplexsolutio"]}}
 </script>
@@ -56,7 +56,7 @@ layout: null
   <symbol id="ads" viewBox="0 0 24 24"><path d="M3 9h5l12-5v15L8 14H3ZM8 9v5m-4 0 2 6h4l-2-6"/></symbol>
 </svg>
 <style>.mast .top-actions{gap:16px}.kit,.top-actions .btn{white-space:nowrap}@media(max-width:550px){.mast .top-actions{gap:10px}.top-actions .btn{padding-inline:10px;min-height:40px}.kit{font-size:13px;gap:6px}}@media(max-width:370px){.kit{font-size:0;gap:0;min-width:36px}.kit svg{width:20px;height:20px}}</style><header class="wrap mast"><a class="brand" href="index.html"><img src="art/triplexsolutio.webp" width="44" height="44" alt=""><span>{{ site.data.comunes.marca.primeraParte | escape }}<span>{{ site.data.comunes.marca.segundaParte | escape }}</span></span></a>
-  <div class="top-actions"><a class="kit" href="TriplexSolutio-Media-Kit.pdf?v=aeea4cc92b" download><svg aria-hidden="true"><use href="#download"/></svg>{{ site.data.comunes.navegacion.mediaKit | escape }}</a>
+  <div class="top-actions"><!--language--><a class="kit" aria-label="Media kit (PDF)" href="TriplexSolutio-Media-Kit.pdf?v=aeea4cc92b" download><svg aria-hidden="true"><use href="#download"/></svg>{{ site.data.comunes.navegacion.mediaKit | escape }}</a>
     <a class="btn muted" href="index.html">{{ site.data.colaboraciones.portada.volver | escape }}</a></div></header>
 <main class="wrap"><section class="intro"><div class="bio"><h1>{{ site.data.comunes.navegacion.juntos | escape }}<br><em>{{ site.data.colaboraciones.portada.enRedesSociales | escape }}</em></h1><p class="lead">{{ site.data.colaboraciones.portada.descripcion | escape }}</p><div class="actions"><a class="btn primary" href="#colaboraciones">{{ site.data.colaboraciones.portada.calcularCampana | escape }} <svg aria-hidden="true"><use href="#next"/></svg></a><a href="#audiencia" class="btn muted">{{ site.data.colaboraciones.portada.verAudiencia | escape }}</a></div></div>
 <div class="world" data-mode="globo">
