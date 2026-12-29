@@ -82,7 +82,7 @@ test('the pack explains reusable skills without changing the links in the seven 
   for(const mode of ['off','local','test','live']){
     const page=aulaPage(mode);
     assert.equal(page.match(/aria-controls="skill-help"/g)?.length,2);
-    assert.match(page,/id="pack-title">Las 16 <button[^>]+>skills<span/);
+    assert.match(page,/id="pack-title" aria-label="Las 16 skills de la guía en un ZIP">Las 16 <button[^>]+>skills<span/);
     assert.match(page,/Prompts reutilizables<\/button>/);
     assert.doesNotMatch(page,/Plantilla de continuidad/);
     const help=page.match(/<dialog id="skill-help"[\s\S]*?<\/dialog>/)?.[0];

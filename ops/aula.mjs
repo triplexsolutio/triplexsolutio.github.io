@@ -156,7 +156,7 @@ const viewer=`<dialog id="player" aria-labelledby="film-name"><div class="player
 const price='29,99 €';
 const pack=`<section id="pack" class="wrap catalog" tabindex="-1" aria-labelledby="pack-title">
 <div class="pack-intro"><span class="kicker">TriplexSolutio · Creator Pack</span>
-<h2 id="pack-title">Las ${skills.length} <button type="button" class="skill-question" aria-label="¿Qué es una skill?" aria-haspopup="dialog" aria-controls="skill-help">skills<span aria-hidden="true">?</span></button> de la guía en un ZIP</h2>
+<h2 id="pack-title" aria-label="Las ${skills.length} skills de la guía en un ZIP">Las ${skills.length} <button type="button" class="skill-question" aria-label="¿Qué es una skill?" aria-haspopup="dialog" aria-controls="skill-help">skills<span aria-hidden="true">?</span></button> de la guía en un ZIP</h2>
 <p>Son los prompts que uso para crear imágenes, dirigir combates y montar vídeos. Los instalas una vez y los reutilizas en cada proyecto sin volver a escribirlos.</p></div>
 <div class="offer"><div class="buy-row"><button id="order" class="btn" type="button" disabled>Comprar el pack · ${price}</button><span>Pago único · Sin suscripción</span></div>
 <small id="order-info">Vista previa. Venta pendiente de activación.</small></div>
