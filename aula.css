@@ -332,6 +332,7 @@ video{display:block;width:100%;aspect-ratio:16/9;max-height:66dvh;background:bla
  .exercise h4{font-size:16px}
  .exercise .copy{margin:0;gap:5px}
  .lesson-actions{align-items:flex-start;flex-direction:column}
+ .lesson-actions>a[href="#pack"]{display:none}
  .offer{margin-top:6px;padding:12px 0;gap:4px}
  .buy-row{gap:6px}
  .buy-row .btn{min-height:52px;font-size:17px}
