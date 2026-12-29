@@ -108,13 +108,15 @@ test('local and hosted preview forms use English and leave the attachment alone'
   }
 });
 
-test('seller data stays escaped in both versions of the web terms',()=>{
+test('all pages render in live mode and seller data stays escaped in both languages',()=>{
   const seller={name:'A & B',details:'A & B · <Address>',address:'<Address>',form:'A & B'};
   for(const lang of ['en','es']){
-    const page=webPage('aviso-legal.html',{lang,seller});
+    const live=Object.fromEntries(pages.map(file=>[file,webPage(file,{lang,seller,mode:'live'})]));
+    assert.equal(live['politica-cookies.html'],webPage('politica-cookies.html',{lang}));
+    const page=live['aviso-legal.html'];
     assert.match(page,/A &amp; B · &lt;Address&gt;/);
     assert.doesNotMatch(page,/<Address>|undefined/);
-    assert.match(webPage('privacidad.html',{lang,seller}),/A &amp; B/);
+    assert.match(live['privacidad.html'],/A &amp; B/);
     if(lang==='en')assert.match(page,/To A &amp; B, &lt;Address&gt;, triplexsolutio@gmail.com/);
   }
 });

@@ -26,6 +26,7 @@ function legalCopy(seller,lang){
   if(lang==='es')return sellerLegal(seller);
   const {legal,privacidad,compra}=english.legales;
   return {
+    ...english.legales,
     legal:{...legal,titularTriplexsolutioContacto:`Owner of TriplexSolutio · ${seller.details}. Email`},
     privacidad:{...privacidad,triplexsolutioEsResponsableDel:
       `${seller.name} is the controller of your personal data. You can find contact details in the`},
