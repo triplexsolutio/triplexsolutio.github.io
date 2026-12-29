@@ -114,6 +114,11 @@
     video.removeAttribute('src');
     video.load();
   });
+  const skillHelp=$('#skill-help');
+  for(const trigger of all('[aria-controls="skill-help"]'))trigger.addEventListener('click',()=>{
+    skillHelp.showModal();
+    skillHelp.scrollTop=0;
+  });
   for(const box of all('dialog')) {
     box.querySelector('.close').addEventListener('click',()=>box.close());
     box.addEventListener('click',event=>{

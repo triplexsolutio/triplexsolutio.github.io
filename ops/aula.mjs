@@ -156,11 +156,11 @@ const viewer=`<dialog id="player" aria-labelledby="film-name"><div class="player
 const price='29,99 €';
 const pack=`<section id="pack" class="wrap catalog" tabindex="-1" aria-labelledby="pack-title">
 <div class="pack-intro"><span class="kicker">TriplexSolutio · Creator Pack</span>
-<h2 id="pack-title">Las ${skills.length} skills de la guía en un ZIP</h2>
-<p>Instala las skills en Codex, copia el prompt del paso que te interesa y añade tus referencias. Tendrás las instrucciones que uso para crear imágenes, dirigir combates y montar mis vídeos.</p></div>
+<h2 id="pack-title">Las ${skills.length} <button type="button" class="skill-question" aria-label="¿Qué es una skill?" aria-haspopup="dialog" aria-controls="skill-help">skills<span aria-hidden="true">?</span></button> de la guía en un ZIP</h2>
+<p>Son los prompts que uso para crear imágenes, dirigir combates y montar vídeos. Los instalas una vez y los reutilizas en cada proyecto sin volver a escribirlos.</p></div>
 <div class="offer"><div class="buy-row"><button id="order" class="btn" type="button" disabled>Comprar el pack · ${price}</button><span>Pago único · Sin suscripción</span></div>
 <small id="order-info">Vista previa. Venta pendiente de activación.</small></div>
-<div class="includes"><span>${icon('download')} Descarga inmediata y por email</span><span>${icon('book')} Guía de instalación en español</span><span>${icon('check')} Plantilla de continuidad</span></div>
+<div class="includes"><span>${icon('download')} Descarga inmediata y por email</span><span>${icon('book')} Guía de instalación en español</span><button type="button" aria-haspopup="dialog" aria-controls="skill-help">${icon('check')} Prompts reutilizables</button></div>
 <div class="skill-groups">${[...new Set(skills.map(k=>k.group))].map(group=>`<section>
 <h3>${e(group)}</h3>${skills.filter(k=>k.group===group).map(k=>`<article><h4>${e(k.name)}</h4><p>${e(k.detail)}</p></article>`).join('')}</section>`).join('')}</div>
 <div class="pack-note"><p>Las skills están en inglés. Puedes pedirles las tareas en español. Necesitas un asistente compatible, como Codex. Los programas y los créditos de generación se pagan aparte.</p>
@@ -169,6 +169,19 @@ const pack=`<section id="pack" class="wrap catalog" tabindex="-1" aria-labelledb
 <button id="dock-order" class="btn" type="button" aria-haspopup="dialog">Comprar las ${skills.length} skills</button>
 <div><strong>${price}</strong><span>Pago único</span><a href="#pack">Ver detalles ${icon('next')}</a></div>
 </aside>
+<dialog id="skill-help" aria-labelledby="skill-help-title" aria-describedby="skill-definition">
+<button class="close" type="button" aria-label="Cerrar explicación" autofocus>${icon('close')}</button>
+<h2 id="skill-help-title">¿Qué es una skill?</h2>
+<p id="skill-definition">Una skill guarda un <strong>prompt reutilizable</strong> en un archivo llamado <code>SKILL.md</code>. La instalas una vez y después solo le dices qué quieres hacer.</p>
+<div class="exercise">
+<div class="skill-sample"><strong>Ejemplo en Codex</strong><button class="copy" type="button">${icon('copy')} <span aria-live="polite">Copiar</span></button></div>
+<p class="prompt-text"><strong>$anime-style</strong> Crea una portada vertical con un samurái bajo la lluvia.</p>
+</div>
+<h3>Codex</h3>
+<p>Descomprime el ZIP y copia la carpeta de cada skill que quieras usar en <code>.agents/skills/</code> dentro de tu proyecto. Abre una sesión nueva y escribe <strong>$</strong> para elegirla.</p>
+<h3>ChatGPT Work en escritorio</h3>
+<p>Si tu cuenta permite subir skills, abre <strong>Habilidades</strong> y elige <strong>Añadir → Subir desde tu ordenador</strong>. Instala la skill que te interesa y escribe <strong>@</strong> en el chat para usarla.</p>
+</dialog>
 <dialog id="checkout" aria-labelledby="checkout-title">
 <button class="close" type="button" aria-label="Cerrar">${icon('close')}</button>
 <span class="kicker">Creator Pack</span><h2 id="checkout-title">${skills.length} skills en un ZIP</h2>

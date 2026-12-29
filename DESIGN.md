@@ -52,6 +52,8 @@ La portada integra la variante Three.js del [comparador](propuestas/DESIGN.md). 
 
 ## Guía de creación y Creator Pack
 
+En el título del pack, la palabra «skills» lleva una interrogación en un círculo azul. Tanto ese botón como «Prompts reutilizables» abren la misma explicación con un ejemplo que se puede copiar y los pasos para usarlo en Codex o ChatGPT Work. Al cerrar el diálogo se vuelve al botón de origen. Los nombres de las skills en los siete pasos siguen enlazando a la compra.
+
 La guía está en `/guia-gratuita-de-ia`. El pack se abre en esa misma página, en `#pack`. Los accesos anteriores redirigen a la nueva ubicación. La sección de la home presenta los siete pasos y permite abrir la guía o recibir el PDF por email. El acceso móvil Guía baja a esa sección en la home y al selector de proyectos dentro de la guía.
 
 Los accesos Imágenes, Vídeo y Publicación y análisis abren los pasos 1, 4 y 7. Cada paso muestra un solo prompt para el asistente. En el paso 2 se puede crear la ficha con o sin imágenes adjuntas. El paso 3 cambia el ejemplo y el prompt según se quiera crear un carrusel, una imagen para vídeo o un fondo de pantalla. Los nombres con `$` enlazan directamente a `#pack`, donde se muestran el precio, la compra y las 16 skills del ZIP. El paso 6 incluye un fragmento del prompt original de Kling separado de la petición al asistente. El paso 7 usa Top Scenes Covers para crear la portada y Windsor.ai para comparar publicaciones. La adaptación vertical es opcional.

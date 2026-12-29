@@ -78,6 +78,21 @@ test('public HTML has no ZIP endpoint, checkout or playable media preload',()=>{
   assert.doesNotMatch(guide,/\/prueba\/|\/outputs\/|\.zip"|checkout\.stripe\.com|<video[^>]+src=/i);
   assert.doesNotMatch(readFileSync(file('/index.html'),'utf8'),/aula\.js|aula\.css/);
 });
+test('the pack explains reusable skills without changing the links in the seven lessons',()=>{
+  for(const mode of ['off','local','test','live']){
+    const page=aulaPage(mode);
+    assert.equal(page.match(/aria-controls="skill-help"/g)?.length,2);
+    assert.match(page,/id="pack-title">Las 16 <button[^>]+>skills<span/);
+    assert.match(page,/Prompts reutilizables<\/button>/);
+    assert.doesNotMatch(page,/Plantilla de continuidad/);
+    const help=page.match(/<dialog id="skill-help"[\s\S]*?<\/dialog>/)?.[0];
+    for(const term of ['¿Qué es una skill?', 'SKILL.md', '.agents/skills/', 'ChatGPT Work', '$anime-style', 'Copiar']){
+      assert.ok(help?.includes(term));
+    }
+    assert.doesNotMatch(help,/id="purchase"|type="submit"/);
+  }
+});
+
 test('checkout modes keep the ZIP private and ask for both consents',()=>{
   for(const mode of ['local','test','live']){
     const page=aulaPage(mode);
